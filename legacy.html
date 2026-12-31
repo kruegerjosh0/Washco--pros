@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Past Local Pros | WashCo Pros</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#2563eb',
+              blueHover: '#1d4ed8',
+              sky: '#38bdf8',
+              emerald: '#10b981',
+              dark: '#090d16',
+              surface: '#111827',
+              card: '#161f32',
+              border: '#243047',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal {
+      animation: slideUpFade 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-100 font-sans antialiased selection:bg-brand-blue selection:text-white min-h-screen flex flex-col">
+
+  <!-- ===================== TOP NAVIGATION BAR ===================== -->
+  <header class="sticky top-0 z-40 bg-brand-dark/90 backdrop-blur-md border-b border-brand-border/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-brand-blue text-white font-black text-lg flex items-center justify-center shadow-sm shadow-blue-500/20 group-hover:scale-105 transition-transform">
+          W
+        </span>
+        <div class="flex flex-col leading-tight">
+          <span class="font-extrabold text-white tracking-tight text-base sm:text-lg">WashCo <span class="text-brand-sky">Pros</span></span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 hidden sm:block">Washington County, WI</span>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-2 sm:gap-4">
+        <a href="index.html#directory" class="text-xs sm:text-sm font-semibold text-slate-300 hover:text-white px-2.5 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+          Active Directory
+        </a>
+        <a href="index.html#giveaway" class="text-xs sm:text-sm font-bold bg-brand-surface hover:bg-slate-800 text-brand-sky border border-brand-sky/35 px-3 py-2 rounded-xl transition-all">
+          List Your Business
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HEADER SECTION ===================== -->
+  <main class="flex-1">
+    <section class="relative overflow-hidden border-b border-brand-border/60">
+      <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[640px] h-[300px] bg-brand-blue/10 blur-[110px] rounded-full"></div>
+
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-10 sm:pt-16 sm:pb-12 text-center relative z-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-surface border border-brand-border text-xs font-semibold text-slate-300 mb-5">
+          WashCo Pros Archive
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.1] mb-4">
+          Past Local <span class="text-brand-sky">Pros.</span>
+        </h1>
+        <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          Businesses that previously participated in the WashCo Pros directory. Contact details may be outdated—reach out directly to confirm current availability.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== LEGACY DIRECTORY SECTION ===================== -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">Archived Listings</h2>
+          <p class="text-sm text-slate-400 mt-1">Showing listings with status <code class="px-1.5 py-0.5 rounded bg-brand-surface text-brand-sky font-mono text-xs">legacy</code>.</p>
+        </div>
+
+        <div class="relative w-full md:w-80">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search past pros or city..."
+            class="w-full bg-brand-surface border border-brand-border focus:border-brand-sky rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition-colors"
+          />
+        </div>
+      </div>
+
+      <!-- Trade Filter Pills -->
+      <div id="filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8"></div>
+
+      <!-- Results Count -->
+      <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 mb-4">
+        <span id="results-label">Showing all trades</span>
+        <span id="results-count" class="text-brand-sky">0 Listings</span>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading-state" class="text-center py-14 px-4 rounded-2xl bg-brand-surface border border-brand-border">
+        <p class="text-sm font-semibold text-slate-300">Loading past local pros...</p>
+      </div>
+
+      <!-- Legacy Grid -->
+      <div id="legacy-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-16 px-4 rounded-2xl bg-brand-surface border border-dashed border-brand-border">
+        <p class="text-lg font-bold text-white mb-1">No past local pros found.</p>
+        <p class="text-sm text-slate-400 mb-5">When a featured subscription ends, listings appear here automatically.</p>
+        <a href="index.html#directory" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-sm transition-colors">
+          Back to Active Directory
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-brand-border bg-brand-dark py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-lg bg-brand-blue text-white font-black text-xs flex items-center justify-center">W</span>
+        <span>Built for <strong class="text-slate-200">Washington County, WI</strong> &bull; No Lead Selling &bull; No Spam</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-slate-400 hover:text-brand-sky font-semibold transition-colors">
+          Back to WashCo Pros Directory
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    const FIREBASE_CONFIG = {
+      projectId: 'kpwebsite-83a6b',
+      collectionPath: 'directories/washco-pros/listings'
+    };
+
+    const FIRESTORE_LISTINGS_URL =
+      `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/${FIREBASE_CONFIG.collectionPath}?pageSize=200`;
+
+    const TRADES = [
+      'All',
+      'Painting',
+      'Plumbing',
+      'Roofing',
+      'Handyman',
+      'Landscaping',
+      'Auto Detailing',
+      'Salon'
+    ];
+
+    let legacyPros = [];
+    let activeTrade = 'All';
+    let searchQuery = '';
+
+    const filterPillsEl = document.getElementById('filter-pills');
+    const searchInputEl = document.getElementById('search-input');
+    const loadingStateEl = document.getElementById('loading-state');
+    const legacyGridEl = document.getElementById('legacy-grid');
+    const emptyStateEl = document.getElementById('empty-state');
+    const resultsLabelEl = document.getElementById('results-label');
+    const resultsCountEl = document.getElementById('results-count');
+
+    function parseFirestoreValue(val) {
+      if (!val || typeof val !== 'object') return null;
+      if ('stringValue' in val) return val.stringValue;
+      if ('booleanValue' in val) return val.booleanValue;
+      if ('integerValue' in val) return Number(val.integerValue);
+      if ('doubleValue' in val) return Number(val.doubleValue);
+      if ('timestampValue' in val) return val.timestampValue;
+      if ('nullValue' in val) return null;
+      if ('arrayValue' in val) return (val.arrayValue.values || []).map(parseFirestoreValue);
+      if ('mapValue' in val) {
+        const obj = {};
+        const fields = val.mapValue.fields || {};
+        Object.keys(fields).forEach(k => { obj[k] = parseFirestoreValue(fields[k]); });
+        return obj;
+      }
+      return null;
+    }
+
+    function normalizeListing(raw, fallbackSlug = '') {
+      const slug = raw.slug || fallbackSlug;
+      return {
+        slug,
+        businessName: raw.businessName || raw.name || 'Local Business',
+        trade: raw.trade || 'Handyman',
+        city: raw.city || 'Washington County, WI',
+        phone: raw.phone || '',
+        website: raw.website || '',
+        bio: raw.bio || raw.tagline || '',
+        status: String(raw.status || '').toLowerCase(),
+        reportedHidden: raw.reportedHidden === true,
+        currentPeriodEnd: raw.currentPeriodEnd || null
+      };
+    }
+
+    function parseFirestoreDocument(doc) {
+      const parts = (doc.name || '').split('/');
+      const docId = parts[parts.length - 1] || '';
+      const raw = {};
+      const fields = doc.fields || {};
+      Object.keys(fields).forEach(key => { raw[key] = parseFirestoreValue(fields[key]); });
+      return normalizeListing(raw, docId);
+    }
+
+    function getInitials(name) {
+      return (name || '')
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(word => word[0].toUpperCase())
+        .join('') || 'WP';
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    }
+
+    function renderFilterPills() {
+      filterPillsEl.innerHTML = '';
+      TRADES.forEach(trade => {
+        const isActive = trade === activeTrade;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = trade;
+        btn.className = isActive
+          ? 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-brand-blue text-white transition-all shadow-sm shadow-blue-600/20'
+          : 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-brand-surface text-slate-300 border border-brand-border hover:border-slate-500 hover:text-white transition-all';
+        btn.addEventListener('click', () => {
+          activeTrade = trade;
+          renderFilterPills();
+          renderLegacy();
+        });
+        filterPillsEl.appendChild(btn);
+      });
+    }
+
+    function createLegacyCard(pro) {
+      const card = document.createElement('article');
+      card.className = 'rounded-2xl bg-brand-surface border border-brand-border p-5 flex flex-col justify-between';
+
+      const websiteUrl = pro.website && pro.website.trim()
+        ? (pro.website.startsWith('http') ? pro.website : `https://${pro.website}`)
+        : '';
+      const periodLabel = formatDate(pro.currentPeriodEnd);
+
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-3.5">
+            <div class="w-11 h-11 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 font-black text-base flex items-center justify-center shrink-0">
+              ${getInitials(pro.businessName)}
+            </div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 text-[10px] font-bold uppercase tracking-wider">
+              Past Pro
+            </span>
+          </div>
+          <div class="mb-2.5">
+            <h3 class="font-extrabold text-white text-base sm:text-[17px] leading-snug">${pro.businessName}</h3>
+            <p class="text-xs font-semibold text-slate-400 mt-0.5">${pro.trade} &bull; ${pro.city}</p>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed line-clamp-3 mb-5">${pro.bio || 'Previously listed in the WashCo Pros directory.'}</p>
+        </div>
+
+        <div class="pt-3.5 border-t border-brand-border/70 flex items-center justify-between gap-2 text-xs">
+          <span class="font-mono text-slate-400">${pro.phone || (periodLabel ? `Ended ${periodLabel}` : 'Archived')}</span>
+          ${websiteUrl
+            ? `<a href="${websiteUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-sky hover:underline shrink-0">Website ↗</a>`
+            : (periodLabel ? `<span class="text-slate-500 font-semibold">Ended ${periodLabel}</span>` : '')
+          }
+        </div>
+      `;
+      return card;
+    }
+
+    function renderLegacy() {
+      const q = searchQuery.trim().toLowerCase();
+
+      // Only render listings where reportedHidden !== true and status === "legacy"
+      const eligible = legacyPros.filter(pro =>
+        pro.reportedHidden !== true && pro.status === 'legacy'
+      );
+
+      const filtered = eligible.filter(pro => {
+        const matchesTrade = activeTrade === 'All' || pro.trade === activeTrade;
+        const matchesQuery =
+          !q ||
+          pro.businessName.toLowerCase().includes(q) ||
+          pro.city.toLowerCase().includes(q) ||
+          pro.trade.toLowerCase().includes(q);
+        return matchesTrade && matchesQuery;
+      });
+
+      resultsLabelEl.textContent = activeTrade === 'All' ? 'Showing all trades' : `Showing ${activeTrade}`;
+      resultsCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'Listing' : 'Listings'}`;
+
+      legacyGridEl.innerHTML = '';
+      loadingStateEl.classList.add('hidden');
+
+      if (filtered.length === 0) {
+        legacyGridEl.classList.add('hidden');
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      legacyGridEl.classList.remove('hidden');
+      filtered.forEach(p => legacyGridEl.appendChild(createLegacyCard(p)));
+    }
+
+    async function loadLegacyListings() {
+      try {
+        const res = await fetch(FIRESTORE_LISTINGS_URL, { headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(`Firestore HTTP ${res.status}`);
+        const data = await res.json();
+        legacyPros = Array.isArray(data.documents)
+          ? data.documents.map(parseFirestoreDocument)
+          : [];
+      } catch (err) {
+        console.warn('Could not load legacy listings from Firestore.', err);
+        legacyPros = [];
+      } finally {
+        renderLegacy();
+      }
+    }
+
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderLegacy();
+    });
+
+    renderFilterPills();
+    loadLegacyListings();
+  </script>
+</body>
+</html>

@@ -111,13 +111,10 @@
           No call centers. No fake listings. No selling your phone number to five competing contractors. Direct calls and texts only.
         </p>
 
-        <!-- Primary CTAs -->
+        <!-- Primary CTA -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-9">
-          <a href="#directory" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-sm sm:text-base shadow-lg shadow-blue-600/20 transition-all">
+          <a href="#directory" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-sm sm:text-base shadow-lg shadow-blue-600/20 transition-all">
             Browse Local Pros
-          </a>
-          <a href="#giveaway" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-surface hover:bg-slate-800 text-white border border-brand-border font-bold text-sm sm:text-base transition-all">
-            Enter to Win a Free Month
           </a>
         </div>
 
@@ -211,13 +208,13 @@
 
           <div class="relative z-10">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-blue/15 border border-brand-sky/35 text-brand-sky text-xs font-extrabold uppercase tracking-wider mb-4">
-              Free Launch Giveaway
+              Free 3-Month Featured Spot Giveaway
             </div>
             <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white mb-3">
               Local Business Owners: Want the Top Spot on Us?
             </h2>
             <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mb-8">
-              Submit your business info below to get listed <strong class="text-white">free</strong> in the Washington County directory — with your own shareable digital business card — <strong class="text-brand-sky">and</strong> enter to win a <strong class="text-white">free month in the Featured Top Slot</strong> for your trade. Takes 30 seconds.
+              Submit your business info below to get listed <strong class="text-white">free</strong> in the Washington County directory — with your own shareable digital business card — <strong class="text-brand-sky">and</strong> enter to win a <strong class="text-white">Free 3-Month Featured Spot</strong> for your trade. Takes 30 seconds.
             </p>
 
             <!-- Submission Form -->
@@ -299,6 +296,10 @@
         <span>Built for <strong class="text-slate-200">Washington County, WI</strong> &bull; No Lead Selling &bull; No Spam</span>
       </div>
       <div class="flex items-center gap-4">
+        <a href="legacy.html" class="text-slate-400 hover:text-brand-sky font-semibold transition-colors">
+          Past Local Pros
+        </a>
+        <span class="text-slate-700" aria-hidden="true">&bull;</span>
         <button id="btn-open-dev-notes" type="button" class="text-slate-400 hover:text-brand-sky font-semibold underline underline-offset-4 transition-colors">
           Dev / Stack Notes (Firestore Schema)
         </button>
@@ -415,28 +416,28 @@
       </div>
       <div class="p-6 space-y-4">
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          Keep <code class="px-1.5 py-0.5 rounded bg-brand-dark text-brand-sky font-mono text-xs">content/mainSite</code> untouched for <span class="text-white font-semibold">kruegerpaintingwi.com</span>. Store directory pros in a brand-new collection: <code class="px-1.5 py-0.5 rounded bg-brand-dark text-brand-sky font-mono text-xs">directory/{slug}</code>.
+          Keep <code class="px-1.5 py-0.5 rounded bg-brand-dark text-brand-sky font-mono text-xs">content/mainSite</code> untouched for <span class="text-white font-semibold">kruegerpaintingwi.com</span>. Store directory pros in: <code class="px-1.5 py-0.5 rounded bg-brand-dark text-brand-sky font-mono text-xs">directories/washco-pros/listings/{slug}</code>.
         </p>
         <pre class="bg-brand-dark border border-brand-border rounded-2xl p-4 text-[11px] sm:text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed">{
-  "slug": "krueger-painting",
-  "name": "Krueger Painting",
+  "businessName": "Krueger Painting",
   "trade": "Painting",
   "city": "West Bend / Campbellsport, WI",
   "phone": "262-443-1199",
   "email": "krueptg@gmail.com",
   "website": "https://kruegerpaintingwi.com",
-  "tagline": "Interior, exterior, and cabinet refinishing across Washington and Fond du Lac counties.",
-  "featured": true,
-  "verifiedLocal": true,
+  "bio": "Interior, exterior, and cabinet refinishing across Washington and Fond du Lac counties.",
+  "status": "featured",
+  "reportedHidden": false,
+  "currentPeriodEnd": "2027-03-31T00:00:00.000Z",
   "photos": [
     "https://res.cloudinary.com/.../job-1.jpg",
     "https://res.cloudinary.com/.../job-2.jpg"
   ]
 }</pre>
         <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Statuses: featured | active | free | legacy | removed</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Webhook: Stripe &rarr; Cloudflare Worker</span>
           <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Hosting: Cloudflare Pages</span>
-          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Routing: _redirects &rarr; card.html?pro=:slug</span>
-          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Forms: Formspree</span>
         </div>
       </div>
     </div>
@@ -451,6 +452,18 @@
 
   <!-- ===================== APPLICATION SCRIPT ===================== -->
   <script>
+    // Firebase Firestore configuration (project: kpwebsite-83a6b)
+    const FIREBASE_CONFIG = {
+      projectId: 'kpwebsite-83a6b',
+      collectionPath: 'directories/washco-pros/listings'
+    };
+
+    const FIRESTORE_LISTINGS_URL =
+      `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/${FIREBASE_CONFIG.collectionPath}?pageSize=200`;
+
+    // Allowed statuses on the main directory page
+    const VISIBLE_STATUSES = new Set(['featured', 'active', 'free']);
+
     // Trade categories matching the web-services template lineup
     const TRADES = [
       'All',
@@ -463,19 +476,21 @@
       'Salon'
     ];
 
-    // Mock Firestore `directory/{slug}` collection data
-    const DIRECTORY_PROS = [
+    // Sample fallback listings matching the exact Firestore schema:
+    // directories/washco-pros/listings/{slug}
+    const SAMPLE_LISTINGS = [
       {
         slug: 'krueger-painting',
-        name: 'Krueger Painting',
+        businessName: 'Krueger Painting',
         trade: 'Painting',
         city: 'West Bend / Campbellsport, WI',
         phone: '262-443-1199',
         email: 'krueptg@gmail.com',
         website: 'https://kruegerpaintingwi.com',
-        tagline: 'Interior, exterior, and cabinet refinishing across Washington and Fond du Lac counties. Clean lines, reliable scheduling, and free local estimates.',
-        featured: true,
-        verifiedLocal: true,
+        bio: 'Interior, exterior, and cabinet refinishing across Washington and Fond du Lac counties. Clean lines, reliable scheduling, and free local estimates.',
+        status: 'featured',
+        reportedHidden: false,
+        currentPeriodEnd: null,
         photos: [
           'https://placehold.co/400x300/1e293b/38bdf8?text=Interior+Finish',
           'https://placehold.co/400x300/1e293b/38bdf8?text=Cabinet+Refinish',
@@ -484,15 +499,16 @@
       },
       {
         slug: 'west-bend-drain-plumbing',
-        name: 'West Bend Drain & Plumbing',
+        businessName: 'West Bend Drain & Plumbing',
         trade: 'Plumbing',
         city: 'West Bend, WI',
         phone: '262-555-0192',
         email: 'service@wbdrainplumbing.com',
         website: 'https://example.com',
-        tagline: 'Family-owned residential plumbing, water heaters, and emergency drain clearing. Straightforward pricing before we turn a wrench.',
-        featured: true,
-        verifiedLocal: true,
+        bio: 'Family-owned residential plumbing, water heaters, and emergency drain clearing. Straightforward pricing before we turn a wrench.',
+        status: 'featured',
+        reportedHidden: false,
+        currentPeriodEnd: null,
         photos: [
           'https://placehold.co/400x300/1e293b/38bdf8?text=Water+Heater',
           'https://placehold.co/400x300/1e293b/38bdf8?text=Bath+Rough-In',
@@ -501,15 +517,16 @@
       },
       {
         slug: 'kettle-moraine-roofing',
-        name: 'Kettle Moraine Roofing Co.',
+        businessName: 'Kettle Moraine Roofing Co.',
         trade: 'Roofing',
         city: 'Hartford, WI',
         phone: '262-555-0138',
         email: 'quotes@kmroofingwi.com',
         website: '',
-        tagline: 'Shingle tear-offs, storm repair, and seamless gutters built for Wisconsin winters. Local crew on every job—no out-of-state storm chasers.',
-        featured: false,
-        verifiedLocal: true,
+        bio: 'Shingle tear-offs, storm repair, and seamless gutters built for Wisconsin winters. Local crew on every job—no out-of-state storm chasers.',
+        status: 'active',
+        reportedHidden: false,
+        currentPeriodEnd: null,
         photos: [
           'https://placehold.co/400x300/1e293b/38bdf8?text=Architectural+Roof',
           'https://placehold.co/400x300/1e293b/38bdf8?text=Seamless+Gutters',
@@ -517,16 +534,17 @@
         ]
       },
       {
-        slug: 'north-shore-lawn-landscape',
-        name: 'Cedar Creek Landscaping',
+        slug: 'cedar-creek-landscaping',
+        businessName: 'Cedar Creek Landscaping',
         trade: 'Landscaping',
         city: 'Kewaskum, WI',
         phone: '262-555-0164',
         email: 'hello@cedarcreeklandscaping.com',
         website: '',
-        tagline: 'Weekly lawn care, retaining walls, mulch beds, and seasonal cleanups for homes and small storefronts across northern Washington County.',
-        featured: false,
-        verifiedLocal: true,
+        bio: 'Weekly lawn care, retaining walls, mulch beds, and seasonal cleanups for homes and small storefronts across northern Washington County.',
+        status: 'free',
+        reportedHidden: false,
+        currentPeriodEnd: null,
         photos: [
           'https://placehold.co/400x300/1e293b/38bdf8?text=Paver+Patio',
           'https://placehold.co/400x300/1e293b/38bdf8?text=Mulch+Edge',
@@ -535,15 +553,16 @@
       },
       {
         slug: 'shine-time-detailing',
-        name: 'Shine Time Auto Detailing',
+        businessName: 'Shine Time Auto Detailing',
         trade: 'Auto Detailing',
         city: 'Jackson, WI',
         phone: '262-555-0181',
         email: 'book@shinetimejackson.com',
         website: '',
-        tagline: 'Full interior extraction, salt removal, paint correction, and ceramic coatings. Keeping daily drivers and weekend trucks spotless.',
-        featured: false,
-        verifiedLocal: true,
+        bio: 'Full interior extraction, salt removal, paint correction, and ceramic coatings. Keeping daily drivers and weekend trucks spotless.',
+        status: 'active',
+        reportedHidden: false,
+        currentPeriodEnd: null,
         photos: [
           'https://placehold.co/400x300/1e293b/38bdf8?text=Ceramic+Coat',
           'https://placehold.co/400x300/1e293b/38bdf8?text=Interior+Reset',
@@ -552,15 +571,16 @@
       },
       {
         slug: 'main-street-studio-salon',
-        name: 'Main Street Studio Salon',
+        businessName: 'Main Street Studio Salon',
         trade: 'Salon',
         city: 'West Bend, WI',
         phone: '262-555-0129',
         email: 'appointments@mainststudio.com',
         website: '',
-        tagline: 'Modern cuts, lived-in color, and styling right in downtown West Bend. Walk-ins welcome when chairs are open.',
-        featured: false,
-        verifiedLocal: true,
+        bio: 'Modern cuts, lived-in color, and styling right in downtown West Bend. Walk-ins welcome when chairs are open.',
+        status: 'free',
+        reportedHidden: false,
+        currentPeriodEnd: null,
         photos: [
           'https://placehold.co/400x300/1e293b/38bdf8?text=Color+Blend',
           'https://placehold.co/400x300/1e293b/38bdf8?text=Cut+%26+Style',
@@ -569,7 +589,62 @@
       }
     ];
 
+    // Parse a Firestore REST field value into a native JS value
+    function parseFirestoreValue(val) {
+      if (!val || typeof val !== 'object') return null;
+      if ('stringValue' in val) return val.stringValue;
+      if ('booleanValue' in val) return val.booleanValue;
+      if ('integerValue' in val) return Number(val.integerValue);
+      if ('doubleValue' in val) return Number(val.doubleValue);
+      if ('timestampValue' in val) return val.timestampValue;
+      if ('nullValue' in val) return null;
+      if ('arrayValue' in val) {
+        return (val.arrayValue.values || []).map(parseFirestoreValue);
+      }
+      if ('mapValue' in val) {
+        const obj = {};
+        const fields = val.mapValue.fields || {};
+        Object.keys(fields).forEach(k => {
+          obj[k] = parseFirestoreValue(fields[k]);
+        });
+        return obj;
+      }
+      return null;
+    }
+
+    // Normalize a Firestore document or local listing into our exact schema
+    function normalizeListing(raw, fallbackSlug = '') {
+      const slug = raw.slug || fallbackSlug || slugify(raw.businessName || raw.name || '');
+      const status = String(raw.status || (raw.featured ? 'featured' : 'free')).toLowerCase();
+      return {
+        slug,
+        businessName: raw.businessName || raw.name || 'Local Business',
+        trade: raw.trade || 'Handyman',
+        city: raw.city || 'Washington County, WI',
+        phone: raw.phone || '',
+        email: raw.email || '',
+        website: raw.website || '',
+        bio: raw.bio || raw.tagline || '',
+        status,
+        reportedHidden: raw.reportedHidden === true,
+        currentPeriodEnd: raw.currentPeriodEnd || null,
+        photos: Array.isArray(raw.photos) ? raw.photos : []
+      };
+    }
+
+    function parseFirestoreDocument(doc) {
+      const parts = (doc.name || '').split('/');
+      const docId = parts[parts.length - 1] || '';
+      const raw = {};
+      const fields = doc.fields || {};
+      Object.keys(fields).forEach(key => {
+        raw[key] = parseFirestoreValue(fields[key]);
+      });
+      return normalizeListing(raw, docId);
+    }
+
     // App state
+    let directoryPros = [...SAMPLE_LISTINGS];
     let activeTrade = 'All';
     let searchQuery = '';
     let activeCardPro = null;
@@ -593,12 +668,12 @@
 
     // Helper: get up to 2 uppercase initials
     function getInitials(name) {
-      return name
+      return (name || '')
         .split(/\s+/)
         .filter(Boolean)
         .slice(0, 2)
         .map(word => word[0].toUpperCase())
-        .join('');
+        .join('') || 'WP';
     }
 
     // Helper: sanitize phone for tel:/sms:
@@ -608,7 +683,7 @@
 
     // Helper: create slug from business name
     function slugify(text) {
-      return text
+      return String(text || '')
         .toLowerCase()
         .trim()
         .replace(/[^a-z0-9]+/g, '-')
@@ -626,6 +701,24 @@
         toastEl.classList.remove('opacity-100');
         toastEl.classList.add('opacity-0');
       }, 2400);
+    }
+
+    // Load listings from Firestore (directories/washco-pros/listings)
+    async function loadListingsFromFirestore() {
+      try {
+        const res = await fetch(FIRESTORE_LISTINGS_URL, { headers: { Accept: 'application/json' } });
+        if (!res.ok) {
+          throw new Error(`Firestore HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        if (Array.isArray(data.documents) && data.documents.length > 0) {
+          directoryPros = data.documents.map(parseFirestoreDocument);
+          renderDirectory();
+          autoOpenFromQuery();
+        }
+      } catch (err) {
+        console.warn('Firestore fetch unavailable; displaying sample directory listings.', err);
+      }
     }
 
     // Render trade filter pills
@@ -650,31 +743,32 @@
 
     // Create a single directory card element
     function createProCard(pro) {
+      const isFeatured = pro.status === 'featured';
       const card = document.createElement('article');
-      card.className = pro.featured
+      card.className = isFeatured
         ? 'featured-glow group cursor-pointer rounded-2xl bg-gradient-to-br from-brand-card via-brand-card to-emerald-950/20 border border-brand-emerald/35 hover:border-brand-emerald/55 p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5'
         : 'group cursor-pointer rounded-2xl bg-brand-surface border border-brand-border hover:border-slate-500 p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5';
 
       card.innerHTML = `
         <div>
           <div class="flex items-center justify-between gap-3 mb-3.5">
-            <div class="w-11 h-11 rounded-xl ${pro.featured ? 'bg-brand-blue text-white shadow-sm shadow-blue-600/25' : 'bg-slate-800 text-brand-sky border border-slate-700'} font-black text-base flex items-center justify-center shrink-0">
-              ${getInitials(pro.name)}
+            <div class="w-11 h-11 rounded-xl ${isFeatured ? 'bg-brand-blue text-white shadow-sm shadow-blue-600/25' : 'bg-slate-800 text-brand-sky border border-slate-700'} font-black text-base flex items-center justify-center shrink-0">
+              ${getInitials(pro.businessName)}
             </div>
-            ${pro.featured
+            ${isFeatured
               ? `<span class="shrink-0 px-2.5 py-0.5 rounded-md bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">★ Featured</span>`
               : `<span class="shrink-0 px-2.5 py-0.5 rounded-md bg-brand-emerald/10 border border-brand-emerald/30 text-emerald-300 text-[10px] font-bold">Verified Local</span>`
             }
           </div>
           <div class="mb-2.5">
-            <h3 class="font-extrabold text-white text-base sm:text-[17px] leading-snug group-hover:text-brand-sky transition-colors">${pro.name}</h3>
+            <h3 class="font-extrabold text-white text-base sm:text-[17px] leading-snug group-hover:text-brand-sky transition-colors">${pro.businessName}</h3>
             <p class="text-xs font-semibold text-slate-400 mt-0.5">${pro.trade} &bull; ${pro.city}</p>
           </div>
-          <p class="text-sm text-slate-300 leading-relaxed line-clamp-2 mb-5">${pro.tagline}</p>
+          <p class="text-sm text-slate-300 leading-relaxed line-clamp-2 mb-5">${pro.bio}</p>
         </div>
 
         <div class="pt-3.5 border-t border-brand-border/70 flex items-center justify-between text-xs">
-          <span class="font-mono text-slate-300">${pro.phone}</span>
+          <span class="font-mono text-slate-300">${pro.phone || 'Contact via card'}</span>
           <span class="font-bold text-brand-sky inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
             Open Card
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
@@ -689,18 +783,25 @@
     // Render filtered directory grids
     function renderDirectory() {
       const q = searchQuery.trim().toLowerCase();
-      const filtered = DIRECTORY_PROS.filter(pro => {
+
+      // Only show listings that are not hidden and have status featured, active, or free
+      const eligible = directoryPros.filter(pro =>
+        pro.reportedHidden !== true && VISIBLE_STATUSES.has(pro.status)
+      );
+
+      const filtered = eligible.filter(pro => {
         const matchesTrade = activeTrade === 'All' || pro.trade === activeTrade;
         const matchesQuery =
           !q ||
-          pro.name.toLowerCase().includes(q) ||
+          pro.businessName.toLowerCase().includes(q) ||
           pro.city.toLowerCase().includes(q) ||
           pro.trade.toLowerCase().includes(q);
         return matchesTrade && matchesQuery;
       });
 
-      const featured = filtered.filter(p => p.featured);
-      const standard = filtered.filter(p => !p.featured);
+      // Pin featured cards to the top
+      const featured = filtered.filter(p => p.status === 'featured');
+      const standard = filtered.filter(p => p.status === 'active' || p.status === 'free');
 
       resultsLabelEl.textContent = activeTrade === 'All' ? 'Showing all trades' : `Showing ${activeTrade}`;
       resultsCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'Listing' : 'Listings'}`;
@@ -736,18 +837,21 @@
     function openCardModal(pro) {
       activeCardPro = pro;
       document.getElementById('card-url-pill').textContent = `washcopros.com/${pro.slug}`;
-      document.getElementById('card-initials').textContent = getInitials(pro.name);
-      document.getElementById('card-name').textContent = pro.name;
+      document.getElementById('card-initials').textContent = getInitials(pro.businessName);
+      document.getElementById('card-name').textContent = pro.businessName;
       document.getElementById('card-meta').textContent = `${pro.trade} • ${pro.city}`;
-      document.getElementById('card-tagline').textContent = pro.tagline;
+      document.getElementById('card-tagline').textContent = pro.bio;
 
       const featuredBadge = document.getElementById('card-featured-badge');
-      featuredBadge.classList.toggle('hidden', !pro.featured);
+      featuredBadge.classList.toggle('hidden', pro.status !== 'featured');
 
       const tel = cleanPhone(pro.phone);
-      document.getElementById('card-call').href = `tel:${tel}`;
-      document.getElementById('card-text').href = `sms:${tel}`;
-      document.getElementById('card-email').href = `mailto:${pro.email}`;
+      const callEl = document.getElementById('card-call');
+      const textEl = document.getElementById('card-text');
+      const emailEl = document.getElementById('card-email');
+      callEl.href = tel ? `tel:${tel}` : '#';
+      textEl.href = tel ? `sms:${tel}` : '#';
+      emailEl.href = pro.email ? `mailto:${pro.email}` : '#';
 
       const webLink = document.getElementById('card-website');
       const webLabel = document.getElementById('card-website-label');
@@ -773,7 +877,7 @@
       photoList.forEach(src => {
         const img = document.createElement('img');
         img.src = src;
-        img.alt = `${pro.name} project photo`;
+        img.alt = `${pro.businessName} project photo`;
         img.className = 'w-full h-20 object-cover rounded-xl border border-brand-border bg-slate-800';
         photosEl.appendChild(img);
       });
@@ -794,14 +898,14 @@
       const vcard = [
         'BEGIN:VCARD',
         'VERSION:3.0',
-        `FN:${pro.name}`,
-        `ORG:${pro.name}`,
+        `FN:${pro.businessName}`,
+        `ORG:${pro.businessName}`,
         `TITLE:${pro.trade}`,
-        `TEL;TYPE=WORK,VOICE:${pro.phone}`,
-        `EMAIL;TYPE=WORK:${pro.email}`,
+        pro.phone ? `TEL;TYPE=WORK,VOICE:${pro.phone}` : '',
+        pro.email ? `EMAIL;TYPE=WORK:${pro.email}` : '',
         `ADR;TYPE=WORK:;;${pro.city}`,
         pro.website ? `URL:${pro.website.startsWith('http') ? pro.website : 'https://' + pro.website}` : '',
-        `NOTE:${pro.tagline} (Listed on WashCo Pros)`,
+        `NOTE:${pro.bio} (Listed on WashCo Pros)`,
         'END:VCARD'
       ].filter(Boolean).join('\r\n');
 
@@ -814,7 +918,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast(`Saved ${pro.name}.vcf!`);
+      showToast(`Saved ${pro.businessName}.vcf!`);
     }
 
     // Share card link (with safe iframe clipboard fallback)
@@ -822,8 +926,8 @@
       const shareUrl = `${window.location.origin}${window.location.pathname}?pro=${pro.slug}`;
       if (navigator.share) {
         navigator.share({
-          title: `${pro.name} — WashCo Pros`,
-          text: `${pro.name} (${pro.trade}) in ${pro.city}`,
+          title: `${pro.businessName} — WashCo Pros`,
+          text: `${pro.businessName} (${pro.trade}) in ${pro.city}`,
           url: shareUrl
         }).catch(() => {});
         return;
@@ -842,6 +946,18 @@
       document.body.removeChild(temp);
     }
 
+    // Auto-open card if ?pro={slug} is present in URL
+    function autoOpenFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const proParam = params.get('pro');
+      if (proParam) {
+        const matched = directoryPros.find(p =>
+          p.slug === proParam && p.reportedHidden !== true && VISIBLE_STATUSES.has(p.status)
+        );
+        if (matched) openCardModal(matched);
+      }
+    }
+
     // Event Listeners
     searchInputEl.addEventListener('input', (e) => {
       searchQuery = e.target.value;
@@ -857,7 +973,8 @@
     });
 
     document.getElementById('btn-sample-card').addEventListener('click', () => {
-      openCardModal(DIRECTORY_PROS[0]);
+      const sample = directoryPros.find(p => p.reportedHidden !== true && VISIBLE_STATUSES.has(p.status)) || SAMPLE_LISTINGS[0];
+      if (sample) openCardModal(sample);
     });
 
     document.getElementById('btn-close-card').addEventListener('click', closeCardModal);
@@ -896,36 +1013,37 @@
     // Giveaway / Directory submission form
     document.getElementById('giveaway-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('f-name').value.trim();
+      const businessName = document.getElementById('f-name').value.trim();
       const trade = document.getElementById('f-trade').value;
       const city = document.getElementById('f-city').value.trim();
       const phone = document.getElementById('f-phone').value.trim();
       const email = document.getElementById('f-email').value.trim();
       const website = document.getElementById('f-website').value.trim();
-      const tagline = document.getElementById('f-tagline').value.trim() ||
+      const bio = document.getElementById('f-tagline').value.trim() ||
         `Local ${trade.toLowerCase()} pro proudly serving ${city}. Reach out directly for a quote.`;
 
-      const baseSlug = slugify(name) || `local-pro-${Date.now()}`;
-      const newPro = {
+      const baseSlug = slugify(businessName) || `local-pro-${Date.now()}`;
+      const newPro = normalizeListing({
         slug: baseSlug,
-        name,
+        businessName,
         trade,
         city,
         phone,
         email,
         website,
-        tagline,
-        featured: false,
-        verifiedLocal: true,
+        bio,
+        status: 'free',
+        reportedHidden: false,
+        currentPeriodEnd: null,
         photos: [
           `https://placehold.co/400x300/1e293b/38bdf8?text=${encodeURIComponent(trade)}`,
           'https://placehold.co/400x300/1e293b/38bdf8?text=Local+Pro',
           'https://placehold.co/400x300/1e293b/38bdf8?text=Free+Estimate'
         ]
-      };
+      });
 
       // Add live to the in-memory directory
-      DIRECTORY_PROS.unshift(newPro);
+      directoryPros.unshift(newPro);
       lastSubmittedSlug = newPro.slug;
       activeTrade = 'All';
       searchQuery = '';
@@ -935,14 +1053,14 @@
 
       // Show success banner & reset form
       document.getElementById('giveaway-success-text').textContent =
-        `${name} is now live in the directory and entered to win a free Featured month in ${trade}.`;
+        `${businessName} is now live in the directory and entered to win a Free 3-Month Featured Spot in ${trade}.`;
       document.getElementById('giveaway-success').classList.remove('hidden');
       e.target.reset();
-      showToast(`${name} added to the directory!`);
+      showToast(`${businessName} added to the directory!`);
     });
 
     document.getElementById('btn-open-new-card').addEventListener('click', () => {
-      const found = DIRECTORY_PROS.find(p => p.slug === lastSubmittedSlug);
+      const found = directoryPros.find(p => p.slug === lastSubmittedSlug);
       if (found) openCardModal(found);
     });
 
@@ -959,14 +1077,8 @@
     // Initialize app on load
     renderFilterPills();
     renderDirectory();
-
-    // Auto-open card if ?pro={slug} is present in URL
-    const params = new URLSearchParams(window.location.search);
-    const proParam = params.get('pro');
-    if (proParam) {
-      const matched = DIRECTORY_PROS.find(p => p.slug === proParam);
-      if (matched) openCardModal(matched);
-    }
+    autoOpenFromQuery();
+    loadListingsFromFirestore();
   </script>
 </body>
 </html>
