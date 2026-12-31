@@ -43,17 +43,17 @@
       --brand-sky-rgb: 56 189 248;
       --brand-emerald: #10b981;
       --brand-emerald-rgb: 16 185 129;
-      --brand-dark: #090d16;
-      --brand-dark-rgb: 9 13 22;
-      --brand-surface: #111827;
-      --brand-surface-rgb: 17 24 39;
-      --brand-card: #161f32;
-      --brand-card-rgb: 22 31 50;
-      --brand-border: #243047;
-      --brand-border-rgb: 36 48 71;
+      --brand-dark: #0c0e11;
+      --brand-dark-rgb: 12 14 17;
+      --brand-surface: #111418;
+      --brand-surface-rgb: 17 20 24;
+      --brand-card: #15181d;
+      --brand-card-rgb: 21 24 29;
+      --brand-border: #262a33;
+      --brand-border-rgb: 38 42 51;
     }
     .spotlight-glow {
-      box-shadow: 0 0 0 1px rgb(var(--brand-emerald-rgb) / 0.45), 0 22px 48px -18px rgb(var(--brand-blue-rgb) / 0.42), 0 0 40px -20px rgb(var(--brand-emerald-rgb) / 0.35);
+      box-shadow: 0 0 0 1px rgb(var(--brand-emerald-rgb) / 0.32), 0 20px 44px -20px rgba(0, 0, 0, 0.65);
     }
     /* Live design presets driven by Firestore sites/washco-pros.design */
     [data-nav="solid"] header {
@@ -81,7 +81,7 @@
     }
     [data-hero="bold"] #pricing,
     [data-hero="gradient"] #pricing {
-      background: linear-gradient(135deg, rgb(var(--brand-blue-rgb) / 0.16), rgb(var(--brand-dark-rgb) / 1) 55%, rgb(var(--brand-emerald-rgb) / 0.12));
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgb(var(--brand-dark-rgb) / 1) 55%, rgb(var(--brand-emerald-rgb) / 0.07));
     }
     [data-layout="wide"] #pricing > div:last-child {
       max-width: 72rem;
@@ -99,19 +99,19 @@
     }
   </style>
 </head>
-<body class="bg-brand-dark text-slate-100 font-sans antialiased selection:bg-brand-blue selection:text-white min-h-screen flex flex-col">
+<body class="bg-brand-dark text-[#f3f4f6] font-sans antialiased selection:bg-brand-blue selection:text-white min-h-screen flex flex-col">
 
   <!-- ===================== TOP NAVIGATION BAR ===================== -->
   <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand Logo -->
       <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
-        <span class="w-9 h-9 rounded-xl bg-brand-blue text-white font-black text-lg flex items-center justify-center shadow-sm shadow-blue-500/20 group-hover:scale-105 transition-transform">
+        <span class="w-9 h-9 rounded-xl bg-brand-blue text-white font-black text-lg flex items-center justify-center shadow-sm shadow-black/30 group-hover:scale-105 transition-transform">
           W
         </span>
         <div class="flex flex-col leading-tight">
           <span class="font-extrabold text-white tracking-tight text-base sm:text-lg">WashCo <span class="text-brand-sky">Pros</span></span>
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 hidden sm:block">Washington County, WI</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#9ca3af] hidden sm:block">Washington County, WI</span>
         </div>
       </a>
 
@@ -119,30 +119,30 @@
       <div class="flex items-center gap-2 sm:gap-3">
         <!-- Desktop Inline Nav Links -->
         <nav class="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
-          <a href="index.html#directory" class="text-sm font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+          <a href="index.html#directory" class="text-sm font-semibold text-[#d1d5db] hover:text-white px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
             Top Pros
           </a>
-          <a href="directory.html" class="text-sm font-semibold text-slate-300 hover:text-brand-sky px-3 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+          <a href="directory.html" class="text-sm font-semibold text-[#d1d5db] hover:text-brand-sky px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
             Full Local Directory
           </a>
           <a href="for-pros.html" aria-current="page" class="text-sm font-bold text-brand-sky px-3 py-2 rounded-lg bg-brand-surface border border-brand-sky/30">
             Advertise / Pricing
           </a>
-          <a href="#giveaway" class="text-sm font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+          <a href="#giveaway" class="text-sm font-semibold text-[#d1d5db] hover:text-white px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
             Free 3-Mo Spot
           </a>
-          <a href="index.html?pro=badger-state-plumbing" class="text-sm font-semibold text-brand-sky hover:text-sky-300 px-3 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+          <a href="index.html?pro=badger-state-plumbing" class="text-sm font-semibold text-brand-sky hover:text-sky-300 px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
             Sample Card
           </a>
         </nav>
 
         <!-- Primary Get Featured CTA -->
-        <a href="#pricing" class="px-3.5 sm:px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-sm shadow-blue-600/25 transition-all shrink-0">
+        <a href="#pricing" class="px-3.5 sm:px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-sm shadow-black/35 transition-all shrink-0">
           Get Featured
         </a>
 
         <!-- Mobile Menu Toggle -->
-        <button id="btn-mobile-menu" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-slate-200 font-bold text-xs transition-colors shrink-0">
+        <button id="btn-mobile-menu" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-[#e5e7eb] font-bold text-xs transition-colors shrink-0">
           <svg id="icon-menu-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
           <svg id="icon-menu-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           <span>Menu</span>
@@ -153,23 +153,23 @@
     <!-- Smooth Dark Slide-Down Mobile Navigation Drawer -->
     <div id="mobile-menu" class="lg:hidden border-t border-brand-border/60 bg-brand-surface/95 backdrop-blur-md">
       <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1" aria-label="Mobile navigation">
-        <a href="index.html#directory" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800/80 hover:text-white transition-colors">
+        <a href="index.html#directory" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-[#e5e7eb] hover:bg-white/[0.06] hover:text-white transition-colors">
           <span>Top Pros</span>
-          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+          <svg class="w-4 h-4 text-[#6b7280]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
         </a>
-        <a href="directory.html" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800/80 hover:text-brand-sky transition-colors">
+        <a href="directory.html" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-[#e5e7eb] hover:bg-white/[0.06] hover:text-brand-sky transition-colors">
           <span>Full Local Directory</span>
-          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+          <svg class="w-4 h-4 text-[#6b7280]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
         </a>
-        <a href="for-pros.html" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold text-brand-sky bg-slate-800/50 transition-colors">
+        <a href="for-pros.html" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold text-brand-sky bg-white/[0.06] transition-colors">
           <span>Advertise / Get Featured</span>
           <span class="text-[11px] font-bold text-brand-emerald">$7.99/mo</span>
         </a>
-        <a href="for-pros.html#giveaway" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800/80 hover:text-white transition-colors">
+        <a href="for-pros.html#giveaway" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-[#e5e7eb] hover:bg-white/[0.06] hover:text-white transition-colors">
           <span>Win a Free 3-Month Spot</span>
           <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/35 text-emerald-300">Free</span>
         </a>
-        <a href="index.html?pro=badger-state-plumbing" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold text-brand-sky hover:bg-slate-800/80 transition-colors">
+        <a href="index.html?pro=badger-state-plumbing" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold text-brand-sky hover:bg-white/[0.06] transition-colors">
           <span>Preview Sample Card</span>
           <svg class="w-4 h-4 text-brand-sky" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
         </a>
@@ -180,17 +180,17 @@
   <main class="flex-1">
     <!-- ===================== GET YOUR BUSINESS FEATURED (ADVERTISE & GIVEAWAY) ===================== -->
     <section id="pricing" class="relative overflow-hidden border-b border-brand-border/60 bg-gradient-to-b from-brand-surface/70 via-brand-dark to-brand-dark pt-12 sm:pt-16 pb-12 sm:pb-16">
-      <div class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[680px] h-[320px] bg-brand-blue/15 blur-[110px] rounded-full"></div>
+      <div class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[680px] h-[320px] bg-white/[0.04] blur-[120px] rounded-full"></div>
 
       <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
         <div class="text-center max-w-2xl mx-auto mb-10">
-          <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-blue/15 border border-brand-sky/35 text-brand-sky text-xs font-extrabold uppercase tracking-wider mb-5">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-surface border border-brand-border text-[#d1d5db] text-xs font-extrabold uppercase tracking-wider mb-5">
             For Local Pros &amp; Contractors
           </div>
           <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.1] mb-4">
             Get Your Business <span class="text-brand-sky">Featured</span>
           </h1>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p class="text-sm sm:text-base text-[#d1d5db] leading-relaxed">
             No call centers. No lead selling. Stand out at the top of Washington County homeowners' screens — claim a Featured Pro spot today or enter our free drawing to win 3 months on us.
           </p>
         </div>
@@ -198,27 +198,27 @@
         <!-- Two-Card Comparison -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           <!-- Card 1: Paid Featured Pro Plan -->
-          <div class="rounded-3xl bg-gradient-to-br from-[#0f1d38] via-brand-card to-emerald-950/25 border border-brand-emerald/45 spotlight-glow p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-            <div class="pointer-events-none absolute -right-14 -top-14 w-44 h-44 bg-brand-blue/20 blur-[65px] rounded-full"></div>
+          <div class="rounded-3xl bg-gradient-to-br from-brand-card via-brand-card to-[#131b18] border border-brand-emerald/45 spotlight-glow p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+            <div class="pointer-events-none absolute -right-14 -top-14 w-44 h-44 bg-white/[0.03] blur-[65px] rounded-full"></div>
 
             <div class="relative z-10">
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="px-2.5 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[11px] font-black uppercase tracking-wider">
                   ★ Best Visibility
                 </span>
-                <span class="text-xs font-semibold text-slate-400">Cancel anytime</span>
+                <span class="text-xs font-semibold text-[#9ca3af]">Cancel anytime</span>
               </div>
 
               <h2 class="text-xl sm:text-2xl font-black text-white mb-2">Featured Pro Plan</h2>
               <div class="flex items-baseline gap-2 mb-1">
                 <span class="text-3xl sm:text-4xl font-black text-white">$7.99</span>
-                <span class="text-sm font-semibold text-slate-400">/month</span>
+                <span class="text-sm font-semibold text-[#9ca3af]">/month</span>
               </div>
               <p class="text-xs font-semibold text-brand-sky mb-6">
-                Or $79/year <span class="text-slate-400 font-normal">(save over 17% — 2 months free)</span>
+                Or $79/year <span class="text-[#9ca3af] font-normal">(save over 17% — 2 months free)</span>
               </p>
 
-              <ul class="space-y-3 text-sm text-slate-200 mb-8">
+              <ul class="space-y-3 text-sm text-[#e5e7eb] mb-8">
                 <li class="flex items-start gap-2.5">
                   <svg class="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span><strong class="text-white">Top Featured Spotlight banner</strong> rotation above all listings</span>
@@ -242,7 +242,7 @@
               </ul>
             </div>
 
-            <button id="btn-claim-featured" type="button" class="relative z-10 w-full py-3.5 px-6 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-sm shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2">
+            <button id="btn-claim-featured" type="button" class="relative z-10 w-full py-3.5 px-6 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-sm shadow-lg shadow-black/35 transition-all flex items-center justify-center gap-2">
               <span>Claim Featured Spot</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
             </button>
@@ -252,24 +252,24 @@
           <div class="rounded-3xl bg-brand-card border border-brand-border p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="px-2.5 py-0.5 rounded-full bg-brand-blue/15 border border-brand-sky/35 text-brand-sky text-[11px] font-black uppercase tracking-wider">
+                <span class="px-2.5 py-0.5 rounded-full bg-brand-surface border border-brand-border text-[#d1d5db] text-[11px] font-black uppercase tracking-wider">
                   Free Launch Drawing
                 </span>
-                <span class="text-xs font-semibold text-slate-400">No card required</span>
+                <span class="text-xs font-semibold text-[#9ca3af]">No card required</span>
               </div>
 
               <h2 class="text-xl sm:text-2xl font-black text-white mb-2">Free 3-Month Featured Giveaway</h2>
               <div class="flex items-baseline gap-2 mb-1">
                 <span class="text-3xl sm:text-4xl font-black text-white">$0</span>
-                <span class="text-sm font-semibold text-slate-400">to enter</span>
+                <span class="text-sm font-semibold text-[#9ca3af]">to enter</span>
               </div>
               <p class="text-xs font-semibold text-emerald-300 mb-6">
                 Free directory listing included with every entry
               </p>
 
-              <ul class="space-y-3 text-sm text-slate-300 mb-8">
+              <ul class="space-y-3 text-sm text-[#d1d5db] mb-8">
                 <li class="flex items-start gap-2.5">
-                  <span class="w-6 h-6 rounded-full bg-brand-blue/20 border border-brand-sky/40 text-brand-sky text-xs font-black flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span class="w-6 h-6 rounded-full bg-brand-surface border border-brand-border text-[#f3f4f6] text-xs font-black flex items-center justify-center shrink-0 mt-0.5">1</span>
                   <span>Submit a complete local business listing below for <strong class="text-white">1 entry</strong></span>
                 </li>
                 <li class="flex items-start gap-2.5">
@@ -283,7 +283,7 @@
               </ul>
             </div>
 
-            <a href="#giveaway" class="w-full py-3.5 px-6 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-sky/40 text-brand-sky font-extrabold text-sm transition-colors flex items-center justify-center gap-2">
+            <a href="#giveaway" class="w-full py-3.5 px-6 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-sky/40 text-brand-sky font-extrabold text-sm transition-colors flex items-center justify-center gap-2">
               <span>Enter the Free Drawing</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"/></svg>
             </a>
@@ -296,7 +296,7 @@
     <section id="giveaway" class="bg-brand-dark py-12 sm:py-16">
       <div class="max-w-4xl mx-auto px-4 sm:px-6">
         <div class="rounded-3xl bg-brand-card border border-brand-border p-6 sm:p-10 shadow-2xl relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-56 h-56 bg-brand-blue/15 blur-[80px] rounded-full pointer-events-none"></div>
+          <div class="absolute top-0 right-0 w-56 h-56 bg-white/[0.03] blur-[80px] rounded-full pointer-events-none"></div>
 
           <div class="relative z-10">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-emerald/15 border border-brand-emerald/35 text-emerald-300 text-xs font-extrabold uppercase tracking-wider mb-4">
@@ -305,19 +305,19 @@
             <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-3">
               Submit Your Business &amp; Enter to Win
             </h2>
-            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mb-8">
+            <p class="text-sm sm:text-base text-[#d1d5db] leading-relaxed max-w-2xl mb-8">
               Submitting this form <strong class="text-white">adds your business free</strong> to the Washington County directory (with your shareable digital business card) <strong class="text-brand-sky">and</strong> enters you into the <strong class="text-white">Free 3-Month Featured Spot</strong> drawing. Takes 30 seconds.
             </p>
 
             <!-- Submission Form -->
             <form id="giveaway-form" class="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <label for="f-name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Business Name *</label>
-                <input id="f-name" required type="text" placeholder="e.g., Kettle Moraine Electric" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+                <label for="f-name" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Business Name *</label>
+                <input id="f-name" required type="text" placeholder="e.g., Kettle Moraine Electric" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
               </div>
 
               <div>
-                <label for="f-trade" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Trade / Category *</label>
+                <label for="f-trade" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Trade / Category *</label>
                 <select id="f-trade" required class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white outline-none transition-colors">
                   <option value="Painting">Painting</option>
                   <option value="Plumbing">Plumbing</option>
@@ -330,42 +330,42 @@
               </div>
 
               <div>
-                <label for="f-city" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">City / Service Area *</label>
-                <input id="f-city" required type="text" placeholder="e.g., West Bend, WI" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+                <label for="f-city" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">City / Service Area *</label>
+                <input id="f-city" required type="text" placeholder="e.g., West Bend, WI" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
               </div>
 
               <div>
-                <label for="f-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Phone Number *</label>
-                <input id="f-phone" required type="tel" placeholder="e.g., 262-555-0144" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+                <label for="f-phone" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Phone Number *</label>
+                <input id="f-phone" required type="tel" placeholder="e.g., 262-555-0144" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
               </div>
 
               <div>
-                <label for="f-email" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Email or Best Contact *</label>
-                <input id="f-email" required type="email" placeholder="e.g., owner@business.com" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+                <label for="f-email" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Email or Best Contact *</label>
+                <input id="f-email" required type="email" placeholder="e.g., owner@business.com" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
               </div>
 
               <div>
-                <label for="f-website" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Website <span class="text-slate-500 font-normal normal-case">(optional)</span></label>
-                <input id="f-website" type="text" placeholder="e.g., yourbusiness.com" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+                <label for="f-website" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Website <span class="text-[#6b7280] font-normal normal-case">(optional)</span></label>
+                <input id="f-website" type="text" placeholder="e.g., yourbusiness.com" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
               </div>
 
               <div class="md:col-span-2">
-                <label for="f-referred-by" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                <label for="f-referred-by" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">
                   Referred By <span class="text-emerald-300 font-semibold normal-case">(Optional &mdash; +2 Bonus Entries)</span>
                 </label>
-                <input id="f-referred-by" type="text" placeholder="Contractor or business name who referred you" class="w-full bg-brand-dark border border-brand-border focus:border-brand-emerald rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+                <input id="f-referred-by" type="text" placeholder="Contractor or business name who referred you" class="w-full bg-brand-dark border border-brand-border focus:border-brand-emerald rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
               </div>
 
               <div class="md:col-span-2">
-                <label for="f-tagline" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Short Tagline / Bio</label>
-                <textarea id="f-tagline" rows="3" placeholder="One or two sentences about what you do best..." class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500 outline-none transition-colors resize-none"></textarea>
+                <label for="f-tagline" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Short Tagline / Bio</label>
+                <textarea id="f-tagline" rows="3" placeholder="One or two sentences about what you do best..." class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors resize-none"></textarea>
               </div>
 
               <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                <p class="text-xs text-slate-400">
+                <p class="text-xs text-[#9ca3af]">
                   No purchase necessary. Free to enter &amp; list your business. Submitting adds you to the directory and enters you in the drawing.
                 </p>
-                <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-sm shadow-lg shadow-blue-600/20 transition-all shrink-0">
+                <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-sm shadow-lg shadow-black/30 transition-all shrink-0">
                   Add Listing &amp; Enter Drawing
                 </button>
               </div>
@@ -375,7 +375,7 @@
             <div id="giveaway-success" class="hidden mt-6 p-5 rounded-2xl bg-emerald-950/50 border border-brand-emerald/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h3 class="font-extrabold text-emerald-300 text-base">Listing submitted &amp; giveaway entry received!</h3>
-                <p id="giveaway-success-text" class="text-sm text-slate-300 mt-0.5"></p>
+                <p id="giveaway-success-text" class="text-sm text-[#d1d5db] mt-0.5"></p>
               </div>
               <a href="index.html#directory" class="px-4 py-2.5 rounded-xl bg-brand-emerald hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shrink-0 transition-colors text-center">
                 Back to Directory ↗
@@ -389,17 +389,17 @@
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="border-t border-brand-border bg-brand-dark py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9ca3af]">
       <div class="flex items-center gap-2">
         <span class="w-6 h-6 rounded-lg bg-brand-blue text-white font-black text-xs flex items-center justify-center">W</span>
-        <span>Built for <strong class="text-slate-200">Washington County, WI</strong> &bull; No Lead Selling &bull; No Spam</span>
+        <span>Built for <strong class="text-[#e5e7eb]">Washington County, WI</strong> &bull; No Lead Selling &bull; No Spam</span>
       </div>
       <div class="flex items-center gap-4">
-        <a href="index.html" class="text-slate-400 hover:text-brand-sky font-semibold transition-colors">
+        <a href="index.html" class="text-[#9ca3af] hover:text-brand-sky font-semibold transition-colors">
           Home
         </a>
-        <span class="text-slate-700" aria-hidden="true">&bull;</span>
-        <a href="directory.html" class="text-slate-400 hover:text-brand-sky font-semibold transition-colors">
+        <span class="text-[#374151]" aria-hidden="true">&bull;</span>
+        <a href="directory.html" class="text-[#9ca3af] hover:text-brand-sky font-semibold transition-colors">
           Full Local Directory
         </a>
       </div>
@@ -408,7 +408,7 @@
 
   <!-- ===================== TOAST NOTIFICATION ===================== -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200">
-    <div id="toast-msg" class="px-4 py-2.5 rounded-xl bg-brand-blue text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-blue-900/40">
+    <div id="toast-msg" class="px-4 py-2.5 rounded-xl bg-brand-blue text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-black/50">
       Submitted!
     </div>
   </div>

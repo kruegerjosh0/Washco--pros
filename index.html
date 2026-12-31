@@ -45,14 +45,14 @@
       --brand-sky-rgb: 56 189 248;
       --brand-emerald: #10b981;
       --brand-emerald-rgb: 16 185 129;
-      --brand-dark: #090d16;
-      --brand-dark-rgb: 9 13 22;
-      --brand-surface: #111827;
-      --brand-surface-rgb: 17 24 39;
-      --brand-card: #161f32;
-      --brand-card-rgb: 22 31 50;
-      --brand-border: #243047;
-      --brand-border-rgb: 36 48 71;
+      --brand-dark: #0c0e11;
+      --brand-dark-rgb: 12 14 17;
+      --brand-surface: #111418;
+      --brand-surface-rgb: 17 20 24;
+      --brand-card: #15181d;
+      --brand-card-rgb: 21 24 29;
+      --brand-border: #262a33;
+      --brand-border-rgb: 38 42 51;
     }
     /* Subtle scrollbar hiding for horizontal filter pills on mobile */
     .no-scrollbar::-webkit-scrollbar {
@@ -64,11 +64,11 @@
     }
     /* Subtle blue/emerald tint for featured cards */
     .featured-glow {
-      box-shadow: 0 0 0 1px rgb(var(--brand-emerald-rgb) / 0.28), 0 12px 28px -14px rgb(var(--brand-blue-rgb) / 0.3);
+      box-shadow: 0 0 0 1px rgb(var(--brand-emerald-rgb) / 0.24), 0 12px 28px -16px rgba(0, 0, 0, 0.55);
     }
     /* Stronger premium glow for the Featured Spotlight hero card */
     .spotlight-glow {
-      box-shadow: 0 0 0 1px rgb(var(--brand-emerald-rgb) / 0.45), 0 22px 48px -18px rgb(var(--brand-blue-rgb) / 0.42), 0 0 40px -20px rgb(var(--brand-emerald-rgb) / 0.35);
+      box-shadow: 0 0 0 1px rgb(var(--brand-emerald-rgb) / 0.32), 0 20px 44px -20px rgba(0, 0, 0, 0.65);
     }
     /* Live design presets driven by Firestore sites/washco-pros.design */
     [data-nav="solid"] header {
@@ -96,7 +96,7 @@
     }
     [data-hero="bold"] main > section:first-child,
     [data-hero="gradient"] main > section:first-child {
-      background: linear-gradient(135deg, rgb(var(--brand-blue-rgb) / 0.16), rgb(var(--brand-dark-rgb) / 1) 55%, rgb(var(--brand-emerald-rgb) / 0.12));
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgb(var(--brand-dark-rgb) / 1) 55%, rgb(var(--brand-emerald-rgb) / 0.07));
     }
     [data-hero="left"] main > section:first-child > div:last-child {
       text-align: left;
@@ -139,19 +139,19 @@
     }
   </style>
 </head>
-<body class="bg-brand-dark text-slate-100 font-sans antialiased selection:bg-brand-blue selection:text-white min-h-screen flex flex-col">
+<body class="bg-brand-dark text-[#f3f4f6] font-sans antialiased selection:bg-brand-blue selection:text-white min-h-screen flex flex-col">
 
   <!-- ===================== TOP NAVIGATION BAR ===================== -->
   <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand Logo (Left) -->
       <a href="#top" class="flex items-center gap-2.5 group shrink-0">
-        <span class="w-9 h-9 rounded-xl bg-brand-blue text-white font-black text-lg flex items-center justify-center shadow-sm shadow-blue-500/20 group-hover:scale-105 transition-transform">
+        <span class="w-9 h-9 rounded-xl bg-brand-blue text-white font-black text-lg flex items-center justify-center shadow-sm shadow-black/30 group-hover:scale-105 transition-transform">
           W
         </span>
         <div class="flex flex-col leading-tight">
           <span class="font-extrabold text-white tracking-tight text-base sm:text-lg">WashCo <span class="text-brand-sky">Pros</span></span>
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 hidden sm:block">Washington County, WI</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#9ca3af] hidden sm:block">Washington County, WI</span>
         </div>
       </a>
 
@@ -159,30 +159,30 @@
       <div class="flex items-center gap-2 sm:gap-3">
         <!-- Desktop Inline Nav Links -->
         <nav class="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
-          <a href="#directory" class="text-sm font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+          <a href="#directory" class="text-sm font-semibold text-[#d1d5db] hover:text-white px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
             Top Pros
           </a>
-          <a href="directory.html" class="text-sm font-semibold text-slate-300 hover:text-brand-sky px-3 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+          <a href="directory.html" class="text-sm font-semibold text-[#d1d5db] hover:text-brand-sky px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
             Full Local Directory
           </a>
-          <a href="for-pros.html" class="text-sm font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+          <a href="for-pros.html" class="text-sm font-semibold text-[#d1d5db] hover:text-white px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
             Advertise / Get Featured
           </a>
-          <a href="for-pros.html#giveaway" class="text-sm font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+          <a href="for-pros.html#giveaway" class="text-sm font-semibold text-[#d1d5db] hover:text-white px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
             Free 3-Mo Spot
           </a>
-          <button id="btn-sample-card" type="button" class="text-sm font-semibold text-brand-sky hover:text-sky-300 px-3 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+          <button id="btn-sample-card" type="button" class="text-sm font-semibold text-brand-sky hover:text-sky-300 px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
             Sample Card
           </button>
         </nav>
 
         <!-- Primary Get Featured CTA (Mobile + Desktop) -->
-        <a href="for-pros.html" class="px-3.5 sm:px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-sm shadow-blue-600/25 transition-all shrink-0">
+        <a href="for-pros.html" class="px-3.5 sm:px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-sm shadow-black/35 transition-all shrink-0">
           Get Featured
         </a>
 
         <!-- Mobile Menu Toggle Button -->
-        <button id="btn-mobile-menu" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-slate-200 font-bold text-xs transition-colors shrink-0">
+        <button id="btn-mobile-menu" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-[#e5e7eb] font-bold text-xs transition-colors shrink-0">
           <svg id="icon-menu-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
           <svg id="icon-menu-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           <span>Menu</span>
@@ -193,23 +193,23 @@
     <!-- Smooth Dark Slide-Down Mobile Navigation Drawer -->
     <div id="mobile-menu" class="lg:hidden border-t border-brand-border/60 bg-brand-surface/95 backdrop-blur-md">
       <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1" aria-label="Mobile navigation">
-        <a href="#directory" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800/80 hover:text-white transition-colors">
+        <a href="#directory" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-[#e5e7eb] hover:bg-white/[0.06] hover:text-white transition-colors">
           <span>Top Pros</span>
-          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+          <svg class="w-4 h-4 text-[#6b7280]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
         </a>
-        <a href="directory.html" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800/80 hover:text-brand-sky transition-colors">
+        <a href="directory.html" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-[#e5e7eb] hover:bg-white/[0.06] hover:text-brand-sky transition-colors">
           <span>Full Local Directory</span>
-          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+          <svg class="w-4 h-4 text-[#6b7280]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
         </a>
-        <a href="for-pros.html" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800/80 hover:text-white transition-colors">
+        <a href="for-pros.html" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-[#e5e7eb] hover:bg-white/[0.06] hover:text-white transition-colors">
           <span>Advertise / Get Featured</span>
           <span class="text-[11px] font-bold text-brand-emerald">$7.99/mo</span>
         </a>
-        <a href="for-pros.html#giveaway" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800/80 hover:text-white transition-colors">
+        <a href="for-pros.html#giveaway" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-[#e5e7eb] hover:bg-white/[0.06] hover:text-white transition-colors">
           <span>Win a Free 3-Month Spot</span>
           <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/35 text-emerald-300">Free</span>
         </a>
-        <button id="btn-sample-card-mobile" type="button" class="mobile-menu-link w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold text-brand-sky hover:bg-slate-800/80 transition-colors text-left">
+        <button id="btn-sample-card-mobile" type="button" class="mobile-menu-link w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold text-brand-sky hover:bg-white/[0.06] transition-colors text-left">
           <span>Preview Sample Card</span>
           <svg class="w-4 h-4 text-brand-sky" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
         </button>
@@ -221,11 +221,11 @@
   <main id="top" class="flex-1">
     <section class="relative overflow-hidden border-b border-brand-border/60">
       <!-- Subtle background radial gradient -->
-      <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[360px] bg-brand-blue/15 blur-[110px] rounded-full"></div>
+      <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[360px] bg-white/[0.04] blur-[120px] rounded-full"></div>
 
       <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-14 pb-12 sm:pt-20 sm:pb-16 text-center relative z-10">
         <!-- Eyebrow Badge -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-surface border border-brand-border text-xs font-semibold text-slate-300 mb-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-surface border border-brand-border text-xs font-semibold text-[#d1d5db] mb-6">
           <span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
           Direct-to-Pro Local Directory &amp; Digital Cards
         </div>
@@ -234,28 +234,28 @@
           Real Local Pros in <span class="text-brand-sky">Washington County.</span>
         </h1>
 
-        <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
+        <p class="text-base sm:text-lg text-[#d1d5db] max-w-2xl mx-auto leading-relaxed mb-8">
           No call centers. No fake listings. No selling your phone number to five competing contractors. Direct calls and texts only.
         </p>
 
         <!-- Primary CTA -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-9">
-          <a href="#directory" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-sm sm:text-base shadow-lg shadow-blue-600/20 transition-all">
+          <a href="#directory" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-sm sm:text-base shadow-lg shadow-black/30 transition-all">
             Browse Local Pros
           </a>
         </div>
 
         <!-- 3 Trust Pills -->
-        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-semibold text-slate-300">
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800">
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-semibold text-[#d1d5db]">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-surface border border-brand-border">
             <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             Real Locals Only
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-surface border border-brand-border">
             <svg class="w-4 h-4 text-brand-sky" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
             Direct Contact
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-surface border border-brand-border">
             <svg class="w-4 h-4 text-brand-sky" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
             No Account Needed
           </span>
@@ -268,24 +268,24 @@
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
         <div>
           <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Local Pro Directory</h2>
-          <p class="text-sm text-slate-400 mt-1">Tap any business to open their shareable digital business card.</p>
+          <p class="text-sm text-[#9ca3af] mt-1">Tap any business to open their shareable digital business card.</p>
         </div>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
           <!-- Search Input -->
           <div class="relative flex-1 sm:w-72 lg:w-80">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-[#9ca3af] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
             </svg>
             <input
               id="search-input"
               type="text"
               placeholder="Search business or city (e.g. West Bend)..."
-              class="w-full bg-brand-surface border border-brand-border focus:border-brand-sky rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition-colors"
+              class="w-full bg-brand-surface border border-brand-border focus:border-brand-sky rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors"
             />
           </div>
 
-          <a href="directory.html" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border hover:border-brand-sky/45 text-brand-sky font-bold text-sm transition-colors shrink-0">
+          <a href="directory.html" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border hover:border-brand-sky/45 text-brand-sky font-bold text-sm transition-colors shrink-0">
             Browse Full Directory
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
           </a>
@@ -293,17 +293,17 @@
       </div>
 
       <!-- Homeowner & Spotlight Rotating Carousel -->
-      <div id="spotlight-banner" class="hidden mb-10 rounded-3xl bg-gradient-to-br from-[#0f1d38] via-brand-card to-emerald-950/35 border border-brand-emerald/45 spotlight-glow overflow-hidden relative select-none">
+      <div id="spotlight-banner" class="hidden mb-10 rounded-3xl bg-gradient-to-br from-brand-card via-brand-card to-[#131b18] border border-brand-emerald/45 spotlight-glow overflow-hidden relative select-none">
         <!-- Decorative ambient glows -->
-        <div class="pointer-events-none absolute -right-20 -top-20 w-72 h-72 bg-brand-blue/20 blur-[90px] rounded-full"></div>
-        <div class="pointer-events-none absolute -left-16 -bottom-16 w-64 h-64 bg-brand-emerald/15 blur-[80px] rounded-full"></div>
+        <div class="pointer-events-none absolute -right-20 -top-20 w-72 h-72 bg-white/[0.03] blur-[90px] rounded-full"></div>
+        <div class="pointer-events-none absolute -left-16 -bottom-16 w-64 h-64 bg-brand-emerald/[0.06] blur-[80px] rounded-full"></div>
 
         <!-- Top Header Ribbon -->
-        <div id="carousel-ribbon" class="relative z-10 px-6 sm:px-8 lg:px-9 py-3 bg-gradient-to-r from-brand-emerald/20 via-brand-blue/15 to-transparent border-b border-brand-emerald/25 flex items-center justify-between gap-3">
+        <div id="carousel-ribbon" class="relative z-10 px-6 sm:px-8 lg:px-9 py-3 bg-gradient-to-r from-brand-emerald/12 via-white/[0.02] to-transparent border-b border-brand-emerald/25 flex items-center justify-between gap-3">
           <span id="carousel-ribbon-label" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-widest text-emerald-300">
             ★ Featured Local Pro
           </span>
-          <span id="spotlight-counter" class="text-[11px] font-bold text-slate-300 bg-brand-dark/60 border border-brand-border/80 px-2.5 py-0.5 rounded-full">
+          <span id="spotlight-counter" class="text-[11px] font-bold text-[#d1d5db] bg-brand-dark/60 border border-brand-border/80 px-2.5 py-0.5 rounded-full">
             Slide 1 of 1
           </span>
         </div>
@@ -318,11 +318,11 @@
           <div id="spotlight-controls" class="mt-6 pt-4 border-t border-brand-border/60 flex items-center justify-between gap-3">
             <div class="flex items-center gap-2" id="spotlight-dots" aria-label="Carousel pagination"></div>
             <div class="flex items-center gap-2">
-              <span class="hidden sm:inline text-[11px] font-medium text-slate-400 mr-1">Auto-rotates &bull; Swipe or tap arrows</span>
-              <button id="spotlight-prev" type="button" aria-label="Previous slide" class="w-9 h-9 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-slate-200 hover:text-white flex items-center justify-center transition-colors">
+              <span class="hidden sm:inline text-[11px] font-medium text-[#9ca3af] mr-1">Auto-rotates &bull; Swipe or tap arrows</span>
+              <button id="spotlight-prev" type="button" aria-label="Previous slide" class="w-9 h-9 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-[#e5e7eb] hover:text-white flex items-center justify-center transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
               </button>
-              <button id="spotlight-next" type="button" aria-label="Next slide" class="w-9 h-9 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-slate-200 hover:text-white flex items-center justify-center transition-colors">
+              <button id="spotlight-next" type="button" aria-label="Next slide" class="w-9 h-9 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-[#e5e7eb] hover:text-white flex items-center justify-center transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
               </button>
             </div>
@@ -336,7 +336,7 @@
       </div>
 
       <!-- Results Count -->
-      <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 mb-4">
+      <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#9ca3af] mb-4">
         <span id="results-label">Showing all pros</span>
         <span id="results-count" class="text-brand-sky">0 Listings</span>
       </div>
@@ -356,7 +356,7 @@
           <div>
             <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-1">★ Featured Spots Open</p>
             <h3 class="text-lg sm:text-xl font-black text-white leading-snug">Want your business pinned right here?</h3>
-            <p class="text-sm text-slate-300 mt-1 max-w-xl">
+            <p class="text-sm text-[#d1d5db] mt-1 max-w-xl">
               Featured spots are capped at 3–4 local pros per trade. Claim a top spot for $7.99/mo or enter to win a Free 3-Month Featured Spot.
             </p>
           </div>
@@ -374,7 +374,7 @@
       <!-- Standard Pros Container (small compact cards for active/free listings) -->
       <div id="standard-section">
         <div id="standard-header" class="flex items-center gap-2 mb-4 hidden">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">More Local Pros</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#9ca3af]">More Local Pros</span>
           <div class="h-px flex-1 bg-brand-border/60"></div>
         </div>
         <div id="standard-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -382,10 +382,10 @@
 
       <!-- View Full Local Directory Link -->
       <div class="mt-8 pt-6 border-t border-brand-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p class="text-xs sm:text-sm text-slate-400">
+        <p class="text-xs sm:text-sm text-[#9ca3af]">
           Looking for a quick compact list of every local business name and phone number?
         </p>
-        <a href="directory.html" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border hover:border-brand-sky/40 text-brand-sky font-bold text-xs sm:text-sm transition-colors shrink-0">
+        <a href="directory.html" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border hover:border-brand-sky/40 text-brand-sky font-bold text-xs sm:text-sm transition-colors shrink-0">
           View Full Local Directory
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
         </a>
@@ -394,7 +394,7 @@
       <!-- Empty State -->
       <div id="empty-state" class="hidden text-center py-16 px-4 rounded-2xl bg-brand-surface border border-dashed border-brand-border">
         <p class="text-lg font-bold text-white mb-1">No local pros found for that filter.</p>
-        <p class="text-sm text-slate-400 mb-4">Try clearing your search or switching back to All trades.</p>
+        <p class="text-sm text-[#9ca3af] mb-4">Try clearing your search or switching back to All trades.</p>
         <button id="btn-reset-filters" type="button" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-sm transition-colors">
           Reset Filters
         </button>
@@ -405,13 +405,13 @@
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="border-t border-brand-border bg-brand-dark py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9ca3af]">
       <div class="flex items-center gap-2">
         <span class="w-6 h-6 rounded-lg bg-brand-blue text-white font-black text-xs flex items-center justify-center">W</span>
-        <span>Built for <strong class="text-slate-200">Washington County, WI</strong> &bull; No Lead Selling &bull; No Spam</span>
+        <span>Built for <strong class="text-[#e5e7eb]">Washington County, WI</strong> &bull; No Lead Selling &bull; No Spam</span>
       </div>
       <div class="flex items-center gap-4">
-        <a href="directory.html" class="text-slate-400 hover:text-brand-sky font-semibold transition-colors">
+        <a href="directory.html" class="text-[#9ca3af] hover:text-brand-sky font-semibold transition-colors">
           Full Local Directory
         </a>
       </div>
@@ -424,14 +424,14 @@
       <!-- Modal Header Bar -->
       <div class="px-4 sm:px-6 py-3.5 bg-brand-surface border-b border-brand-border/80 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2 min-w-0">
-          <span id="card-url-pill" class="text-[11px] font-mono text-slate-300 bg-brand-dark border border-brand-border px-2.5 py-1 rounded-full truncate">
+          <span id="card-url-pill" class="text-[11px] font-mono text-[#d1d5db] bg-brand-dark border border-brand-border px-2.5 py-1 rounded-full truncate">
             washcopros.com/card
           </span>
           <span id="card-featured-badge" class="hidden shrink-0 px-2 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[10px] font-black uppercase tracking-wider">
             ★ Featured
           </span>
         </div>
-        <button id="btn-close-card" type="button" aria-label="Close card" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-colors shrink-0">
+        <button id="btn-close-card" type="button" aria-label="Close card" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-[#e5e7eb] flex items-center justify-center transition-colors shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -439,7 +439,7 @@
       <!-- Modal Body -->
       <div class="p-4 sm:p-6 space-y-4">
         <!-- Landscape 1.75:1 Business Card Canvas Preview -->
-        <div class="w-full rounded-2xl overflow-hidden border border-slate-700/80 bg-[#0b1120] shadow-2xl shadow-black/60">
+        <div class="w-full rounded-2xl overflow-hidden border border-brand-border bg-[#0c0e11] shadow-2xl shadow-black/60">
           <canvas
             id="card-canvas"
             width="1400"
@@ -452,22 +452,22 @@
 
         <!-- Direct Quick Actions (Call / Text / Website) -->
         <div id="card-quick-actions" class="grid grid-cols-3 gap-2">
-          <a id="card-call" href="#" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
+          <a id="card-call" href="#" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
             <svg class="w-4 h-4 text-brand-emerald shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
             <span>Call</span>
           </a>
-          <a id="card-text" href="#" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
+          <a id="card-text" href="#" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
             <svg class="w-4 h-4 text-brand-sky shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
             <span>Text</span>
           </a>
-          <a id="card-website" href="#" target="_blank" rel="noopener noreferrer" class="hidden flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
+          <a id="card-website" href="#" target="_blank" rel="noopener noreferrer" class="hidden flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
             <svg class="w-4 h-4 text-brand-sky shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253M3.284 14.253A8.959 8.959 0 013 12c0-.778.099-1.533.284-2.253"/></svg>
             <span>Website</span>
           </a>
         </div>
 
         <!-- Primary Action: Share Card Image -->
-        <button id="btn-share-card-image" type="button" class="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-sm shadow-lg shadow-blue-600/25 transition-all">
+        <button id="btn-share-card-image" type="button" class="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-sm shadow-lg shadow-black/35 transition-all">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
           Share Card Image
         </button>
@@ -480,18 +480,18 @@
 
         <!-- Compact 2-Column Row: Save Card PNG & Save .vcf -->
         <div class="grid grid-cols-2 gap-2.5">
-          <button id="btn-save-png" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-100 font-bold text-xs transition-colors">
+          <button id="btn-save-png" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-surface hover:bg-white/10 border border-brand-border text-[#f3f4f6] font-bold text-xs transition-colors">
             <svg class="w-4 h-4 text-brand-sky shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
             Save Card PNG
           </button>
-          <button id="btn-save-vcf" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-100 font-bold text-xs transition-colors">
+          <button id="btn-save-vcf" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-surface hover:bg-white/10 border border-brand-border text-[#f3f4f6] font-bold text-xs transition-colors">
             <svg class="w-4 h-4 text-brand-sky shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
             Save .vcf
           </button>
         </div>
 
         <!-- Card Footer -->
-        <div class="pt-3 border-t border-brand-border/70 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+        <div class="pt-3 border-t border-brand-border/70 flex items-center justify-between gap-2 text-[11px] text-[#9ca3af]">
           <span>Powered by <strong class="text-white">WashCo Pros</strong> &mdash; Real Locals Only.</span>
           <button id="btn-back-directory" type="button" class="text-brand-sky font-bold hover:underline shrink-0">
             Close
@@ -503,7 +503,7 @@
 
   <!-- ===================== TOAST NOTIFICATION ===================== -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200">
-    <div id="toast-msg" class="px-4 py-2.5 rounded-xl bg-brand-blue text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-blue-900/40">
+    <div id="toast-msg" class="px-4 py-2.5 rounded-xl bg-brand-blue text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-black/50">
       Copied!
     </div>
   </div>
@@ -556,9 +556,9 @@
         logoUrl: '',
         tags: ['Plumbing & Drain Services', 'Water Heaters', 'Sump Pumps', 'Free Estimates'],
         photos: [
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Plumbing+Service',
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Drain+Clearing',
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Water+Heater'
+          'https://placehold.co/400x300/15181d/38bdf8?text=Plumbing+Service',
+          'https://placehold.co/400x300/15181d/38bdf8?text=Drain+Clearing',
+          'https://placehold.co/400x300/15181d/38bdf8?text=Water+Heater'
         ]
       },
       {
@@ -576,9 +576,9 @@
         logoUrl: '',
         tags: ['Drain Clearing', 'Water Heaters', 'Sump Pumps', 'Emergency Service'],
         photos: [
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Water+Heater',
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Bath+Rough-In',
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Sump+Pump'
+          'https://placehold.co/400x300/15181d/38bdf8?text=Water+Heater',
+          'https://placehold.co/400x300/15181d/38bdf8?text=Bath+Rough-In',
+          'https://placehold.co/400x300/15181d/38bdf8?text=Sump+Pump'
         ]
       },
       {
@@ -594,9 +594,9 @@
         reportedHidden: false,
         currentPeriodEnd: null,
         photos: [
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Architectural+Roof',
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Seamless+Gutters',
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Ridge+Vent'
+          'https://placehold.co/400x300/15181d/38bdf8?text=Architectural+Roof',
+          'https://placehold.co/400x300/15181d/38bdf8?text=Seamless+Gutters',
+          'https://placehold.co/400x300/15181d/38bdf8?text=Ridge+Vent'
         ]
       },
       {
@@ -612,9 +612,9 @@
         reportedHidden: false,
         currentPeriodEnd: null,
         photos: [
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Paver+Patio',
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Mulch+Edge',
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Retaining+Wall'
+          'https://placehold.co/400x300/15181d/38bdf8?text=Paver+Patio',
+          'https://placehold.co/400x300/15181d/38bdf8?text=Mulch+Edge',
+          'https://placehold.co/400x300/15181d/38bdf8?text=Retaining+Wall'
         ]
       },
       {
@@ -630,9 +630,9 @@
         reportedHidden: false,
         currentPeriodEnd: null,
         photos: [
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Ceramic+Coat',
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Interior+Reset',
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Truck+Detail'
+          'https://placehold.co/400x300/15181d/38bdf8?text=Ceramic+Coat',
+          'https://placehold.co/400x300/15181d/38bdf8?text=Interior+Reset',
+          'https://placehold.co/400x300/15181d/38bdf8?text=Truck+Detail'
         ]
       },
       {
@@ -648,9 +648,9 @@
         reportedHidden: false,
         currentPeriodEnd: null,
         photos: [
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Color+Blend',
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Cut+%26+Style',
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Studio+Space'
+          'https://placehold.co/400x300/15181d/38bdf8?text=Color+Blend',
+          'https://placehold.co/400x300/15181d/38bdf8?text=Cut+%26+Style',
+          'https://placehold.co/400x300/15181d/38bdf8?text=Studio+Space'
         ]
       }
     ];
@@ -929,8 +929,8 @@
         btn.type = 'button';
         btn.textContent = trade;
         btn.className = isActive
-          ? 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-brand-blue text-white transition-all shadow-sm shadow-blue-600/20'
-          : 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-brand-surface text-slate-300 border border-brand-border hover:border-slate-500 hover:text-white transition-all';
+          ? 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-brand-blue text-white transition-all shadow-sm shadow-black/30'
+          : 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-brand-surface text-[#d1d5db] border border-brand-border hover:border-neutral-600 hover:text-white transition-all';
         btn.addEventListener('click', () => {
           activeTrade = trade;
           renderFilterPills();
@@ -950,17 +950,17 @@
 
       if (isFeatured) {
         const card = document.createElement('article');
-        card.className = 'featured-glow rounded-3xl bg-gradient-to-br from-[#0f1d38] via-brand-card to-emerald-950/25 border border-brand-emerald/40 hover:border-brand-emerald/60 p-6 sm:p-7 flex flex-col justify-between transition-all';
+        card.className = 'featured-glow rounded-3xl bg-gradient-to-br from-brand-card via-brand-card to-[#131b18] border border-brand-emerald/40 hover:border-brand-emerald/60 p-6 sm:p-7 flex flex-col justify-between transition-all';
 
         const tagsHtml = (Array.isArray(pro.tags) && pro.tags.length > 0)
           ? `<div class="flex flex-wrap items-center gap-1.5 mt-4">${pro.tags.map(tag =>
-              `<span class="px-2.5 py-1 rounded-full bg-brand-dark/70 border border-brand-border text-[11px] font-semibold text-slate-200">${escapeHtml(tag)}</span>`
+              `<span class="px-2.5 py-1 rounded-full bg-brand-dark/70 border border-brand-border text-[11px] font-semibold text-[#e5e7eb]">${escapeHtml(tag)}</span>`
             ).join('')}</div>`
           : '';
 
         const logoHtml = (pro.logoUrl && pro.logoUrl.trim())
-          ? `<img src="${escapeHtml(pro.logoUrl.trim())}" alt="${escapeHtml(pro.businessName)} logo" class="w-14 h-14 rounded-2xl object-cover bg-slate-800 ring-1 ring-white/15 shrink-0" />`
-          : `<div class="w-14 h-14 rounded-2xl bg-brand-blue text-white font-black text-xl flex items-center justify-center shadow-md shadow-blue-600/25 ring-1 ring-white/15 shrink-0">${getInitials(pro.businessName)}</div>`;
+          ? `<img src="${escapeHtml(pro.logoUrl.trim())}" alt="${escapeHtml(pro.businessName)} logo" class="w-14 h-14 rounded-2xl object-cover bg-brand-surface ring-1 ring-white/15 shrink-0" />`
+          : `<div class="w-14 h-14 rounded-2xl bg-brand-blue text-white font-black text-xl flex items-center justify-center shadow-md shadow-black/35 ring-1 ring-white/15 shrink-0">${getInitials(pro.businessName)}</div>`;
 
         card.innerHTML = `
           <div>
@@ -972,7 +972,7 @@
             </div>
             <h3 class="font-black text-white text-xl sm:text-2xl tracking-tight leading-snug">${escapeHtml(pro.businessName)}</h3>
             <p class="text-xs sm:text-sm font-bold text-brand-sky mt-1">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
-            <p class="text-sm text-slate-200 leading-relaxed mt-3">${escapeHtml(pro.bio)}</p>
+            <p class="text-sm text-[#e5e7eb] leading-relaxed mt-3">${escapeHtml(pro.bio)}</p>
             ${tagsHtml}
           </div>
 
@@ -982,12 +982,12 @@
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
                 Call
               </a>
-              <a href="sms:${tel}" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs transition-colors">
+              <a href="sms:${tel}" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs transition-colors">
                 Text
               </a>
             ` : ''}
             ${webUrl ? `
-              <a href="${webUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs transition-colors">
+              <a href="${webUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs transition-colors">
                 Website
               </a>
             ` : ''}
@@ -1005,20 +1005,20 @@
 
       // Small compact card for active & free listings (no full bio or tags)
       const compact = document.createElement('article');
-      compact.className = 'rounded-2xl bg-brand-surface border border-brand-border hover:border-slate-500 p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-colors';
+      compact.className = 'rounded-2xl bg-brand-surface border border-brand-border hover:border-neutral-600 p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-colors';
 
       compact.innerHTML = `
         <div class="min-w-0">
           <h3 class="font-bold text-white text-sm sm:text-[15px] leading-snug">${escapeHtml(pro.businessName)}</h3>
-          <p class="text-xs font-medium text-slate-400 mt-0.5">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
+          <p class="text-xs font-medium text-[#9ca3af] mt-0.5">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           ${tel ? `
-            <a href="tel:${tel}" class="px-2.5 py-1.5 rounded-lg bg-brand-dark hover:bg-slate-800 border border-brand-border text-brand-sky font-bold text-xs transition-colors">
+            <a href="tel:${tel}" class="px-2.5 py-1.5 rounded-lg bg-brand-dark hover:bg-white/[0.07] border border-brand-border text-brand-sky font-bold text-xs transition-colors">
               Call
             </a>
           ` : ''}
-          <button type="button" data-open-card="true" class="px-2.5 py-1.5 rounded-lg bg-brand-blue/15 hover:bg-brand-blue/25 border border-brand-sky/35 text-brand-sky font-bold text-xs transition-colors">
+          <button type="button" data-open-card="true" class="px-2.5 py-1.5 rounded-lg bg-brand-surface hover:bg-white/[0.08] border border-brand-border text-[#f3f4f6] font-bold text-xs transition-colors">
             Card
           </button>
         </div>
@@ -1069,8 +1069,8 @@
         {
           kind: 'homeowner-tips',
           ribbon: 'Homeowner Tip • Washington County, WI',
-          title: 'Stay Ahead of Wisconsin Weather',
-          body: 'Before deep freezes or spring thaws hit, check your sump pump, clear gutters and downspouts, inspect exterior caulk, and book roof or plumbing tune-ups early with a real local pro.'
+          title: 'Winter Pipe & Draft Check',
+          body: 'Before deep freezes hit Washington County, disconnect outdoor hoses, insulate exposed basement pipes, check your sump pump, and seal drafty doors or windows with a real local pro.'
         },
         {
           kind: 'trade-shortcuts',
@@ -1138,12 +1138,12 @@
         carouselRibbonLabelEl.textContent = '★ Featured Local Pro';
 
         const logoHtml = (pro.logoUrl && pro.logoUrl.trim())
-          ? `<img src="${escapeHtml(pro.logoUrl.trim())}" alt="${escapeHtml(pro.businessName)} logo" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover bg-slate-800 shadow-lg ring-1 ring-white/15" />`
-          : `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-brand-blue text-white font-black text-2xl sm:text-3xl flex items-center justify-center shadow-lg shadow-blue-600/30 ring-1 ring-white/15">${getInitials(pro.businessName)}</div>`;
+          ? `<img src="${escapeHtml(pro.logoUrl.trim())}" alt="${escapeHtml(pro.businessName)} logo" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover bg-brand-surface shadow-lg ring-1 ring-white/15" />`
+          : `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-brand-blue text-white font-black text-2xl sm:text-3xl flex items-center justify-center shadow-lg shadow-black/40 ring-1 ring-white/15">${getInitials(pro.businessName)}</div>`;
 
         const tagsHtml = (Array.isArray(pro.tags) && pro.tags.length > 0)
           ? `<div class="flex flex-wrap items-center gap-2 mt-4">${pro.tags.map(tag =>
-              `<span class="px-2.5 py-1 rounded-full bg-brand-dark/65 border border-brand-border text-[11px] font-semibold text-slate-200">${escapeHtml(tag)}</span>`
+              `<span class="px-2.5 py-1 rounded-full bg-brand-dark/65 border border-brand-border text-[11px] font-semibold text-[#e5e7eb]">${escapeHtml(tag)}</span>`
             ).join('')}</div>`
           : '';
 
@@ -1153,20 +1153,20 @@
             <div class="flex-1 min-w-0">
               <p class="text-xs sm:text-sm font-bold text-brand-sky tracking-wide mb-1">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
               <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight mb-3">${escapeHtml(pro.businessName)}</h3>
-              <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-3xl">${escapeHtml(pro.bio || '')}</p>
+              <p class="text-sm sm:text-base text-[#e5e7eb] leading-relaxed max-w-3xl">${escapeHtml(pro.bio || '')}</p>
               ${tagsHtml}
               <div class="flex flex-wrap items-center gap-2.5 mt-6">
                 ${tel ? `
-                  <a href="tel:${tel}" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-blue-600/25 transition-all">
+                  <a href="tel:${tel}" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-black/35 transition-all">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
                     Call Now
                   </a>
-                  <a href="sms:${tel}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
+                  <a href="sms:${tel}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
                     Text
                   </a>
                 ` : ''}
                 ${webUrl ? `
-                  <a href="${webUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
+                  <a href="${webUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
                     Website
                   </a>
                 ` : ''}
@@ -1174,7 +1174,7 @@
                   Open Digital Card
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                 </button>
-                <button type="button" data-slide-share-card class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition-colors">
+                <button type="button" data-slide-share-card class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-brand-surface hover:bg-white/10 border border-brand-border text-[#e5e7eb] font-bold text-xs sm:text-sm transition-colors">
                   Share Card
                 </button>
               </div>
@@ -1194,7 +1194,7 @@
         const hasSafeUrl = isExternal || /^(#|\/|[a-z0-9_.-]+\.html)/i.test(slide.buttonUrl || '');
         const buttonHtml = (slide.buttonLabel && slide.buttonUrl && hasSafeUrl)
           ? `<div class="flex flex-wrap items-center gap-2.5">
-              <a href="${escapeHtml(slide.buttonUrl)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-blue-600/25 transition-all">
+              <a href="${escapeHtml(slide.buttonUrl)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-black/35 transition-all">
                 ${escapeHtml(slide.buttonLabel)}
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
               </a>
@@ -1204,7 +1204,7 @@
         carouselSlideContentEl.innerHTML = `
           <div class="max-w-3xl">
             <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-3">${escapeHtml(slide.title)}</h3>
-            ${slide.subtitle ? `<p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6">${escapeHtml(slide.subtitle)}</p>` : ''}
+            ${slide.subtitle ? `<p class="text-sm sm:text-base text-[#e5e7eb] leading-relaxed mb-6">${escapeHtml(slide.subtitle)}</p>` : ''}
             ${buttonHtml}
           </div>
         `;
@@ -1215,11 +1215,11 @@
         carouselSlideContentEl.innerHTML = `
           <div class="max-w-3xl">
             <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-3">${slide.title}</h3>
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6">${slide.body}</p>
+            <p class="text-sm sm:text-base text-[#e5e7eb] leading-relaxed mb-6">${slide.body}</p>
             <div class="flex flex-wrap items-center gap-2.5">
               <button type="button" data-jump-trade="Roofing" class="px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-xs sm:text-sm transition-colors">Browse Roofing</button>
-              <button type="button" data-jump-trade="Plumbing" class="px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">Browse Plumbing</button>
-              <button type="button" data-jump-trade="Painting" class="px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">Browse Painting</button>
+              <button type="button" data-jump-trade="Plumbing" class="px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">Browse Plumbing</button>
+              <button type="button" data-jump-trade="Painting" class="px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">Browse Painting</button>
             </div>
           </div>
         `;
@@ -1234,10 +1234,10 @@
         carouselSlideContentEl.innerHTML = `
           <div class="max-w-3xl">
             <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-2">${slide.title}</h3>
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-5">${slide.body}</p>
+            <p class="text-sm sm:text-base text-[#e5e7eb] leading-relaxed mb-5">${slide.body}</p>
             <div class="flex flex-wrap items-center gap-2">
               ${quickTrades.map(trade =>
-                `<button type="button" data-jump-trade="${trade}" class="px-3.5 py-2 rounded-xl bg-brand-surface hover:bg-brand-blue hover:border-brand-blue border border-brand-border text-slate-100 font-bold text-xs sm:text-sm transition-colors">${trade}</button>`
+                `<button type="button" data-jump-trade="${trade}" class="px-3.5 py-2 rounded-xl bg-brand-surface hover:bg-brand-blue hover:border-brand-blue border border-brand-border text-[#f3f4f6] font-bold text-xs sm:text-sm transition-colors">${trade}</button>`
               ).join('')}
             </div>
           </div>
@@ -1252,9 +1252,9 @@
         carouselSlideContentEl.innerHTML = `
           <div class="max-w-3xl">
             <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-3">${slide.title}</h3>
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6">${slide.body}</p>
+            <p class="text-sm sm:text-base text-[#e5e7eb] leading-relaxed mb-6">${slide.body}</p>
             <div class="flex flex-wrap items-center gap-2.5">
-              <a href="for-pros.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-blue-600/25 transition-all">
+              <a href="for-pros.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-black/35 transition-all">
                 See Featured Pro Plan
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
               </a>
@@ -1276,7 +1276,7 @@
           dot.setAttribute('aria-label', `Show slide ${idx + 1} of ${slides.length}`);
           dot.className = idx === spotlightIndex
             ? 'w-6 h-2 rounded-full bg-brand-emerald transition-all'
-            : 'w-2 h-2 rounded-full bg-slate-600 hover:bg-slate-400 transition-all';
+            : 'w-2 h-2 rounded-full bg-neutral-600 hover:bg-neutral-400 transition-all';
           dot.addEventListener('click', () => {
             spotlightIndex = idx;
             renderSpotlight();
@@ -1439,7 +1439,7 @@
           const startX = boxX + padding;
           const startY = boxY + padding;
 
-          ctx.fillStyle = '#090d16';
+          ctx.fillStyle = '#0c0e11';
           for (let r = 0; r < count; r += 1) {
             for (let c = 0; c < count; c += 1) {
               if (qr.isDark(r, c)) {
@@ -1497,23 +1497,23 @@
 
       // Background dark charcoal/navy gradient
       const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-      bgGrad.addColorStop(0, '#0a0f1c');
-      bgGrad.addColorStop(0.55, '#111827');
-      bgGrad.addColorStop(1, '#0c1526');
+      bgGrad.addColorStop(0, '#0c0e11');
+      bgGrad.addColorStop(0.55, '#15181d');
+      bgGrad.addColorStop(1, '#15181d');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
       // Subtle ambient radial glow in top-right corner
       const glow = ctx.createRadialGradient(W * 0.85, H * 0.2, 20, W * 0.85, H * 0.2, 480);
-      glow.addColorStop(0, 'rgba(37, 99, 235, 0.16)');
-      glow.addColorStop(0.6, 'rgba(16, 185, 129, 0.06)');
+      glow.addColorStop(0, 'rgba(255, 255, 255, 0.05)');
+      glow.addColorStop(0.6, 'rgba(16, 185, 129, 0.04)');
       glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, H);
 
       // Subtle inner border frame
       drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 24);
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
       ctx.lineWidth = 2;
       ctx.stroke();
 
@@ -1571,7 +1571,7 @@
 
       // Owner / Contact Name (omitted if empty)
       if (pro.ownerName && pro.ownerName.trim()) {
-        ctx.fillStyle = '#e2e8f0';
+        ctx.fillStyle = '#e5e7eb';
         ctx.font = '700 27px Inter, system-ui, sans-serif';
         ctx.fillText(pro.ownerName.trim(), leftX, cursorY);
         cursorY += 38;
@@ -1581,7 +1581,7 @@
       const subtitleText = pro.bio && pro.bio.trim()
         ? `${pro.trade}  •  ${pro.bio.trim()}`
         : pro.trade;
-      ctx.fillStyle = '#cbd5e1';
+      ctx.fillStyle = '#d1d5db';
       ctx.font = '500 23px Inter, system-ui, sans-serif';
       const subtitleLines = wrapCanvasText(ctx, subtitleText, leftMaxW, 2);
       subtitleLines.forEach((line) => {
@@ -1610,7 +1610,7 @@
         ctx.font = '800 19px Inter, system-ui, sans-serif';
         ctx.fillText(row.label, leftX, rowY);
 
-        ctx.fillStyle = '#f8fafc';
+        ctx.fillStyle = '#f3f4f6';
         ctx.font = '600 26px Inter, system-ui, sans-serif';
         const fitted = wrapCanvasText(ctx, row.value, valueMaxWidth, 1)[0] || row.value;
         ctx.fillText(fitted, leftX + labelColWidth, rowY);
@@ -1630,11 +1630,11 @@
       // Larger, easier-to-read caption underneath QR code
       const captionCenterX = qrBoxX + qrBoxSize / 2;
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#f1f5f9';
+      ctx.fillStyle = '#f3f4f6';
       ctx.font = '800 22px Inter, system-ui, sans-serif';
       ctx.fillText('SCAN TO VISIT', captionCenterX, qrBoxY + qrBoxSize + 44);
 
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = '#9ca3af';
       ctx.font = '500 20px Inter, system-ui, sans-serif';
       ctx.fillText('or save contact', captionCenterX, qrBoxY + qrBoxSize + 76);
       ctx.textAlign = 'left';
