@@ -21,14 +21,14 @@
           },
           colors: {
             brand: {
-              blue: '#2563eb',
-              blueHover: '#1d4ed8',
-              sky: '#38bdf8',
-              emerald: '#10b981',
-              dark: '#090d16',
-              surface: '#111827',
-              card: '#161f32',
-              border: '#243047',
+              blue: 'rgb(var(--brand-blue-rgb) / <alpha-value>)',
+              blueHover: 'rgb(var(--brand-blue-hover-rgb) / <alpha-value>)',
+              sky: 'rgb(var(--brand-sky-rgb) / <alpha-value>)',
+              emerald: 'rgb(var(--brand-emerald-rgb) / <alpha-value>)',
+              dark: 'rgb(var(--brand-dark-rgb) / <alpha-value>)',
+              surface: 'rgb(var(--brand-surface-rgb) / <alpha-value>)',
+              card: 'rgb(var(--brand-card-rgb) / <alpha-value>)',
+              border: 'rgb(var(--brand-border-rgb) / <alpha-value>)',
             }
           }
         }
@@ -36,6 +36,24 @@
     };
   </script>
   <style>
+    :root {
+      --brand-blue: #2563eb;
+      --brand-blue-rgb: 37 99 235;
+      --brand-blue-hover: #1d4ed8;
+      --brand-blue-hover-rgb: 29 78 216;
+      --brand-sky: #38bdf8;
+      --brand-sky-rgb: 56 189 248;
+      --brand-emerald: #10b981;
+      --brand-emerald-rgb: 16 185 129;
+      --brand-dark: #090d16;
+      --brand-dark-rgb: 9 13 22;
+      --brand-surface: #111827;
+      --brand-surface-rgb: 17 24 39;
+      --brand-card: #161f32;
+      --brand-card-rgb: 22 31 50;
+      --brand-border: #243047;
+      --brand-border-rgb: 36 48 71;
+    }
     /* Subtle scrollbar hiding for horizontal filter pills on mobile */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -46,11 +64,59 @@
     }
     /* Subtle blue/emerald tint for featured cards */
     .featured-glow {
-      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25), 0 12px 28px -14px rgba(37, 99, 235, 0.28);
+      box-shadow: 0 0 0 1px rgb(var(--brand-emerald-rgb) / 0.28), 0 12px 28px -14px rgb(var(--brand-blue-rgb) / 0.3);
     }
     /* Stronger premium glow for the Featured Spotlight hero card */
     .spotlight-glow {
-      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.45), 0 22px 48px -18px rgba(37, 99, 235, 0.42), 0 0 40px -20px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 0 0 1px rgb(var(--brand-emerald-rgb) / 0.45), 0 22px 48px -18px rgb(var(--brand-blue-rgb) / 0.42), 0 0 40px -20px rgb(var(--brand-emerald-rgb) / 0.35);
+    }
+    /* Live design presets driven by Firestore sites/washco-pros.design */
+    [data-nav="solid"] header {
+      background-color: var(--brand-dark) !important;
+      backdrop-filter: none !important;
+    }
+    [data-nav="floating"] header {
+      margin: 0.75rem auto 0;
+      max-width: 72rem;
+      border-radius: 1rem;
+      border: 1px solid rgb(var(--brand-border-rgb) / 0.9);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    }
+    @media (max-width: 639px) {
+      [data-nav="floating"] header {
+        margin: 0;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+      }
+    }
+    [data-hero="compact"] main > section:first-child > div:last-child {
+      padding-top: 2.25rem;
+      padding-bottom: 2rem;
+    }
+    [data-hero="bold"] main > section:first-child,
+    [data-hero="gradient"] main > section:first-child {
+      background: linear-gradient(135deg, rgb(var(--brand-blue-rgb) / 0.16), rgb(var(--brand-dark-rgb) / 1) 55%, rgb(var(--brand-emerald-rgb) / 0.12));
+    }
+    [data-hero="left"] main > section:first-child > div:last-child {
+      text-align: left;
+    }
+    [data-hero="left"] main > section:first-child p {
+      margin-left: 0;
+    }
+    [data-hero="left"] main > section:first-child .justify-center {
+      justify-content: flex-start;
+    }
+    [data-layout="compact"] #directory {
+      padding-top: 2rem;
+      padding-bottom: 2.5rem;
+    }
+    [data-layout="spacious"] #directory {
+      padding-top: 4.5rem;
+      padding-bottom: 5rem;
+    }
+    [data-layout="wide"] #directory {
+      max-width: 80rem;
     }
     /* Modal entrance animation */
     @keyframes slideUpFade {
@@ -718,7 +784,88 @@
       }
     }
 
-    // Load homepage carousel slides from Firestore (sites/washco-pros -> carouselSlides)
+    // Validate and convert hex color to space-separated RGB channels for Tailwind opacity modifiers
+    function parseSafeHex(value) {
+      if (typeof value !== 'string') return null;
+      const trimmed = value.trim();
+      const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(trimmed);
+      if (!match) return null;
+      let hex = match[1];
+      if (hex.length === 3) {
+        hex = hex.split('').map(ch => ch + ch).join('');
+      }
+      return `#${hex.toLowerCase()}`;
+    }
+
+    function hexToRgbTuple(hex) {
+      const clean = parseSafeHex(hex);
+      if (!clean) return null;
+      const num = parseInt(clean.slice(1), 16);
+      return `${(num >> 16) & 255} ${(num >> 8) & 255} ${num & 255}`;
+    }
+
+    function darkenHex(hex, factor = 0.84) {
+      const clean = parseSafeHex(hex);
+      if (!clean) return null;
+      const num = parseInt(clean.slice(1), 16);
+      const r = Math.max(0, Math.min(255, Math.round(((num >> 16) & 255) * factor)));
+      const g = Math.max(0, Math.min(255, Math.round(((num >> 8) & 255) * factor)));
+      const b = Math.max(0, Math.min(255, Math.round((num & 255) * factor)));
+      return `#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`;
+    }
+
+    function setBrandVar(varName, hexValue) {
+      const safe = parseSafeHex(hexValue);
+      const rgb = hexToRgbTuple(safe);
+      if (!safe || !rgb) return;
+      document.documentElement.style.setProperty(`--${varName}`, safe);
+      document.documentElement.style.setProperty(`--${varName}-rgb`, rgb);
+    }
+
+    // Apply Firestore sites/washco-pros.design safely (keeping defaults when fields are missing)
+    function applySiteDesign(design) {
+      if (!design || typeof design !== 'object') return;
+      const root = document.documentElement;
+      const body = document.body;
+
+      const setDataAttr = (attr, value) => {
+        if (typeof value !== 'string' || !value.trim()) return;
+        const clean = value.trim().toLowerCase();
+        root.setAttribute(attr, clean);
+        if (body) body.setAttribute(attr, clean);
+      };
+
+      setDataAttr('data-nav', design.navStyle);
+      setDataAttr('data-hero', design.heroStyle);
+      setDataAttr('data-layout', design.sectionLayout);
+
+      const primary = design.primaryColor || design.primary || design.brandColor || design.accentColor || design.accent;
+      if (primary) {
+        setBrandVar('brand-blue', primary);
+        const hover = design.primaryHover || design.hoverColor || darkenHex(primary);
+        if (hover) setBrandVar('brand-blue-hover', hover);
+      }
+
+      const secondary = design.secondaryColor || design.secondary || design.highlightColor || design.skyColor;
+      if (secondary) setBrandVar('brand-sky', secondary);
+
+      const emerald = design.emeraldColor || design.badgeColor || design.successColor || design.tertiaryColor;
+      if (emerald) setBrandVar('brand-emerald', emerald);
+
+      const bg = design.backgroundColor || design.bgColor || design.background || design.darkColor;
+      if (bg) setBrandVar('brand-dark', bg);
+
+      const surface = design.surfaceColor || design.surface;
+      if (surface) setBrandVar('brand-surface', surface);
+
+      const card = design.cardColor || design.cardBg;
+      if (card) setBrandVar('brand-card', card);
+
+      const border = design.borderColor || design.border;
+      if (border) setBrandVar('brand-border', border);
+    }
+
+    // Load homepage carousel slides & design theme from Firestore (sites/washco-pros)
     async function loadSiteConfigFromFirestore() {
       try {
         const res = await fetch(FIRESTORE_SITE_URL, { headers: { Accept: 'application/json' } });
@@ -726,6 +873,13 @@
           throw new Error(`Firestore site config HTTP ${res.status}`);
         }
         const doc = await res.json();
+
+        // Apply published Branding & Colors design overrides if present
+        const design = parseFirestoreValue(doc?.fields?.design);
+        if (design && typeof design === 'object') {
+          applySiteDesign(design);
+        }
+
         const rawSlides = parseFirestoreValue(doc?.fields?.carouselSlides);
         if (Array.isArray(rawSlides)) {
           remoteCarouselSlides = rawSlides
@@ -742,7 +896,7 @@
           renderSpotlight();
         }
       } catch (err) {
-        console.warn('Firestore site config unavailable; using fallback carousel slides.', err);
+        console.warn('Firestore site config unavailable; using fallback design and carousel slides.', err);
       }
     }
 
