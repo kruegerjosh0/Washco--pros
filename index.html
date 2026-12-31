@@ -6,6 +6,8 @@
   <title>WashCo Pros | Real Local Pros in Washington County, WI</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QR Code Generator (pure JS for crisp, taint-free Canvas rendering) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -407,95 +409,83 @@
     </div>
   </footer>
 
-  <!-- ===================== DIGITAL BUSINESS CARD MODAL (card.html?pro={slug}) ===================== -->
-  <div id="card-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-    <div class="animate-modal w-full max-w-md my-auto rounded-3xl bg-brand-card border border-brand-border shadow-2xl overflow-hidden relative">
-      <!-- Top Accent Strip -->
-      <div class="h-24 bg-gradient-to-br from-slate-900 via-brand-surface to-slate-950 border-b border-brand-border/80 relative px-5 pt-4 flex items-start justify-between">
-        <span id="card-url-pill" class="text-[11px] font-mono text-slate-400 bg-black/40 border border-slate-700/60 px-2.5 py-1 rounded-full">
-          washcopros.com/card
-        </span>
-        <button id="btn-close-card" type="button" aria-label="Close card" class="w-8 h-8 rounded-full bg-slate-800/90 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-colors">
+  <!-- ===================== DIGITAL BUSINESS CARD MODAL (1.75:1 Landscape Canvas) ===================== -->
+  <div id="card-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-sm overflow-y-auto">
+    <div class="animate-modal w-full max-w-2xl my-auto rounded-3xl bg-brand-card border border-brand-border shadow-2xl overflow-hidden relative">
+      <!-- Modal Header Bar -->
+      <div class="px-4 sm:px-6 py-3.5 bg-brand-surface border-b border-brand-border/80 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="card-url-pill" class="text-[11px] font-mono text-slate-300 bg-brand-dark border border-brand-border px-2.5 py-1 rounded-full truncate">
+            washcopros.com/card
+          </span>
+          <span id="card-featured-badge" class="hidden shrink-0 px-2 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[10px] font-black uppercase tracking-wider">
+            ★ Featured
+          </span>
+        </div>
+        <button id="btn-close-card" type="button" aria-label="Close card" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-colors shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <!-- Card Body -->
-      <div class="px-6 pb-6 -mt-10 relative z-10">
-        <!-- Logo / Initials Badge -->
-        <div class="flex items-end justify-between gap-3 mb-4">
-          <div id="card-initials" class="w-20 h-20 rounded-2xl bg-brand-blue text-white font-black text-2xl flex items-center justify-center shadow-lg ring-4 ring-brand-card">
-            KP
-          </div>
-          <div class="flex flex-col items-end gap-1.5">
-            <span id="card-featured-badge" class="hidden px-2.5 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[10px] font-black uppercase tracking-wider">
-              ★ Featured Pro
-            </span>
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[11px] font-bold">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              Verified Local
-            </span>
-          </div>
+      <!-- Modal Body -->
+      <div class="p-4 sm:p-6 space-y-4">
+        <!-- Landscape 1.75:1 Business Card Canvas Preview -->
+        <div class="w-full rounded-2xl overflow-hidden border border-slate-700/80 bg-[#0b1120] shadow-2xl shadow-black/60">
+          <canvas
+            id="card-canvas"
+            width="1400"
+            height="800"
+            class="w-full h-auto block"
+            style="aspect-ratio: 1.75 / 1;"
+            aria-label="Digital Business Card preview"
+          ></canvas>
         </div>
 
-        <!-- Business Identity -->
-        <div class="mb-4">
-          <h3 id="card-name" class="text-2xl font-black text-white tracking-tight">Krueger Painting</h3>
-          <p id="card-meta" class="text-sm font-semibold text-brand-sky mt-0.5">Painting &bull; West Bend / Campbellsport, WI</p>
-        </div>
-
-        <!-- Tagline -->
-        <p id="card-tagline" class="text-sm text-slate-300 leading-relaxed mb-5">
-          Interior, exterior, and cabinet refinishing across Washington and Fond du Lac counties. Clean lines, reliable scheduling, free estimates.
-        </p>
-
-        <!-- Primary One-Tap Action Grid -->
-        <div class="grid grid-cols-3 gap-2.5 mb-3">
-          <a id="card-call" href="#" class="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs transition-colors">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
-            Call Now
+        <!-- Direct Quick Actions (Call / Text / Website) -->
+        <div id="card-quick-actions" class="grid grid-cols-3 gap-2">
+          <a id="card-call" href="#" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
+            <svg class="w-4 h-4 text-brand-emerald shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            <span>Call</span>
           </a>
-          <a id="card-text" href="#" class="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs transition-colors">
-            <svg class="w-5 h-5 text-brand-sky" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
-            Text
+          <a id="card-text" href="#" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
+            <svg class="w-4 h-4 text-brand-sky shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
+            <span>Text</span>
           </a>
-          <a id="card-email" href="#" class="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs transition-colors">
-            <svg class="w-5 h-5 text-brand-sky" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-            Email
+          <a id="card-website" href="#" target="_blank" rel="noopener noreferrer" class="hidden flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
+            <svg class="w-4 h-4 text-brand-sky shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253M3.284 14.253A8.959 8.959 0 013 12c0-.778.099-1.533.284-2.253"/></svg>
+            <span>Website</span>
           </a>
         </div>
 
-        <!-- Secondary Actions: Save Contact (.vcf) & Share -->
-        <div class="grid grid-cols-2 gap-2.5 mb-5">
-          <button id="btn-save-vcf" type="button" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs transition-colors">
-            <svg class="w-4 h-4 text-brand-sky" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-            Save Contact (.vcf)
+        <!-- Primary Action: Share Card Image -->
+        <button id="btn-share-card-image" type="button" class="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-sm shadow-lg shadow-blue-600/25 transition-all">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
+          Share Card Image
+        </button>
+
+        <!-- Secondary Action: Share Contact Card (.vcf) -->
+        <button id="btn-share-vcf" type="button" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-brand-emerald/15 hover:bg-brand-emerald/25 border border-brand-emerald/40 text-emerald-300 font-bold text-sm transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+          Share Contact Card (.vcf)
+        </button>
+
+        <!-- Compact 2-Column Row: Save Card PNG & Save .vcf -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btn-save-png" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-100 font-bold text-xs transition-colors">
+            <svg class="w-4 h-4 text-brand-sky shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+            Save Card PNG
           </button>
-          <button id="btn-share-card" type="button" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs transition-colors">
-            <svg class="w-4 h-4 text-brand-sky" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
-            Share Card
+          <button id="btn-save-vcf" type="button" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-100 font-bold text-xs transition-colors">
+            <svg class="w-4 h-4 text-brand-sky shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+            Save .vcf
           </button>
-        </div>
-
-        <!-- Optional Website Link -->
-        <a id="card-website" href="#" target="_blank" rel="noopener noreferrer" class="hidden mb-5 w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-brand-dark border border-brand-border hover:border-brand-sky/60 text-xs font-semibold text-slate-200 transition-colors">
-          <span class="truncate" id="card-website-label">kruegerpaintingwi.com</span>
-          <span class="text-brand-sky font-bold ml-2 shrink-0">Visit Site ↗</span>
-        </a>
-
-        <!-- Project Photo Strip -->
-        <div class="mb-5">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Recent Work</p>
-          <div id="card-photos" class="grid grid-cols-3 gap-2">
-            <!-- Populated via JS -->
-          </div>
         </div>
 
         <!-- Card Footer -->
-        <div class="pt-4 border-t border-brand-border flex items-center justify-between gap-2 text-[11px] text-slate-400">
-          <span>Powered by <strong class="text-white">WashCo Pros</strong> &mdash; Zero Spam, Real Locals.</span>
+        <div class="pt-3 border-t border-brand-border/70 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>Powered by <strong class="text-white">WashCo Pros</strong> &mdash; Real Locals Only.</span>
           <button id="btn-back-directory" type="button" class="text-brand-sky font-bold hover:underline shrink-0">
-            Directory
+            Close
           </button>
         </div>
       </div>
@@ -683,8 +673,10 @@
       return {
         slug,
         businessName: raw.businessName || raw.name || 'Local Business',
+        ownerName: raw.ownerName || raw.contactName || raw.owner || '',
         trade: raw.trade || 'Handyman',
         city: raw.city || 'Washington County, WI',
+        address: raw.address || '',
         phone: raw.phone || '',
         email: raw.email || '',
         website: raw.website || '',
@@ -1038,58 +1030,373 @@
       }
     }
 
+    // Helpers for direct URLs and normalized links
+    function getCardUrl(pro) {
+      return `${window.location.origin}${window.location.pathname}?pro=${encodeURIComponent(pro.slug)}`;
+    }
+
+    function normalizeWebsiteUrl(url) {
+      if (!url || !url.trim()) return '';
+      const trimmed = url.trim();
+      return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    }
+
+    function formatWebsiteLabel(url) {
+      return (url || '').trim().replace(/^https?:\/\//i, '').replace(/\/$/, '');
+    }
+
+    function getQrTargetUrl(pro) {
+      return normalizeWebsiteUrl(pro.website) || getCardUrl(pro);
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth, maxLines = 2) {
+      const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+      if (words.length === 0) return [];
+      const lines = [];
+      let current = words[0];
+      for (let i = 1; i < words.length; i += 1) {
+        const candidate = `${current} ${words[i]}`;
+        if (ctx.measureText(candidate).width <= maxWidth) {
+          current = candidate;
+        } else {
+          lines.push(current);
+          if (lines.length === maxLines - 1) {
+            const remainder = words.slice(i).join(' ');
+            let truncated = remainder;
+            while (truncated.length > 0 && ctx.measureText(truncated).width > maxWidth) {
+              truncated = truncated.slice(0, -1).trim();
+            }
+            if (truncated.length < remainder.length && truncated.length > 1) {
+              truncated = truncated.slice(0, -1).trim() + '…';
+            }
+            lines.push(truncated);
+            return lines;
+          }
+          current = words[i];
+        }
+      }
+      lines.push(current);
+      return lines;
+    }
+
+    // Pure-JS QR code drawing directly on Canvas (no external image, zero CORS taint)
+    function drawQrCodeOnCanvas(ctx, url, boxX, boxY, boxSize) {
+      // White rounded square with subtle border
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+      ctx.shadowBlur = 28;
+      ctx.shadowOffsetY = 10;
+      drawRoundedRect(ctx, boxX, boxY, boxSize, boxSize, 24);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.restore();
+
+      const padding = 24;
+      const qrSize = boxSize - padding * 2;
+
+      if (typeof window.qrcode === 'function') {
+        try {
+          const qr = window.qrcode(0, 'M');
+          qr.addData(url);
+          qr.make();
+          const count = qr.getModuleCount();
+          const cellSize = qrSize / count;
+          const startX = boxX + padding;
+          const startY = boxY + padding;
+
+          ctx.fillStyle = '#090d16';
+          for (let r = 0; r < count; r += 1) {
+            for (let c = 0; c < count; c += 1) {
+              if (qr.isDark(r, c)) {
+                // Use slight overlap (+0.4px) to eliminate hairline gaps between modules
+                ctx.fillRect(
+                  startX + c * cellSize,
+                  startY + r * cellSize,
+                  cellSize + 0.4,
+                  cellSize + 0.4
+                );
+              }
+            }
+          }
+          return;
+        } catch (err) {
+          console.warn('QR matrix generation failed:', err);
+        }
+      }
+
+      // Clean fallback if QR library failed to load offline
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '700 20px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('QR UNAVAILABLE', boxX + boxSize / 2, boxY + boxSize / 2);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+    }
+
+    // Render crisp 1400x800 (1.75:1) landscape business card onto #card-canvas
+    function renderBusinessCardCanvas(pro) {
+      const canvas = document.getElementById('card-canvas');
+      if (!canvas) return null;
+      const ctx = canvas.getContext('2d');
+      const W = 1400;
+      const H = 800;
+      if (canvas.width !== W) canvas.width = W;
+      if (canvas.height !== H) canvas.height = H;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Background dark charcoal/navy gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#0a0f1c');
+      bgGrad.addColorStop(0.55, '#111827');
+      bgGrad.addColorStop(1, '#0c1526');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle ambient radial glow in top-right corner
+      const glow = ctx.createRadialGradient(W * 0.85, H * 0.2, 20, W * 0.85, H * 0.2, 480);
+      glow.addColorStop(0, 'rgba(37, 99, 235, 0.16)');
+      glow.addColorStop(0.6, 'rgba(16, 185, 129, 0.06)');
+      glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle inner border frame
+      drawRoundedRect(ctx, 26, 26, W - 52, H - 52, 24);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Bold left vertical accent stripe (trust blue -> emerald green)
+      const stripeGrad = ctx.createLinearGradient(0, 0, 0, H);
+      stripeGrad.addColorStop(0, '#2563eb');
+      stripeGrad.addColorStop(0.55, '#38bdf8');
+      stripeGrad.addColorStop(1, '#10b981');
+      ctx.fillStyle = stripeGrad;
+      ctx.fillRect(0, 0, 22, H);
+
+      // Left content column geometry
+      const leftX = 90;
+      const leftMaxW = 790;
+      let cursorY = 128;
+
+      // Eyebrow label
+      ctx.fillStyle = pro.status === 'featured' ? '#34d399' : '#38bdf8';
+      ctx.font = '800 18px Inter, system-ui, sans-serif';
+      const eyebrow = pro.status === 'featured'
+        ? '★  WASHCO PROS  •  FEATURED LOCAL PRO'
+        : 'WASHCO PROS  •  VERIFIED LOCAL';
+      ctx.fillText(eyebrow, leftX, cursorY);
+      cursorY += 66;
+
+      // Bold uppercase Business Name (auto-scales to fit cleanly)
+      const upperName = String(pro.businessName || 'LOCAL BUSINESS').toUpperCase();
+      let nameFontSize = upperName.length > 26 ? 44 : upperName.length > 20 ? 50 : 58;
+      ctx.font = `900 ${nameFontSize}px Inter, system-ui, sans-serif`;
+      let nameLines = wrapCanvasText(ctx, upperName, leftMaxW, 2);
+      if (nameLines.length > 1 && nameFontSize > 44) {
+        nameFontSize = 46;
+        ctx.font = `900 ${nameFontSize}px Inter, system-ui, sans-serif`;
+        nameLines = wrapCanvasText(ctx, upperName, leftMaxW, 2);
+      }
+
+      ctx.fillStyle = '#ffffff';
+      nameLines.forEach((line) => {
+        ctx.fillText(line, leftX, cursorY);
+        cursorY += Math.round(nameFontSize * 1.14);
+      });
+
+      // Short accent divider line underneath business name
+      const dividerGrad = ctx.createLinearGradient(leftX, 0, leftX + 104, 0);
+      dividerGrad.addColorStop(0, '#2563eb');
+      dividerGrad.addColorStop(1, '#10b981');
+      drawRoundedRect(ctx, leftX, cursorY - Math.round(nameFontSize * 0.68), 104, 6, 3);
+      ctx.fillStyle = dividerGrad;
+      ctx.fill();
+      cursorY += 12;
+
+      // Owner / Contact Name (omitted if empty)
+      if (pro.ownerName && pro.ownerName.trim()) {
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '700 25px Inter, system-ui, sans-serif';
+        ctx.fillText(pro.ownerName.trim(), leftX, cursorY);
+        cursorY += 36;
+      }
+
+      // Trade • Tagline
+      const subtitleText = pro.bio && pro.bio.trim()
+        ? `${pro.trade}  •  ${pro.bio.trim()}`
+        : pro.trade;
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 22px Inter, system-ui, sans-serif';
+      const subtitleLines = wrapCanvasText(ctx, subtitleText, leftMaxW, 2);
+      subtitleLines.forEach((line) => {
+        ctx.fillText(line, leftX, cursorY);
+        cursorY += 32;
+      });
+
+      // Aligned label/value contact rows (omitting any empty fields automatically)
+      const rows = [
+        { label: 'PHONE', value: (pro.phone || '').trim() },
+        { label: 'EMAIL', value: (pro.email || '').trim() },
+        { label: 'WEB', value: formatWebsiteLabel(pro.website) },
+        { label: pro.address && pro.address.trim() ? 'ADDRESS' : 'CITY', value: (pro.address || pro.city || '').trim() }
+      ].filter(r => r.value);
+
+      const rowHeight = 46;
+      const rowsBlockHeight = rows.length * rowHeight;
+      let rowY = Math.max(cursorY + 38, H - 88 - rowsBlockHeight + 24);
+      const labelColWidth = 132;
+      const valueMaxWidth = leftMaxW - labelColWidth;
+
+      rows.forEach((row) => {
+        // Subtle separator line above each row except first if desired
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '800 17px Inter, system-ui, sans-serif';
+        ctx.fillText(row.label, leftX, rowY);
+
+        ctx.fillStyle = '#f1f5f9';
+        ctx.font = '600 24px Inter, system-ui, sans-serif';
+        const fitted = wrapCanvasText(ctx, row.value, valueMaxWidth, 1)[0] || row.value;
+        ctx.fillText(fitted, leftX + labelColWidth, rowY);
+        rowY += rowHeight;
+      });
+
+      // Right side: QR code white rounded square
+      const qrBoxSize = 310;
+      const qrBoxX = W - 92 - qrBoxSize;
+      const qrBoxY = Math.round((H - qrBoxSize) / 2) - 24;
+      const qrUrl = getQrTargetUrl(pro);
+
+      drawQrCodeOnCanvas(ctx, qrUrl, qrBoxX, qrBoxY, qrBoxSize);
+
+      // Caption underneath QR code
+      const captionCenterX = qrBoxX + qrBoxSize / 2;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '800 18px Inter, system-ui, sans-serif';
+      ctx.fillText('SCAN TO VISIT', captionCenterX, qrBoxY + qrBoxSize + 42);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 17px Inter, system-ui, sans-serif';
+      ctx.fillText('or save contact', captionCenterX, qrBoxY + qrBoxSize + 70);
+      ctx.textAlign = 'left';
+
+      return canvas;
+    }
+
+    function getCanvasPngBlob(pro) {
+      const canvas = renderBusinessCardCanvas(pro);
+      if (!canvas) return Promise.resolve(null);
+      return new Promise((resolve) => {
+        canvas.toBlob((blob) => resolve(blob), 'image/png', 1.0);
+      });
+    }
+
+    async function saveCardPng(pro) {
+      const blob = await getCanvasPngBlob(pro);
+      if (!blob) {
+        showToast('Could not generate card image.');
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${pro.slug}-card.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Saved business card PNG!');
+    }
+
+    async function shareCardPng(pro) {
+      const blob = await getCanvasPngBlob(pro);
+      if (!blob) {
+        showToast('Could not generate card image.');
+        return;
+      }
+
+      const fileName = `${pro.slug}-card.png`;
+      const pngFile = typeof File === 'function'
+        ? new File([blob], fileName, { type: 'image/png' })
+        : null;
+
+      if (pngFile && navigator.share && (!navigator.canShare || navigator.canShare({ files: [pngFile] }))) {
+        try {
+          await navigator.share({
+            files: [pngFile],
+            title: `${pro.businessName} — WashCo Pros`,
+            text: `${pro.businessName} (${pro.trade}) — ${getQrTargetUrl(pro)}`
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      // Clean fallback: download PNG directly
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Card PNG saved — ready to share!');
+    }
+
     // Open Digital Business Card Modal
     function openCardModal(pro) {
       activeCardPro = pro;
       document.getElementById('card-url-pill').textContent = `washcopros.com/${pro.slug}`;
-      document.getElementById('card-initials').textContent = getInitials(pro.businessName);
-      document.getElementById('card-name').textContent = pro.businessName;
-      document.getElementById('card-meta').textContent = `${pro.trade} • ${pro.city}`;
-      document.getElementById('card-tagline').textContent = pro.bio;
-
       const featuredBadge = document.getElementById('card-featured-badge');
       featuredBadge.classList.toggle('hidden', pro.status !== 'featured');
 
       const tel = cleanPhone(pro.phone);
       const callEl = document.getElementById('card-call');
       const textEl = document.getElementById('card-text');
-      const emailEl = document.getElementById('card-email');
-      callEl.href = tel ? `tel:${tel}` : '#';
-      textEl.href = tel ? `sms:${tel}` : '#';
-      emailEl.href = pro.email ? `mailto:${pro.email}` : '#';
-
       const webLink = document.getElementById('card-website');
-      const webLabel = document.getElementById('card-website-label');
-      if (pro.website && pro.website.trim()) {
-        const normalizedUrl = pro.website.startsWith('http') ? pro.website : `https://${pro.website}`;
-        webLink.href = normalizedUrl;
-        webLabel.textContent = pro.website.replace(/^https?:\/\//, '').replace(/\/$/, '');
+      const quickGrid = document.getElementById('card-quick-actions');
+
+      callEl.href = tel ? `tel:${tel}` : '#';
+      callEl.classList.toggle('hidden', !tel);
+      textEl.href = tel ? `sms:${tel}` : '#';
+      textEl.classList.toggle('hidden', !tel);
+
+      const webUrl = normalizeWebsiteUrl(pro.website);
+      if (webUrl) {
+        webLink.href = webUrl;
         webLink.classList.remove('hidden');
       } else {
         webLink.classList.add('hidden');
       }
 
-      // Render photos strip
-      const photosEl = document.getElementById('card-photos');
-      photosEl.innerHTML = '';
-      const photoList = (pro.photos && pro.photos.length > 0)
-        ? pro.photos.slice(0, 3)
-        : [
-            `https://placehold.co/400x300/1e293b/38bdf8?text=${encodeURIComponent(pro.trade)}`,
-            'https://placehold.co/400x300/1e293b/38bdf8?text=Local+Work',
-            'https://placehold.co/400x300/1e293b/38bdf8?text=Verified+Pro'
-          ];
-      photoList.forEach(src => {
-        const img = document.createElement('img');
-        img.src = src;
-        img.alt = `${pro.businessName} project photo`;
-        img.className = 'w-full h-20 object-cover rounded-xl border border-brand-border bg-slate-800';
-        photosEl.appendChild(img);
-      });
+      const visibleCount = [!tel ? 0 : 1, !tel ? 0 : 1, webUrl ? 1 : 0].reduce((a, b) => a + b, 0);
+      quickGrid.classList.toggle('hidden', visibleCount === 0);
+      quickGrid.classList.toggle('grid-cols-3', visibleCount === 3);
+      quickGrid.classList.toggle('grid-cols-2', visibleCount === 2);
+      quickGrid.classList.toggle('grid-cols-1', visibleCount === 1);
 
       cardModalEl.classList.remove('hidden');
       cardModalEl.classList.add('flex');
       document.body.classList.add('overflow-hidden');
+
+      // Render high-res landscape Canvas card immediately
+      renderBusinessCardCanvas(pro);
     }
 
     function closeCardModal() {
@@ -1098,23 +1405,45 @@
       document.body.classList.remove('overflow-hidden');
     }
 
-    // Generate & download .vcf contact file
-    function downloadVCard(pro) {
-      const vcard = [
+    // Build valid vCard 3.0 string
+    function escapeVCardValue(val) {
+      return String(val || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\r?\n/g, '\\n')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,');
+    }
+
+    function buildVCardString(pro) {
+      const displayName = pro.ownerName && pro.ownerName.trim()
+        ? `${pro.ownerName.trim()} - ${pro.businessName}`
+        : pro.businessName;
+      const webUrl = normalizeWebsiteUrl(pro.website);
+      const location = (pro.address || pro.city || '').trim();
+      const noteParts = [pro.bio, 'Listed on WashCo Pros'].filter(Boolean).join(' — ');
+
+      return [
         'BEGIN:VCARD',
         'VERSION:3.0',
-        `FN:${pro.businessName}`,
-        `ORG:${pro.businessName}`,
-        `TITLE:${pro.trade}`,
-        pro.phone ? `TEL;TYPE=WORK,VOICE:${pro.phone}` : '',
-        pro.email ? `EMAIL;TYPE=WORK:${pro.email}` : '',
-        `ADR;TYPE=WORK:;;${pro.city}`,
-        pro.website ? `URL:${pro.website.startsWith('http') ? pro.website : 'https://' + pro.website}` : '',
-        `NOTE:${pro.bio} (Listed on WashCo Pros)`,
+        `FN:${escapeVCardValue(displayName)}`,
+        `ORG:${escapeVCardValue(pro.businessName)}`,
+        `TITLE:${escapeVCardValue(pro.trade)}`,
+        pro.phone ? `TEL;TYPE=WORK,VOICE:${pro.phone.trim()}` : '',
+        pro.email ? `EMAIL;TYPE=WORK:${pro.email.trim()}` : '',
+        location ? `ADR;TYPE=WORK:;;${escapeVCardValue(location)};;;;` : '',
+        webUrl ? `URL:${webUrl}` : '',
+        `NOTE:${escapeVCardValue(noteParts)}`,
         'END:VCARD'
       ].filter(Boolean).join('\r\n');
+    }
 
-      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+    function getVCardBlob(pro) {
+      return new Blob([buildVCardString(pro)], { type: 'text/vcard;charset=utf-8' });
+    }
+
+    // Generate & download .vcf contact file
+    function downloadVCard(pro) {
+      const blob = getVCardBlob(pro);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1123,12 +1452,36 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast(`Saved ${pro.businessName}.vcf!`);
+      showToast(`Saved ${pro.slug}.vcf!`);
     }
 
-    // Share card link (copies direct card link with quick "Copied!" toast)
+    // Share .vcf contact file via Web Share API (with download fallback)
+    async function shareVCard(pro) {
+      const blob = getVCardBlob(pro);
+      const fileName = `${pro.slug}.vcf`;
+      const vcfFile = typeof File === 'function'
+        ? new File([blob], fileName, { type: 'text/vcard;charset=utf-8' })
+        : null;
+
+      if (vcfFile && navigator.share && (!navigator.canShare || navigator.canShare({ files: [vcfFile] }))) {
+        try {
+          await navigator.share({
+            files: [vcfFile],
+            title: `${pro.businessName} Contact Card`,
+            text: `Save ${pro.businessName} to your contacts.`
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      downloadVCard(pro);
+    }
+
+    // Share direct card link (used by Featured Spotlight Share Card button)
     function shareCard(pro) {
-      const shareUrl = `${window.location.origin}${window.location.pathname}?pro=${pro.slug}`;
+      const shareUrl = getCardUrl(pro);
       const fallbackCopy = () => {
         const temp = document.createElement('input');
         temp.value = shareUrl;
@@ -1189,12 +1542,20 @@
       if (e.target === cardModalEl) closeCardModal();
     });
 
-    document.getElementById('btn-save-vcf').addEventListener('click', () => {
-      if (activeCardPro) downloadVCard(activeCardPro);
+    document.getElementById('btn-share-card-image').addEventListener('click', () => {
+      if (activeCardPro) shareCardPng(activeCardPro);
     });
 
-    document.getElementById('btn-share-card').addEventListener('click', () => {
-      if (activeCardPro) shareCard(activeCardPro);
+    document.getElementById('btn-share-vcf').addEventListener('click', () => {
+      if (activeCardPro) shareVCard(activeCardPro);
+    });
+
+    document.getElementById('btn-save-png').addEventListener('click', () => {
+      if (activeCardPro) saveCardPng(activeCardPro);
+    });
+
+    document.getElementById('btn-save-vcf').addEventListener('click', () => {
+      if (activeCardPro) downloadVCard(activeCardPro);
     });
 
     // Spotlight banner controls
