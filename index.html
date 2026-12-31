@@ -434,6 +434,9 @@
     const FIRESTORE_LISTINGS_URL =
       `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/${FIREBASE_CONFIG.collectionPath}?pageSize=200`;
 
+    const FIRESTORE_SITE_URL =
+      `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/sites/washco-pros`;
+
     // Allowed statuses on the main directory page
     const VISIBLE_STATUSES = new Set(['featured', 'active', 'free']);
     const FEATURED_SLOT_CAP = 4;
@@ -454,23 +457,23 @@
     // directories/washco-pros/listings/{slug}
     const SAMPLE_LISTINGS = [
       {
-        slug: 'krueger-painting',
-        businessName: 'Krueger Painting',
-        trade: 'Painting',
-        city: 'West Bend / Campbellsport, WI',
-        phone: '262-443-1199',
-        email: 'krueptg@gmail.com',
-        website: 'https://kruegerpaintingwi.com',
-        bio: 'Interior, exterior, and cabinet refinishing across Washington and Fond du Lac counties. Clean lines, reliable scheduling, and free local estimates.',
+        slug: 'badger-state-plumbing',
+        businessName: 'Badger State Plumbing',
+        trade: 'Plumbing',
+        city: 'West Bend, WI',
+        phone: '(262) 555-0194',
+        email: 'info@badgerstateplumbing.example',
+        website: 'https://badgerstateplumbing.example',
+        bio: 'Plumbing & Drain Services — family-owned residential repairs, water heaters, and drain clearing across Washington County.',
         status: 'featured',
         reportedHidden: false,
         currentPeriodEnd: null,
         logoUrl: '',
-        tags: ['Interior Painting', 'Exterior', 'Cabinet Refinishing', 'Free Estimates'],
+        tags: ['Plumbing & Drain Services', 'Water Heaters', 'Sump Pumps', 'Free Estimates'],
         photos: [
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Interior+Finish',
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Cabinet+Refinish',
-          'https://placehold.co/400x300/1e293b/38bdf8?text=Exterior+Paint'
+          'https://placehold.co/400x300/1e293b/38bdf8?text=Plumbing+Service',
+          'https://placehold.co/400x300/1e293b/38bdf8?text=Drain+Clearing',
+          'https://placehold.co/400x300/1e293b/38bdf8?text=Water+Heater'
         ]
       },
       {
@@ -627,6 +630,7 @@
 
     // App state
     let directoryPros = [...SAMPLE_LISTINGS];
+    let remoteCarouselSlides = [];
     let activeTrade = 'All';
     let searchQuery = '';
     let activeCardPro = null;
@@ -711,6 +715,34 @@
         }
       } catch (err) {
         console.warn('Firestore fetch unavailable; displaying sample directory listings.', err);
+      }
+    }
+
+    // Load homepage carousel slides from Firestore (sites/washco-pros -> carouselSlides)
+    async function loadSiteConfigFromFirestore() {
+      try {
+        const res = await fetch(FIRESTORE_SITE_URL, { headers: { Accept: 'application/json' } });
+        if (!res.ok) {
+          throw new Error(`Firestore site config HTTP ${res.status}`);
+        }
+        const doc = await res.json();
+        const rawSlides = parseFirestoreValue(doc?.fields?.carouselSlides);
+        if (Array.isArray(rawSlides)) {
+          remoteCarouselSlides = rawSlides
+            .filter(s => s && typeof s === 'object' && s.enabled !== false)
+            .map(s => ({
+              title: String(s.title || '').trim(),
+              subtitle: String(s.subtitle || '').trim(),
+              buttonLabel: String(s.buttonLabel || '').trim(),
+              buttonUrl: String(s.buttonUrl || '').trim(),
+              enabled: s.enabled !== false
+            }))
+            .filter(s => s.title || s.subtitle);
+          spotlightIndex = 0;
+          renderSpotlight();
+        }
+      } catch (err) {
+        console.warn('Firestore site config unavailable; using fallback carousel slides.', err);
       }
     }
 
@@ -845,7 +877,21 @@
         pro
       }));
 
-      const homeownerSlides = [
+      // Prefer live Firestore slides from sites/washco-pros (carouselSlides) when present
+      if (remoteCarouselSlides.length > 0) {
+        const liveSlides = remoteCarouselSlides.map(slide => ({
+          kind: 'remote',
+          ribbon: 'WashCo Pros • Local Update',
+          title: slide.title,
+          subtitle: slide.subtitle,
+          buttonLabel: slide.buttonLabel,
+          buttonUrl: slide.buttonUrl
+        }));
+        return [...featuredSlides, ...liveSlides];
+      }
+
+      // Sensible fallback when carouselSlides is empty or fails to load
+      const fallbackSlides = [
         {
           kind: 'homeowner-tips',
           ribbon: 'Homeowner Tip • Washington County, WI',
@@ -866,7 +912,7 @@
         }
       ];
 
-      return [...featuredSlides, ...homeownerSlides];
+      return [...featuredSlides, ...fallbackSlides];
     }
 
     function stopSpotlightRotation() {
@@ -966,6 +1012,28 @@
         const shareBtn = carouselSlideContentEl.querySelector('[data-slide-share-card]');
         if (openBtn) openBtn.addEventListener('click', () => openCardModal(pro));
         if (shareBtn) shareBtn.addEventListener('click', () => shareCard(pro));
+      } else if (slide.kind === 'remote') {
+        carouselRibbonLabelEl.className = 'inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-widest text-brand-sky';
+        carouselRibbonLabelEl.textContent = slide.ribbon;
+
+        const isExternal = /^https?:\/\//i.test(slide.buttonUrl || '');
+        const hasSafeUrl = isExternal || /^(#|\/|[a-z0-9_.-]+\.html)/i.test(slide.buttonUrl || '');
+        const buttonHtml = (slide.buttonLabel && slide.buttonUrl && hasSafeUrl)
+          ? `<div class="flex flex-wrap items-center gap-2.5">
+              <a href="${escapeHtml(slide.buttonUrl)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-blue-600/25 transition-all">
+                ${escapeHtml(slide.buttonLabel)}
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </a>
+            </div>`
+          : '';
+
+        carouselSlideContentEl.innerHTML = `
+          <div class="max-w-3xl">
+            <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-3">${escapeHtml(slide.title)}</h3>
+            ${slide.subtitle ? `<p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6">${escapeHtml(slide.subtitle)}</p>` : ''}
+            ${buttonHtml}
+          </div>
+        `;
       } else if (slide.kind === 'homeowner-tips') {
         carouselRibbonLabelEl.className = 'inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-widest text-brand-sky';
         carouselRibbonLabelEl.textContent = slide.ribbon;
@@ -1222,6 +1290,20 @@
       ctx.textBaseline = 'alphabetic';
     }
 
+    // Format 10-digit (or 11-digit US) phone numbers cleanly as (262) 555-0194
+    function formatPhoneNumber(phone) {
+      const raw = String(phone || '').trim();
+      if (!raw) return '';
+      const digits = raw.replace(/\D/g, '');
+      if (digits.length === 10) {
+        return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+      }
+      if (digits.length === 11 && digits.startsWith('1')) {
+        return `(${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
+      }
+      return raw;
+    }
+
     // Render crisp 1400x800 (1.75:1) landscape business card onto #card-canvas
     function renderBusinessCardCanvas(pro) {
       const canvas = document.getElementById('card-canvas');
@@ -1251,8 +1333,8 @@
       ctx.fillRect(0, 0, W, H);
 
       // Subtle inner border frame
-      drawRoundedRect(ctx, 26, 26, W - 52, H - 52, 24);
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+      drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 24);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
       ctx.lineWidth = 2;
       ctx.stroke();
 
@@ -1262,113 +1344,120 @@
       stripeGrad.addColorStop(0.55, '#38bdf8');
       stripeGrad.addColorStop(1, '#10b981');
       ctx.fillStyle = stripeGrad;
-      ctx.fillRect(0, 0, 22, H);
+      ctx.fillRect(0, 0, 24, H);
 
-      // Left content column geometry
-      const leftX = 90;
-      const leftMaxW = 790;
-      let cursorY = 128;
+      // Left content column geometry (generous breathing room from border & QR box)
+      const leftX = 92;
+      const leftMaxW = 752;
+      let cursorY = 120;
 
       // Eyebrow label
       ctx.fillStyle = pro.status === 'featured' ? '#34d399' : '#38bdf8';
-      ctx.font = '800 18px Inter, system-ui, sans-serif';
+      ctx.font = '800 20px Inter, system-ui, sans-serif';
       const eyebrow = pro.status === 'featured'
         ? '★  WASHCO PROS  •  FEATURED LOCAL PRO'
         : 'WASHCO PROS  •  VERIFIED LOCAL';
       ctx.fillText(eyebrow, leftX, cursorY);
-      cursorY += 66;
+      cursorY += 72;
 
-      // Bold uppercase Business Name (auto-scales to fit cleanly)
+      // Bold uppercase Business Name (auto-scales to fit cleanly without clipping)
       const upperName = String(pro.businessName || 'LOCAL BUSINESS').toUpperCase();
-      let nameFontSize = upperName.length > 26 ? 44 : upperName.length > 20 ? 50 : 58;
+      let nameFontSize = upperName.length > 26 ? 48 : upperName.length > 20 ? 54 : 60;
       ctx.font = `900 ${nameFontSize}px Inter, system-ui, sans-serif`;
       let nameLines = wrapCanvasText(ctx, upperName, leftMaxW, 2);
-      if (nameLines.length > 1 && nameFontSize > 44) {
-        nameFontSize = 46;
+      if (nameLines.length > 1 && nameFontSize > 48) {
+        nameFontSize = 50;
         ctx.font = `900 ${nameFontSize}px Inter, system-ui, sans-serif`;
         nameLines = wrapCanvasText(ctx, upperName, leftMaxW, 2);
       }
 
+      const nameLineHeight = Math.round(nameFontSize * 1.18);
       ctx.fillStyle = '#ffffff';
-      nameLines.forEach((line) => {
+      nameLines.forEach((line, idx) => {
         ctx.fillText(line, leftX, cursorY);
-        cursorY += Math.round(nameFontSize * 1.14);
+        if (idx < nameLines.length - 1) {
+          cursorY += nameLineHeight;
+        }
       });
 
-      // Short accent divider line underneath business name
-      const dividerGrad = ctx.createLinearGradient(leftX, 0, leftX + 104, 0);
+      // Short accent divider line cleanly spaced underneath the last name baseline
+      const dividerY = cursorY + 28;
+      const dividerGrad = ctx.createLinearGradient(leftX, 0, leftX + 112, 0);
       dividerGrad.addColorStop(0, '#2563eb');
       dividerGrad.addColorStop(1, '#10b981');
-      drawRoundedRect(ctx, leftX, cursorY - Math.round(nameFontSize * 0.68), 104, 6, 3);
+      drawRoundedRect(ctx, leftX, dividerY, 112, 6, 3);
       ctx.fillStyle = dividerGrad;
       ctx.fill();
-      cursorY += 12;
+      cursorY = dividerY + 46;
 
       // Owner / Contact Name (omitted if empty)
       if (pro.ownerName && pro.ownerName.trim()) {
         ctx.fillStyle = '#e2e8f0';
-        ctx.font = '700 25px Inter, system-ui, sans-serif';
+        ctx.font = '700 27px Inter, system-ui, sans-serif';
         ctx.fillText(pro.ownerName.trim(), leftX, cursorY);
-        cursorY += 36;
+        cursorY += 38;
       }
 
       // Trade • Tagline
       const subtitleText = pro.bio && pro.bio.trim()
         ? `${pro.trade}  •  ${pro.bio.trim()}`
         : pro.trade;
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '500 22px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '500 23px Inter, system-ui, sans-serif';
       const subtitleLines = wrapCanvasText(ctx, subtitleText, leftMaxW, 2);
       subtitleLines.forEach((line) => {
         ctx.fillText(line, leftX, cursorY);
-        cursorY += 32;
+        cursorY += 34;
       });
 
       // Aligned label/value contact rows (omitting any empty fields automatically)
       const rows = [
-        { label: 'PHONE', value: (pro.phone || '').trim() },
+        { label: 'PHONE', value: formatPhoneNumber(pro.phone) },
         { label: 'EMAIL', value: (pro.email || '').trim() },
         { label: 'WEB', value: formatWebsiteLabel(pro.website) },
         { label: pro.address && pro.address.trim() ? 'ADDRESS' : 'CITY', value: (pro.address || pro.city || '').trim() }
       ].filter(r => r.value);
 
-      const rowHeight = 46;
-      const rowsBlockHeight = rows.length * rowHeight;
-      let rowY = Math.max(cursorY + 38, H - 88 - rowsBlockHeight + 24);
-      const labelColWidth = 132;
+      const rowHeight = 52;
+      const bottomPadding = 86;
+      const rowsBlockHeight = rows.length > 0 ? (rows.length - 1) * rowHeight : 0;
+      const idealFirstRowY = H - bottomPadding - rowsBlockHeight;
+      let rowY = Math.max(cursorY + 42, idealFirstRowY);
+      const labelColWidth = 136;
       const valueMaxWidth = leftMaxW - labelColWidth;
 
       rows.forEach((row) => {
-        // Subtle separator line above each row except first if desired
         ctx.fillStyle = '#38bdf8';
-        ctx.font = '800 17px Inter, system-ui, sans-serif';
+        ctx.font = '800 19px Inter, system-ui, sans-serif';
         ctx.fillText(row.label, leftX, rowY);
 
-        ctx.fillStyle = '#f1f5f9';
-        ctx.font = '600 24px Inter, system-ui, sans-serif';
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '600 26px Inter, system-ui, sans-serif';
         const fitted = wrapCanvasText(ctx, row.value, valueMaxWidth, 1)[0] || row.value;
         ctx.fillText(fitted, leftX + labelColWidth, rowY);
         rowY += rowHeight;
       });
 
-      // Right side: QR code white rounded square
-      const qrBoxSize = 310;
+      // Right side: QR code white rounded square, balanced with caption vertically
+      const qrBoxSize = 336;
+      const captionBlockH = 88;
+      const totalRightH = qrBoxSize + captionBlockH;
       const qrBoxX = W - 92 - qrBoxSize;
-      const qrBoxY = Math.round((H - qrBoxSize) / 2) - 24;
+      const qrBoxY = Math.round((H - totalRightH) / 2);
       const qrUrl = getQrTargetUrl(pro);
 
       drawQrCodeOnCanvas(ctx, qrUrl, qrBoxX, qrBoxY, qrBoxSize);
 
-      // Caption underneath QR code
+      // Larger, easier-to-read caption underneath QR code
       const captionCenterX = qrBoxX + qrBoxSize / 2;
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = '800 18px Inter, system-ui, sans-serif';
-      ctx.fillText('SCAN TO VISIT', captionCenterX, qrBoxY + qrBoxSize + 42);
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = '800 22px Inter, system-ui, sans-serif';
+      ctx.fillText('SCAN TO VISIT', captionCenterX, qrBoxY + qrBoxSize + 44);
 
       ctx.fillStyle = '#94a3b8';
-      ctx.font = '500 17px Inter, system-ui, sans-serif';
-      ctx.fillText('or save contact', captionCenterX, qrBoxY + qrBoxSize + 70);
+      ctx.font = '500 20px Inter, system-ui, sans-serif';
+      ctx.fillText('or save contact', captionCenterX, qrBoxY + qrBoxSize + 76);
       ctx.textAlign = 'left';
 
       return canvas;
@@ -1712,6 +1801,7 @@
     renderDirectory();
     autoOpenFromQuery();
     loadListingsFromFirestore();
+    loadSiteConfigFromFirestore();
   </script>
 </body>
 </html>
