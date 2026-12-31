@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WashCo Pros | Real Local Pros in Washington County, WI</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              yellow: '#facc15',
+              yellowHover: '#eab308',
+              dark: '#090d16',
+              surface: '#111827',
+              card: '#161f32',
+              border: '#243047',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Subtle scrollbar hiding for horizontal filter pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Crisp subtle glow for featured cards */
+    .featured-glow {
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.45), 0 12px 32px -12px rgba(250, 204, 21, 0.16);
+    }
+    /* Modal entrance animation */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal {
+      animation: slideUpFade 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-100 font-sans antialiased selection:bg-brand-yellow selection:text-slate-950 min-h-screen flex flex-col">
+
+  <!-- ===================== TOP NAVIGATION BAR ===================== -->
+  <header class="sticky top-0 z-40 bg-brand-dark/90 backdrop-blur-md border-b border-brand-border/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-brand-yellow text-slate-950 font-black text-lg flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          W
+        </span>
+        <div class="flex flex-col leading-tight">
+          <span class="font-extrabold text-white tracking-tight text-base sm:text-lg">WashCo <span class="text-brand-yellow">Pros</span></span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 hidden sm:block">Washington County, WI</span>
+        </div>
+      </a>
+
+      <!-- Nav Links -->
+      <nav class="flex items-center gap-2 sm:gap-4">
+        <a href="#directory" class="text-xs sm:text-sm font-semibold text-slate-300 hover:text-white px-2.5 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+          Directory
+        </a>
+        <a href="#giveaway" class="text-xs sm:text-sm font-semibold text-slate-300 hover:text-white px-2.5 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+          Enter Giveaway
+        </a>
+        <button id="btn-sample-card" type="button" class="text-xs sm:text-sm font-bold bg-brand-surface hover:bg-slate-800 text-brand-yellow border border-brand-yellow/40 px-3 py-2 rounded-xl transition-all flex items-center gap-1.5">
+          <span>View Sample Card</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <main id="top" class="flex-1">
+    <section class="relative overflow-hidden border-b border-brand-border/60">
+      <!-- Subtle background radial gradient -->
+      <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[360px] bg-brand-yellow/10 blur-[110px] rounded-full"></div>
+
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-14 pb-12 sm:pt-20 sm:pb-16 text-center relative z-10">
+        <!-- Eyebrow Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-surface border border-brand-border text-xs font-semibold text-slate-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Direct-to-Pro Local Directory &amp; Digital Cards
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1] mb-5">
+          Real Local Pros in <span class="text-brand-yellow">Washington County.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
+          No call centers. No fake listings. No selling your phone number to five competing contractors. Direct calls and texts only.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-9">
+          <a href="#directory" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-yellow hover:bg-brand-yellowHover text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-yellow-500/10 transition-all">
+            Browse Local Pros
+          </a>
+          <a href="#giveaway" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-surface hover:bg-slate-800 text-white border border-brand-border font-bold text-sm sm:text-base transition-all">
+            Enter to Win a Free Month
+          </a>
+        </div>
+
+        <!-- 3 Trust Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-semibold text-slate-300">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800">
+            <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Real Locals Only
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800">
+            <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            Direct Contact
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800">
+            <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+            No Account Needed
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INTERACTIVE DIRECTORY SECTION ===================== -->
+    <section id="directory" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Local Pro Directory</h2>
+          <p class="text-sm text-slate-400 mt-1">Tap any business to open their shareable digital business card.</p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-80">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search business or city (e.g. West Bend)..."
+            class="w-full bg-brand-surface border border-brand-border focus:border-brand-yellow rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition-colors"
+          />
+        </div>
+      </div>
+
+      <!-- Trade Filter Pills -->
+      <div id="filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Results Count -->
+      <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 mb-4">
+        <span id="results-label">Showing all pros</span>
+        <span id="results-count" class="text-brand-yellow">0 Listings</span>
+      </div>
+
+      <!-- Featured Pros Container -->
+      <div id="featured-section" class="mb-10 hidden">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="px-2.5 py-0.5 rounded-md bg-brand-yellow/15 border border-brand-yellow/40 text-brand-yellow text-[11px] font-extrabold uppercase tracking-wider">
+            ★ Featured Local Pros
+          </span>
+          <div class="h-px flex-1 bg-brand-border/60"></div>
+        </div>
+        <div id="featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- Standard Pros Container -->
+      <div id="standard-section">
+        <div id="standard-header" class="flex items-center gap-2 mb-4 hidden">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">More Local Pros</span>
+          <div class="h-px flex-1 bg-brand-border/60"></div>
+        </div>
+        <div id="standard-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-16 px-4 rounded-2xl bg-brand-surface border border-dashed border-brand-border">
+        <p class="text-lg font-bold text-white mb-1">No local pros found for that filter.</p>
+        <p class="text-sm text-slate-400 mb-4">Try clearing your search or switching back to All trades.</p>
+        <button id="btn-reset-filters" type="button" class="px-4 py-2 rounded-xl bg-brand-yellow text-slate-950 font-bold text-sm">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== BUSINESS SUBMISSION & GIVEAWAY SECTION ===================== -->
+    <section id="giveaway" class="border-t border-brand-border/70 bg-gradient-to-b from-brand-surface/60 to-brand-dark py-14 sm:py-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="rounded-3xl bg-brand-card border border-brand-border p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+          <!-- Subtle corner accent -->
+          <div class="absolute top-0 right-0 w-48 h-48 bg-brand-yellow/10 blur-[70px] rounded-full pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-yellow/15 border border-brand-yellow/40 text-brand-yellow text-xs font-extrabold uppercase tracking-wider mb-4">
+              Free Launch Giveaway
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white mb-3">
+              Local Business Owners: Want the Top Spot on Us?
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mb-8">
+              Submit your business info below to get listed <strong class="text-white">free</strong> in the Washington County directory — with your own shareable digital business card — <strong class="text-brand-yellow">and</strong> enter to win a <strong class="text-white">free month in the Featured Top Slot</strong> for your trade. Takes 30 seconds.
+            </p>
+
+            <!-- Submission Form -->
+            <form id="giveaway-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-name" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Business Name *</label>
+                <input id="f-name" required type="text" placeholder="e.g., Kettle Moraine Electric" class="w-full bg-brand-dark border border-brand-border focus:border-brand-yellow rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+              </div>
+
+              <div>
+                <label for="f-trade" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Trade / Category *</label>
+                <select id="f-trade" required class="w-full bg-brand-dark border border-brand-border focus:border-brand-yellow rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                  <option value="Painting">Painting</option>
+                  <option value="Plumbing">Plumbing</option>
+                  <option value="Roofing">Roofing</option>
+                  <option value="Handyman">Handyman</option>
+                  <option value="Landscaping">Landscaping</option>
+                  <option value="Auto Detailing">Auto Detailing</option>
+                  <option value="Salon">Salon</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="f-city" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">City / Service Area *</label>
+                <input id="f-city" required type="text" placeholder="e.g., West Bend, WI" class="w-full bg-brand-dark border border-brand-border focus:border-brand-yellow rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+              </div>
+
+              <div>
+                <label for="f-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Phone Number *</label>
+                <input id="f-phone" required type="tel" placeholder="e.g., 262-555-0144" class="w-full bg-brand-dark border border-brand-border focus:border-brand-yellow rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+              </div>
+
+              <div>
+                <label for="f-email" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Email or Best Contact *</label>
+                <input id="f-email" required type="email" placeholder="e.g., owner@business.com" class="w-full bg-brand-dark border border-brand-border focus:border-brand-yellow rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+              </div>
+
+              <div>
+                <label for="f-website" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Website <span class="text-slate-500 font-normal normal-case">(optional)</span></label>
+                <input id="f-website" type="text" placeholder="e.g., yourbusiness.com" class="w-full bg-brand-dark border border-brand-border focus:border-brand-yellow rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="f-tagline" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Short Tagline / Bio</label>
+                <textarea id="f-tagline" rows="2" placeholder="One or two sentences about what you do best..." class="w-full bg-brand-dark border border-brand-border focus:border-brand-yellow rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors resize-none"></textarea>
+              </div>
+
+              <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <p class="text-xs text-slate-400">
+                  No purchase necessary. Free to enter. One Featured winner selected per launch round.
+                </p>
+                <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-yellow hover:bg-brand-yellowHover text-slate-950 font-extrabold text-sm transition-all shrink-0">
+                  Submit My Business
+                </button>
+              </div>
+            </form>
+
+            <!-- Success Banner (Shown after submission) -->
+            <div id="giveaway-success" class="hidden mt-6 p-5 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 class="font-extrabold text-emerald-300 text-base">You're in the directory &amp; entered in the giveaway!</h3>
+                <p id="giveaway-success-text" class="text-sm text-slate-300 mt-0.5">Your shareable digital business card is live in the directory above.</p>
+              </div>
+              <button id="btn-open-new-card" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shrink-0 transition-colors">
+                Open My New Card ↗
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-brand-border bg-brand-dark py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-lg bg-brand-yellow text-slate-950 font-black text-xs flex items-center justify-center">W</span>
+        <span>Built for <strong class="text-slate-200">Washington County, WI</strong> &bull; No Lead Selling &bull; No Spam</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button id="btn-open-dev-notes" type="button" class="text-slate-400 hover:text-brand-yellow font-semibold underline underline-offset-4 transition-colors">
+          Dev / Stack Notes (Firestore Schema)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== DIGITAL BUSINESS CARD MODAL (card.html?pro={slug}) ===================== -->
+  <div id="card-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="animate-modal w-full max-w-md my-auto rounded-3xl bg-brand-card border border-brand-border shadow-2xl overflow-hidden relative">
+      <!-- Top Accent Strip -->
+      <div class="h-24 bg-gradient-to-br from-slate-900 via-brand-surface to-slate-950 border-b border-brand-border/80 relative px-5 pt-4 flex items-start justify-between">
+        <span id="card-url-pill" class="text-[11px] font-mono text-slate-400 bg-black/40 border border-slate-700/60 px-2.5 py-1 rounded-full">
+          washcopros.com/card
+        </span>
+        <button id="btn-close-card" type="button" aria-label="Close card" class="w-8 h-8 rounded-full bg-slate-800/90 hover:bg-slate-700 text-slate-200 flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Card Body -->
+      <div class="px-6 pb-6 -mt-10 relative z-10">
+        <!-- Logo / Initials Badge -->
+        <div class="flex items-end justify-between gap-3 mb-4">
+          <div id="card-initials" class="w-20 h-20 rounded-2xl bg-brand-yellow text-slate-950 font-black text-2xl flex items-center justify-center shadow-lg ring-4 ring-brand-card">
+            KP
+          </div>
+          <div class="flex flex-col items-end gap-1.5">
+            <span id="card-featured-badge" class="hidden px-2.5 py-0.5 rounded-full bg-brand-yellow text-slate-950 text-[10px] font-black uppercase tracking-wider">
+              ★ Featured Pro
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Verified Local
+            </span>
+          </div>
+        </div>
+
+        <!-- Business Identity -->
+        <div class="mb-4">
+          <h3 id="card-name" class="text-2xl font-black text-white tracking-tight">Krueger Painting</h3>
+          <p id="card-meta" class="text-sm font-semibold text-brand-yellow mt-0.5">Painting &bull; West Bend / Campbellsport, WI</p>
+        </div>
+
+        <!-- Tagline -->
+        <p id="card-tagline" class="text-sm text-slate-300 leading-relaxed mb-5">
+          Interior, exterior, and cabinet refinishing across Washington and Fond du Lac counties. Clean lines, reliable scheduling, free estimates.
+        </p>
+
+        <!-- Primary One-Tap Action Grid -->
+        <div class="grid grid-cols-3 gap-2.5 mb-3">
+          <a id="card-call" href="#" class="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl bg-brand-yellow hover:bg-brand-yellowHover text-slate-950 font-extrabold text-xs transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            Call Now
+          </a>
+          <a id="card-text" href="#" class="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs transition-colors">
+            <svg class="w-5 h-5 text-brand-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
+            Text
+          </a>
+          <a id="card-email" href="#" class="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-white font-bold text-xs transition-colors">
+            <svg class="w-5 h-5 text-brand-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            Email
+          </a>
+        </div>
+
+        <!-- Secondary Actions: Save Contact (.vcf) & Share -->
+        <div class="grid grid-cols-2 gap-2.5 mb-5">
+          <button id="btn-save-vcf" type="button" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs transition-colors">
+            <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+            Save Contact (.vcf)
+          </button>
+          <button id="btn-share-card" type="button" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs transition-colors">
+            <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
+            Share Card
+          </button>
+        </div>
+
+        <!-- Optional Website Link -->
+        <a id="card-website" href="#" target="_blank" rel="noopener noreferrer" class="hidden mb-5 w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-brand-dark border border-brand-border hover:border-brand-yellow/60 text-xs font-semibold text-slate-200 transition-colors">
+          <span class="truncate" id="card-website-label">kruegerpaintingwi.com</span>
+          <span class="text-brand-yellow font-bold ml-2 shrink-0">Visit Site ↗</span>
+        </a>
+
+        <!-- Project Photo Strip -->
+        <div class="mb-5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Recent Work</p>
+          <div id="card-photos" class="grid grid-cols-3 gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="pt-4 border-t border-brand-border flex items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>Powered by <strong class="text-white">WashCo Pros</strong> &mdash; Zero Spam, Real Locals.</span>
+          <button id="btn-back-directory" type="button" class="text-brand-yellow font-bold hover:underline shrink-0">
+            Directory
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DEV / STACK NOTES MODAL ===================== -->
+  <div id="dev-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="animate-modal w-full max-w-2xl rounded-3xl bg-brand-card border border-brand-border shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-brand-surface border-b border-brand-border flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-white text-base">Dev / Stack Notes &mdash; Firestore Schema</h3>
+          <p class="text-xs text-slate-400">Ready to wire to <span class="font-mono text-brand-yellow">kpwebsite-83a6b</span>, Cloudinary &amp; Formspree on Cloudflare Pages</p>
+        </div>
+        <button id="btn-close-dev" type="button" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Keep <code class="px-1.5 py-0.5 rounded bg-brand-dark text-brand-yellow font-mono text-xs">content/mainSite</code> untouched for <span class="text-white font-semibold">kruegerpaintingwi.com</span>. Store directory pros in a brand-new collection: <code class="px-1.5 py-0.5 rounded bg-brand-dark text-brand-yellow font-mono text-xs">directory/{slug}</code>.
+        </p>
+        <pre class="bg-brand-dark border border-brand-border rounded-2xl p-4 text-[11px] sm:text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed">{
+  "slug": "krueger-painting",
+  "name": "Krueger Painting",
+  "trade": "Painting",
+  "city": "West Bend / Campbellsport, WI",
+  "phone": "262-443-1199",
+  "email": "krueptg@gmail.com",
+  "website": "https://kruegerpaintingwi.com",
+  "tagline": "Interior, exterior, and cabinet refinishing across Washington and Fond du Lac counties.",
+  "featured": true,
+  "verifiedLocal": true,
+  "photos": [
+    "https://res.cloudinary.com/.../job-1.jpg",
+    "https://res.cloudinary.com/.../job-2.jpg"
+  ]
+}</pre>
+        <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Hosting: Cloudflare Pages</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Routing: _redirects &rarr; card.html?pro=:slug</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Forms: Formspree</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toast-msg" class="px-4 py-2.5 rounded-xl bg-brand-yellow text-slate-950 font-extrabold text-xs sm:text-sm shadow-xl">
+      Copied!
+    </div>
+  </div>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    // Trade categories matching the web-services template lineup
+    const TRADES = [
+      'All',
+      'Painting',
+      'Plumbing',
+      'Roofing',
+      'Handyman',
+      'Landscaping',
+      'Auto Detailing',
+      'Salon'
+    ];
+
+    // Mock Firestore `directory/{slug}` collection data
+    const DIRECTORY_PROS = [
+      {
+        slug: 'krueger-painting',
+        name: 'Krueger Painting',
+        trade: 'Painting',
+        city: 'West Bend / Campbellsport, WI',
+        phone: '262-443-1199',
+        email: 'krueptg@gmail.com',
+        website: 'https://kruegerpaintingwi.com',
+        tagline: 'Interior, exterior, and cabinet refinishing across Washington and Fond du Lac counties. Clean lines, reliable scheduling, and free local estimates.',
+        featured: true,
+        verifiedLocal: true,
+        photos: [
+          'https://placehold.co/400x300/1e293b/facc15?text=Interior+Finish',
+          'https://placehold.co/400x300/1e293b/facc15?text=Cabinet+Refinish',
+          'https://placehold.co/400x300/1e293b/facc15?text=Exterior+Paint'
+        ]
+      },
+      {
+        slug: 'west-bend-drain-plumbing',
+        name: 'West Bend Drain & Plumbing',
+        trade: 'Plumbing',
+        city: 'West Bend, WI',
+        phone: '262-555-0192',
+        email: 'service@wbdrainplumbing.com',
+        website: 'https://example.com',
+        tagline: 'Family-owned residential plumbing, water heaters, and emergency drain clearing. Straightforward pricing before we turn a wrench.',
+        featured: true,
+        verifiedLocal: true,
+        photos: [
+          'https://placehold.co/400x300/1e293b/facc15?text=Water+Heater',
+          'https://placehold.co/400x300/1e293b/facc15?text=Bath+Rough-In',
+          'https://placehold.co/400x300/1e293b/facc15?text=Sump+Pump'
+        ]
+      },
+      {
+        slug: 'kettle-moraine-roofing',
+        name: 'Kettle Moraine Roofing Co.',
+        trade: 'Roofing',
+        city: 'Hartford, WI',
+        phone: '262-555-0138',
+        email: 'quotes@kmroofingwi.com',
+        website: '',
+        tagline: 'Shingle tear-offs, storm repair, and seamless gutters built for Wisconsin winters. Local crew on every job—no out-of-state storm chasers.',
+        featured: false,
+        verifiedLocal: true,
+        photos: [
+          'https://placehold.co/400x300/1e293b/facc15?text=Architectural+Roof',
+          'https://placehold.co/400x300/1e293b/facc15?text=Seamless+Gutters',
+          'https://placehold.co/400x300/1e293b/facc15?text=Ridge+Vent'
+        ]
+      },
+      {
+        slug: 'north-shore-lawn-landscape',
+        name: 'Cedar Creek Landscaping',
+        trade: 'Landscaping',
+        city: 'Kewaskum, WI',
+        phone: '262-555-0164',
+        email: 'hello@cedarcreeklandscaping.com',
+        website: '',
+        tagline: 'Weekly lawn care, retaining walls, mulch beds, and seasonal cleanups for homes and small storefronts across northern Washington County.',
+        featured: false,
+        verifiedLocal: true,
+        photos: [
+          'https://placehold.co/400x300/1e293b/facc15?text=Paver+Patio',
+          'https://placehold.co/400x300/1e293b/facc15?text=Mulch+Edge',
+          'https://placehold.co/400x300/1e293b/facc15?text=Retaining+Wall'
+        ]
+      },
+      {
+        slug: 'shine-time-detailing',
+        name: 'Shine Time Auto Detailing',
+        trade: 'Auto Detailing',
+        city: 'Jackson, WI',
+        phone: '262-555-0181',
+        email: 'book@shinetimejackson.com',
+        website: '',
+        tagline: 'Full interior extraction, salt removal, paint correction, and ceramic coatings. Keeping daily drivers and weekend trucks spotless.',
+        featured: false,
+        verifiedLocal: true,
+        photos: [
+          'https://placehold.co/400x300/1e293b/facc15?text=Ceramic+Coat',
+          'https://placehold.co/400x300/1e293b/facc15?text=Interior+Reset',
+          'https://placehold.co/400x300/1e293b/facc15?text=Truck+Detail'
+        ]
+      },
+      {
+        slug: 'main-street-studio-salon',
+        name: 'Main Street Studio Salon',
+        trade: 'Salon',
+        city: 'West Bend, WI',
+        phone: '262-555-0129',
+        email: 'appointments@mainststudio.com',
+        website: '',
+        tagline: 'Modern cuts, lived-in color, and styling right in downtown West Bend. Walk-ins welcome when chairs are open.',
+        featured: false,
+        verifiedLocal: true,
+        photos: [
+          'https://placehold.co/400x300/1e293b/facc15?text=Color+Blend',
+          'https://placehold.co/400x300/1e293b/facc15?text=Cut+%26+Style',
+          'https://placehold.co/400x300/1e293b/facc15?text=Studio+Space'
+        ]
+      }
+    ];
+
+    // App state
+    let activeTrade = 'All';
+    let searchQuery = '';
+    let activeCardPro = null;
+    let lastSubmittedSlug = null;
+
+    // DOM References
+    const filterPillsEl = document.getElementById('filter-pills');
+    const searchInputEl = document.getElementById('search-input');
+    const featuredSectionEl = document.getElementById('featured-section');
+    const featuredGridEl = document.getElementById('featured-grid');
+    const standardHeaderEl = document.getElementById('standard-header');
+    const standardGridEl = document.getElementById('standard-grid');
+    const emptyStateEl = document.getElementById('empty-state');
+    const resultsLabelEl = document.getElementById('results-label');
+    const resultsCountEl = document.getElementById('results-count');
+
+    const cardModalEl = document.getElementById('card-modal');
+    const devModalEl = document.getElementById('dev-modal');
+    const toastEl = document.getElementById('toast');
+    const toastMsgEl = document.getElementById('toast-msg');
+
+    // Helper: get up to 2 uppercase initials
+    function getInitials(name) {
+      return name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(word => word[0].toUpperCase())
+        .join('');
+    }
+
+    // Helper: sanitize phone for tel:/sms:
+    function cleanPhone(phone) {
+      return (phone || '').replace(/[^\d+]/g, '');
+    }
+
+    // Helper: create slug from business name
+    function slugify(text) {
+      return text
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '');
+    }
+
+    // Toast notification helper
+    let toastTimer;
+    function showToast(message) {
+      toastMsgEl.textContent = message;
+      toastEl.classList.remove('opacity-0');
+      toastEl.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100');
+        toastEl.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    // Render trade filter pills
+    function renderFilterPills() {
+      filterPillsEl.innerHTML = '';
+      TRADES.forEach(trade => {
+        const isActive = trade === activeTrade;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = trade;
+        btn.className = isActive
+          ? 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-brand-yellow text-slate-950 transition-all shadow-sm'
+          : 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-brand-surface text-slate-300 border border-brand-border hover:border-slate-500 hover:text-white transition-all';
+        btn.addEventListener('click', () => {
+          activeTrade = trade;
+          renderFilterPills();
+          renderDirectory();
+        });
+        filterPillsEl.appendChild(btn);
+      });
+    }
+
+    // Create a single directory card element
+    function createProCard(pro) {
+      const card = document.createElement('article');
+      card.className = pro.featured
+        ? 'featured-glow group cursor-pointer rounded-2xl bg-brand-card border border-brand-yellow/70 p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5'
+        : 'group cursor-pointer rounded-2xl bg-brand-surface border border-brand-border hover:border-slate-500 p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5';
+
+      card.innerHTML = `
+        <div>
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-xl ${pro.featured ? 'bg-brand-yellow text-slate-950' : 'bg-slate-800 text-brand-yellow border border-slate-700'} font-black text-base flex items-center justify-center shrink-0">
+                ${getInitials(pro.name)}
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-extrabold text-white text-base leading-snug truncate group-hover:text-brand-yellow transition-colors">${pro.name}</h3>
+                <p class="text-xs font-semibold text-slate-400 truncate">${pro.trade} &bull; ${pro.city}</p>
+              </div>
+            </div>
+            ${pro.featured
+              ? `<span class="shrink-0 px-2 py-0.5 rounded-md bg-brand-yellow text-slate-950 text-[10px] font-black uppercase tracking-wider">Featured</span>`
+              : `<span class="shrink-0 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold">Local</span>`
+            }
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed line-clamp-2 mb-5">${pro.tagline}</p>
+        </div>
+
+        <div class="pt-3.5 border-t border-brand-border/70 flex items-center justify-between text-xs">
+          <span class="font-mono text-slate-300">${pro.phone}</span>
+          <span class="font-bold text-brand-yellow inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+            Open Card
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+          </span>
+        </div>
+      `;
+
+      card.addEventListener('click', () => openCardModal(pro));
+      return card;
+    }
+
+    // Render filtered directory grids
+    function renderDirectory() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = DIRECTORY_PROS.filter(pro => {
+        const matchesTrade = activeTrade === 'All' || pro.trade === activeTrade;
+        const matchesQuery =
+          !q ||
+          pro.name.toLowerCase().includes(q) ||
+          pro.city.toLowerCase().includes(q) ||
+          pro.trade.toLowerCase().includes(q);
+        return matchesTrade && matchesQuery;
+      });
+
+      const featured = filtered.filter(p => p.featured);
+      const standard = filtered.filter(p => !p.featured);
+
+      resultsLabelEl.textContent = activeTrade === 'All' ? 'Showing all trades' : `Showing ${activeTrade}`;
+      resultsCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'Listing' : 'Listings'}`;
+
+      featuredGridEl.innerHTML = '';
+      standardGridEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        featuredSectionEl.classList.add('hidden');
+        standardHeaderEl.classList.add('hidden');
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+
+      if (featured.length > 0) {
+        featuredSectionEl.classList.remove('hidden');
+        featured.forEach(p => featuredGridEl.appendChild(createProCard(p)));
+      } else {
+        featuredSectionEl.classList.add('hidden');
+      }
+
+      if (standard.length > 0) {
+        standardHeaderEl.classList.toggle('hidden', featured.length === 0);
+        standard.forEach(p => standardGridEl.appendChild(createProCard(p)));
+      } else {
+        standardHeaderEl.classList.add('hidden');
+      }
+    }
+
+    // Open Digital Business Card Modal
+    function openCardModal(pro) {
+      activeCardPro = pro;
+      document.getElementById('card-url-pill').textContent = `washcopros.com/${pro.slug}`;
+      document.getElementById('card-initials').textContent = getInitials(pro.name);
+      document.getElementById('card-name').textContent = pro.name;
+      document.getElementById('card-meta').textContent = `${pro.trade} • ${pro.city}`;
+      document.getElementById('card-tagline').textContent = pro.tagline;
+
+      const featuredBadge = document.getElementById('card-featured-badge');
+      featuredBadge.classList.toggle('hidden', !pro.featured);
+
+      const tel = cleanPhone(pro.phone);
+      document.getElementById('card-call').href = `tel:${tel}`;
+      document.getElementById('card-text').href = `sms:${tel}`;
+      document.getElementById('card-email').href = `mailto:${pro.email}`;
+
+      const webLink = document.getElementById('card-website');
+      const webLabel = document.getElementById('card-website-label');
+      if (pro.website && pro.website.trim()) {
+        const normalizedUrl = pro.website.startsWith('http') ? pro.website : `https://${pro.website}`;
+        webLink.href = normalizedUrl;
+        webLabel.textContent = pro.website.replace(/^https?:\/\//, '').replace(/\/$/, '');
+        webLink.classList.remove('hidden');
+      } else {
+        webLink.classList.add('hidden');
+      }
+
+      // Render photos strip
+      const photosEl = document.getElementById('card-photos');
+      photosEl.innerHTML = '';
+      const photoList = (pro.photos && pro.photos.length > 0)
+        ? pro.photos.slice(0, 3)
+        : [
+            `https://placehold.co/400x300/1e293b/facc15?text=${encodeURIComponent(pro.trade)}`,
+            'https://placehold.co/400x300/1e293b/facc15?text=Local+Work',
+            'https://placehold.co/400x300/1e293b/facc15?text=Verified+Pro'
+          ];
+      photoList.forEach(src => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `${pro.name} project photo`;
+        img.className = 'w-full h-20 object-cover rounded-xl border border-brand-border bg-slate-800';
+        photosEl.appendChild(img);
+      });
+
+      cardModalEl.classList.remove('hidden');
+      cardModalEl.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCardModal() {
+      cardModalEl.classList.add('hidden');
+      cardModalEl.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Generate & download .vcf contact file
+    function downloadVCard(pro) {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        `FN:${pro.name}`,
+        `ORG:${pro.name}`,
+        `TITLE:${pro.trade}`,
+        `TEL;TYPE=WORK,VOICE:${pro.phone}`,
+        `EMAIL;TYPE=WORK:${pro.email}`,
+        `ADR;TYPE=WORK:;;${pro.city}`,
+        pro.website ? `URL:${pro.website.startsWith('http') ? pro.website : 'https://' + pro.website}` : '',
+        `NOTE:${pro.tagline} (Listed on WashCo Pros)`,
+        'END:VCARD'
+      ].filter(Boolean).join('\r\n');
+
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${pro.slug}.vcf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Saved ${pro.name}.vcf!`);
+    }
+
+    // Share card link (with safe iframe clipboard fallback)
+    function shareCard(pro) {
+      const shareUrl = `${window.location.origin}${window.location.pathname}?pro=${pro.slug}`;
+      if (navigator.share) {
+        navigator.share({
+          title: `${pro.name} — WashCo Pros`,
+          text: `${pro.name} (${pro.trade}) in ${pro.city}`,
+          url: shareUrl
+        }).catch(() => {});
+        return;
+      }
+
+      const temp = document.createElement('input');
+      temp.value = shareUrl;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Card link copied to clipboard!');
+      } catch (err) {
+        showToast('Link ready: ?pro=' + pro.slug);
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Event Listeners
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderDirectory();
+    });
+
+    document.getElementById('btn-reset-filters').addEventListener('click', () => {
+      activeTrade = 'All';
+      searchQuery = '';
+      searchInputEl.value = '';
+      renderFilterPills();
+      renderDirectory();
+    });
+
+    document.getElementById('btn-sample-card').addEventListener('click', () => {
+      openCardModal(DIRECTORY_PROS[0]);
+    });
+
+    document.getElementById('btn-close-card').addEventListener('click', closeCardModal);
+    document.getElementById('btn-back-directory').addEventListener('click', closeCardModal);
+    cardModalEl.addEventListener('click', (e) => {
+      if (e.target === cardModalEl) closeCardModal();
+    });
+
+    document.getElementById('btn-save-vcf').addEventListener('click', () => {
+      if (activeCardPro) downloadVCard(activeCardPro);
+    });
+
+    document.getElementById('btn-share-card').addEventListener('click', () => {
+      if (activeCardPro) shareCard(activeCardPro);
+    });
+
+    // Dev Notes modal
+    document.getElementById('btn-open-dev-notes').addEventListener('click', () => {
+      devModalEl.classList.remove('hidden');
+      devModalEl.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    });
+    document.getElementById('btn-close-dev').addEventListener('click', () => {
+      devModalEl.classList.add('hidden');
+      devModalEl.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    });
+    devModalEl.addEventListener('click', (e) => {
+      if (e.target === devModalEl) {
+        devModalEl.classList.add('hidden');
+        devModalEl.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+    });
+
+    // Giveaway / Directory submission form
+    document.getElementById('giveaway-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const trade = document.getElementById('f-trade').value;
+      const city = document.getElementById('f-city').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const website = document.getElementById('f-website').value.trim();
+      const tagline = document.getElementById('f-tagline').value.trim() ||
+        `Local ${trade.toLowerCase()} pro proudly serving ${city}. Reach out directly for a quote.`;
+
+      const baseSlug = slugify(name) || `local-pro-${Date.now()}`;
+      const newPro = {
+        slug: baseSlug,
+        name,
+        trade,
+        city,
+        phone,
+        email,
+        website,
+        tagline,
+        featured: false,
+        verifiedLocal: true,
+        photos: [
+          `https://placehold.co/400x300/1e293b/facc15?text=${encodeURIComponent(trade)}`,
+          'https://placehold.co/400x300/1e293b/facc15?text=Local+Pro',
+          'https://placehold.co/400x300/1e293b/facc15?text=Free+Estimate'
+        ]
+      };
+
+      // Add live to the in-memory directory
+      DIRECTORY_PROS.unshift(newPro);
+      lastSubmittedSlug = newPro.slug;
+      activeTrade = 'All';
+      searchQuery = '';
+      searchInputEl.value = '';
+      renderFilterPills();
+      renderDirectory();
+
+      // Show success banner & reset form
+      document.getElementById('giveaway-success-text').textContent =
+        `${name} is now live in the directory and entered to win a free Featured month in ${trade}.`;
+      document.getElementById('giveaway-success').classList.remove('hidden');
+      e.target.reset();
+      showToast(`${name} added to the directory!`);
+    });
+
+    document.getElementById('btn-open-new-card').addEventListener('click', () => {
+      const found = DIRECTORY_PROS.find(p => p.slug === lastSubmittedSlug);
+      if (found) openCardModal(found);
+    });
+
+    // Escape key closes open modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCardModal();
+        devModalEl.classList.add('hidden');
+        devModalEl.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+    });
+
+    // Initialize app on load
+    renderFilterPills();
+    renderDirectory();
+
+    // Auto-open card if ?pro={slug} is present in URL
+    const params = new URLSearchParams(window.location.search);
+    const proParam = params.get('pro');
+    if (proParam) {
+      const matched = DIRECTORY_PROS.find(p => p.slug === proParam);
+      if (matched) openCardModal(matched);
+    }
+  </script>
+</body>
+</html>
