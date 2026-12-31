@@ -158,6 +158,41 @@
         </div>
       </div>
 
+      <!-- Rotating Featured Spotlight Banner -->
+      <div id="spotlight-banner" class="hidden mb-8 rounded-2xl bg-gradient-to-r from-brand-card via-brand-card to-brand-blue/15 border border-brand-emerald/35 p-5 sm:p-6 shadow-lg shadow-blue-950/30 relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-12 -top-12 w-40 h-40 bg-brand-emerald/10 blur-[50px] rounded-full"></div>
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5 min-w-0">
+            <div id="spotlight-initials" class="w-12 h-12 rounded-xl bg-brand-blue text-white font-black text-base flex items-center justify-center shrink-0 shadow-sm shadow-blue-600/25">
+              KP
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-md bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
+                  ★ Featured Spotlight
+                </span>
+                <span id="spotlight-meta" class="text-xs font-semibold text-slate-400">Painting &bull; West Bend, WI</span>
+              </div>
+              <h3 id="spotlight-name" class="text-lg sm:text-xl font-black text-white leading-snug">Krueger Painting</h3>
+              <p id="spotlight-bio" class="text-xs sm:text-sm text-slate-300 line-clamp-1 mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+            <div class="flex items-center gap-1.5 mr-1" id="spotlight-dots" aria-label="Featured spotlight pagination"></div>
+            <button id="spotlight-prev" type="button" aria-label="Previous featured pro" class="w-8 h-8 rounded-lg bg-brand-surface hover:bg-slate-800 border border-brand-border text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+            </button>
+            <button id="spotlight-next" type="button" aria-label="Next featured pro" class="w-8 h-8 rounded-lg bg-brand-surface hover:bg-slate-800 border border-brand-border text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+            <button id="spotlight-open-btn" type="button" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-xs sm:text-sm transition-colors">
+              View Card
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Trade Filter Pills -->
       <div id="filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8">
         <!-- Populated dynamically via JS -->
@@ -169,7 +204,7 @@
         <span id="results-count" class="text-brand-sky">0 Listings</span>
       </div>
 
-      <!-- Featured Pros Container -->
+      <!-- Featured Pros Container (capped at 4 full cards) -->
       <div id="featured-section" class="mb-10 hidden">
         <div class="flex items-center gap-2 mb-4">
           <span class="px-2.5 py-0.5 rounded-md bg-brand-emerald/15 border border-brand-emerald/35 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">
@@ -187,6 +222,17 @@
           <div class="h-px flex-1 bg-brand-border/60"></div>
         </div>
         <div id="standard-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- View Full Local Directory Link -->
+      <div class="mt-8 pt-6 border-t border-brand-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-xs sm:text-sm text-slate-400">
+          Looking for a quick compact list of every local business name and phone number?
+        </p>
+        <a href="directory.html" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border hover:border-brand-sky/40 text-brand-sky font-bold text-xs sm:text-sm transition-colors shrink-0">
+          View Full Local Directory
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        </a>
       </div>
 
       <!-- Empty State -->
@@ -296,13 +342,9 @@
         <span>Built for <strong class="text-slate-200">Washington County, WI</strong> &bull; No Lead Selling &bull; No Spam</span>
       </div>
       <div class="flex items-center gap-4">
-        <a href="legacy.html" class="text-slate-400 hover:text-brand-sky font-semibold transition-colors">
-          Past Local Pros
+        <a href="directory.html" class="text-slate-400 hover:text-brand-sky font-semibold transition-colors">
+          Full Local Directory
         </a>
-        <span class="text-slate-700" aria-hidden="true">&bull;</span>
-        <button id="btn-open-dev-notes" type="button" class="text-slate-400 hover:text-brand-sky font-semibold underline underline-offset-4 transition-colors">
-          Dev / Stack Notes (Firestore Schema)
-        </button>
       </div>
     </div>
   </footer>
@@ -402,47 +444,6 @@
     </div>
   </div>
 
-  <!-- ===================== DEV / STACK NOTES MODAL ===================== -->
-  <div id="dev-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="animate-modal w-full max-w-2xl rounded-3xl bg-brand-card border border-brand-border shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 bg-brand-surface border-b border-brand-border flex items-center justify-between">
-        <div>
-          <h3 class="font-extrabold text-white text-base">Dev / Stack Notes &mdash; Firestore Schema</h3>
-          <p class="text-xs text-slate-400">Ready to wire to <span class="font-mono text-brand-sky">kpwebsite-83a6b</span>, Cloudinary &amp; Formspree on Cloudflare Pages</p>
-        </div>
-        <button id="btn-close-dev" type="button" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="p-6 space-y-4">
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          Keep <code class="px-1.5 py-0.5 rounded bg-brand-dark text-brand-sky font-mono text-xs">content/mainSite</code> untouched for <span class="text-white font-semibold">kruegerpaintingwi.com</span>. Store directory pros in: <code class="px-1.5 py-0.5 rounded bg-brand-dark text-brand-sky font-mono text-xs">directories/washco-pros/listings/{slug}</code>.
-        </p>
-        <pre class="bg-brand-dark border border-brand-border rounded-2xl p-4 text-[11px] sm:text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed">{
-  "businessName": "Krueger Painting",
-  "trade": "Painting",
-  "city": "West Bend / Campbellsport, WI",
-  "phone": "262-443-1199",
-  "email": "krueptg@gmail.com",
-  "website": "https://kruegerpaintingwi.com",
-  "bio": "Interior, exterior, and cabinet refinishing across Washington and Fond du Lac counties.",
-  "status": "featured",
-  "reportedHidden": false,
-  "currentPeriodEnd": "2027-03-31T00:00:00.000Z",
-  "photos": [
-    "https://res.cloudinary.com/.../job-1.jpg",
-    "https://res.cloudinary.com/.../job-2.jpg"
-  ]
-}</pre>
-        <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
-          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Statuses: featured | active | free | legacy | removed</span>
-          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Webhook: Stripe &rarr; Cloudflare Worker</span>
-          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Hosting: Cloudflare Pages</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- ===================== TOAST NOTIFICATION ===================== -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200">
     <div id="toast-msg" class="px-4 py-2.5 rounded-xl bg-brand-blue text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-blue-900/40">
@@ -463,6 +464,7 @@
 
     // Allowed statuses on the main directory page
     const VISIBLE_STATUSES = new Set(['featured', 'active', 'free']);
+    const FEATURED_SLOT_CAP = 4;
 
     // Trade categories matching the web-services template lineup
     const TRADES = [
@@ -649,6 +651,8 @@
     let searchQuery = '';
     let activeCardPro = null;
     let lastSubmittedSlug = null;
+    let spotlightIndex = 0;
+    let spotlightTimer = null;
 
     // DOM References
     const filterPillsEl = document.getElementById('filter-pills');
@@ -661,8 +665,15 @@
     const resultsLabelEl = document.getElementById('results-label');
     const resultsCountEl = document.getElementById('results-count');
 
+    const spotlightBannerEl = document.getElementById('spotlight-banner');
+    const spotlightInitialsEl = document.getElementById('spotlight-initials');
+    const spotlightMetaEl = document.getElementById('spotlight-meta');
+    const spotlightNameEl = document.getElementById('spotlight-name');
+    const spotlightBioEl = document.getElementById('spotlight-bio');
+    const spotlightDotsEl = document.getElementById('spotlight-dots');
+    const spotlightOpenBtnEl = document.getElementById('spotlight-open-btn');
+
     const cardModalEl = document.getElementById('card-modal');
-    const devModalEl = document.getElementById('dev-modal');
     const toastEl = document.getElementById('toast');
     const toastMsgEl = document.getElementById('toast-msg');
 
@@ -713,6 +724,8 @@
         const data = await res.json();
         if (Array.isArray(data.documents) && data.documents.length > 0) {
           directoryPros = data.documents.map(parseFirestoreDocument);
+          spotlightIndex = 0;
+          renderSpotlight();
           renderDirectory();
           autoOpenFromQuery();
         }
@@ -780,11 +793,77 @@
       return card;
     }
 
+    // Get all non-hidden featured listings for the rotating Spotlight banner
+    function getSpotlightPros() {
+      return directoryPros.filter(pro => pro.reportedHidden !== true && pro.status === 'featured');
+    }
+
+    function stopSpotlightRotation() {
+      if (spotlightTimer) {
+        clearInterval(spotlightTimer);
+        spotlightTimer = null;
+      }
+    }
+
+    function startSpotlightRotation() {
+      stopSpotlightRotation();
+      const pros = getSpotlightPros();
+      if (pros.length <= 1) return;
+      spotlightTimer = setInterval(() => {
+        spotlightIndex = (spotlightIndex + 1) % pros.length;
+        renderSpotlight(false);
+      }, 5000);
+    }
+
+    function renderSpotlight(restartTimer = true) {
+      const pros = getSpotlightPros();
+      if (pros.length === 0) {
+        spotlightBannerEl.classList.add('hidden');
+        stopSpotlightRotation();
+        return;
+      }
+
+      if (spotlightIndex >= pros.length) spotlightIndex = 0;
+      const active = pros[spotlightIndex];
+
+      spotlightBannerEl.classList.remove('hidden');
+      spotlightInitialsEl.textContent = getInitials(active.businessName);
+      spotlightMetaEl.textContent = `${active.trade} • ${active.city}`;
+      spotlightNameEl.textContent = active.businessName;
+      spotlightBioEl.textContent = active.bio || '';
+      spotlightOpenBtnEl.onclick = () => openCardModal(active);
+
+      spotlightDotsEl.innerHTML = '';
+      if (pros.length > 1) {
+        pros.forEach((_, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', `Show spotlight ${idx + 1}`);
+          dot.className = idx === spotlightIndex
+            ? 'w-5 h-1.5 rounded-full bg-brand-emerald transition-all'
+            : 'w-1.5 h-1.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all';
+          dot.addEventListener('click', () => {
+            spotlightIndex = idx;
+            renderSpotlight();
+          });
+          spotlightDotsEl.appendChild(dot);
+        });
+      }
+
+      const prevBtn = document.getElementById('spotlight-prev');
+      const nextBtn = document.getElementById('spotlight-next');
+      prevBtn.classList.toggle('hidden', pros.length <= 1);
+      nextBtn.classList.toggle('hidden', pros.length <= 1);
+
+      if (restartTimer) startSpotlightRotation();
+    }
+
     // Render filtered directory grids
     function renderDirectory() {
       const q = searchQuery.trim().toLowerCase();
 
       // Only show listings that are not hidden and have status featured, active, or free
+      // status === 'removed' and reportedHidden === true are strictly excluded
       const eligible = directoryPros.filter(pro =>
         pro.reportedHidden !== true && VISIBLE_STATUSES.has(pro.status)
       );
@@ -799,9 +878,14 @@
         return matchesTrade && matchesQuery;
       });
 
-      // Pin featured cards to the top
-      const featured = filtered.filter(p => p.status === 'featured');
-      const standard = filtered.filter(p => p.status === 'active' || p.status === 'free');
+      // Pin up to FEATURED_SLOT_CAP (4) Featured cards at the top; place overflow + active/free below
+      const allFeatured = filtered.filter(p => p.status === 'featured');
+      const featured = allFeatured.slice(0, FEATURED_SLOT_CAP);
+      const featuredOverflow = allFeatured.slice(FEATURED_SLOT_CAP);
+      const standard = [
+        ...featuredOverflow,
+        ...filtered.filter(p => p.status === 'active' || p.status === 'free')
+      ];
 
       resultsLabelEl.textContent = activeTrade === 'All' ? 'Showing all trades' : `Showing ${activeTrade}`;
       resultsCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'Listing' : 'Listings'}`;
@@ -991,24 +1075,21 @@
       if (activeCardPro) shareCard(activeCardPro);
     });
 
-    // Dev Notes modal
-    document.getElementById('btn-open-dev-notes').addEventListener('click', () => {
-      devModalEl.classList.remove('hidden');
-      devModalEl.classList.add('flex');
-      document.body.classList.add('overflow-hidden');
+    // Spotlight banner controls
+    document.getElementById('spotlight-prev').addEventListener('click', () => {
+      const pros = getSpotlightPros();
+      if (pros.length <= 1) return;
+      spotlightIndex = (spotlightIndex - 1 + pros.length) % pros.length;
+      renderSpotlight();
     });
-    document.getElementById('btn-close-dev').addEventListener('click', () => {
-      devModalEl.classList.add('hidden');
-      devModalEl.classList.remove('flex');
-      document.body.classList.remove('overflow-hidden');
+    document.getElementById('spotlight-next').addEventListener('click', () => {
+      const pros = getSpotlightPros();
+      if (pros.length <= 1) return;
+      spotlightIndex = (spotlightIndex + 1) % pros.length;
+      renderSpotlight();
     });
-    devModalEl.addEventListener('click', (e) => {
-      if (e.target === devModalEl) {
-        devModalEl.classList.add('hidden');
-        devModalEl.classList.remove('flex');
-        document.body.classList.remove('overflow-hidden');
-      }
-    });
+    spotlightBannerEl.addEventListener('mouseenter', stopSpotlightRotation);
+    spotlightBannerEl.addEventListener('mouseleave', startSpotlightRotation);
 
     // Giveaway / Directory submission form
     document.getElementById('giveaway-form').addEventListener('submit', (e) => {
@@ -1068,14 +1149,12 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeCardModal();
-        devModalEl.classList.add('hidden');
-        devModalEl.classList.remove('flex');
-        document.body.classList.remove('overflow-hidden');
       }
     });
 
     // Initialize app on load
     renderFilterPills();
+    renderSpotlight();
     renderDirectory();
     autoOpenFromQuery();
     loadListingsFromFirestore();
