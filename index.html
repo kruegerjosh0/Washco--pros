@@ -383,7 +383,7 @@
             <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-1">★ Featured Spots Open</p>
             <h3 class="text-lg sm:text-xl font-black text-white leading-snug">Want your business pinned right here?</h3>
             <p class="text-sm text-[#d1d5db] mt-1 max-w-xl">
-              Featured spots are capped at 3–4 local pros per trade. Claim a top spot or enter to win a Free 3-Month Featured Spot.
+              Featured spots are capped at 2–3 local pros per trade. Claim a top spot or enter to win a Free 3-Month Featured Spot.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -574,8 +574,9 @@
       `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/sites/washco-pros`;
 
     // Allowed statuses on the main directory page
-    const VISIBLE_STATUSES = new Set(['featured', 'active', 'free']);
-    const FEATURED_SLOT_CAP = 4;
+    const VISIBLE_STATUSES = new Set(['spotlight', 'featured', 'active', 'free']);
+    const SPOTLIGHT_BANNER_CAP = 5;
+    const FEATURED_SLOT_CAP = 3;
 
     // Trade categories matching the web-services template lineup
     const TRADES = [
@@ -1053,10 +1054,11 @@
     }
 
     // Create a directory card:
-    // - status === 'featured': Large, prominent card (full bio, specialty tags, Call/Text/Website + Open Card)
+    // - status === 'spotlight' | 'featured': Large, prominent card (full bio, specialty tags, Call/Text/Website + Open Card)
     // - status === 'active' | 'free': Small compact row/box (Name, Trade, City, compact Call / Card buttons only)
     function createProCard(pro) {
-      const isFeatured = pro.status === 'featured';
+      const isSpotlight = pro.status === 'spotlight';
+      const isFeatured = isSpotlight || pro.status === 'featured';
       const tel = cleanPhone(pro.phone);
       const webUrl = normalizeWebsiteUrl(pro.website);
 
@@ -1084,14 +1086,19 @@
              </button>`
           : '';
 
+        const badgeLabel = isSpotlight ? '★ Spotlight Pro' : '★ Featured';
+        const badgeClass = isSpotlight
+          ? 'bg-[#0c0e11]/85 backdrop-blur-sm border border-amber-400/50 text-amber-300'
+          : 'bg-[#0c0e11]/85 backdrop-blur-sm border border-brand-emerald/45 text-emerald-300';
+
         card.innerHTML = `
           <div>
             <!-- Top Banner Image (custom heroImageUrl or curated trade fallback) -->
             <div class="relative h-40 sm:h-44 rounded-2xl overflow-hidden bg-brand-surface mb-4 border border-brand-border/70">
               <img src="${escapeHtml(bannerImgUrl)}" alt="${escapeHtml(pro.trade)} work by ${escapeHtml(pro.businessName)}" loading="lazy" class="w-full h-full object-cover" onerror="this.src='${TRADE_HERO_IMAGES.Default}'" />
               <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: linear-gradient(180deg, rgba(12,14,17,0.18) 0%, rgba(12,14,17,0.12) 45%, rgba(12,14,17,0.72) 100%);"></div>
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0c0e11]/85 backdrop-blur-sm border border-brand-emerald/45 text-emerald-300 text-[10px] font-black uppercase tracking-wider">
-                ★ Featured
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full ${badgeClass} text-[10px] font-black uppercase tracking-wider">
+                ${badgeLabel}
               </span>
               ${logoOverlayHtml}
             </div>
@@ -1172,14 +1179,16 @@
     }
 
     // Build blended Homeowner & Spotlight carousel slides:
-    // 1. Live status === 'featured' businesses (reportedHidden !== true)
-    // 2. Helpful Washington County homeowner slides (maintenance, trade shortcuts, contractor link)
+    // 1. Live status === 'spotlight' businesses (reportedHidden !== true, capped at 5 site-wide)
+    // 2. Enabled seasonal slides from sites/washco-pros.carouselSlides (or helpful fallback slides)
     function getSpotlightPros() {
-      return directoryPros.filter(pro => pro.reportedHidden !== true && pro.status === 'featured');
+      return directoryPros
+        .filter(pro => pro.reportedHidden !== true && pro.status === 'spotlight')
+        .slice(0, SPOTLIGHT_BANNER_CAP);
     }
 
     function getCarouselSlides() {
-      const featuredSlides = getSpotlightPros().map(pro => ({
+      const spotlightSlides = getSpotlightPros().map(pro => ({
         kind: 'featured',
         pro
       }));
@@ -1194,7 +1203,7 @@
           buttonLabel: slide.buttonLabel,
           buttonUrl: slide.buttonUrl
         }));
-        return [...featuredSlides, ...liveSlides];
+        return [...spotlightSlides, ...liveSlides];
       }
 
       // Sensible fallback when carouselSlides is empty or fails to load
@@ -1219,7 +1228,7 @@
         }
       ];
 
-      return [...featuredSlides, ...fallbackSlides];
+      return [...spotlightSlides, ...fallbackSlides];
     }
 
     function stopSpotlightRotation() {
@@ -1285,11 +1294,12 @@
         const tel = cleanPhone(pro.phone);
         const webUrl = normalizeWebsiteUrl(pro.website);
 
-        carouselRibbonLabelEl.className = 'inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-widest text-emerald-300';
-        carouselRibbonLabelEl.textContent = '★ Featured Local Pro';
+        carouselRibbonLabelEl.className = 'inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-widest text-amber-300';
+        carouselRibbonLabelEl.textContent = '★ Spotlight Local Pro';
 
-        const logoHtml = (pro.logoUrl && pro.logoUrl.trim())
-          ? `<img src="${escapeHtml(pro.logoUrl.trim())}" alt="${escapeHtml(pro.businessName)} logo" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover bg-brand-surface shadow-lg ring-1 ring-white/15" />`
+        const safeSpotlightLogo = safeHttpUrl(pro.logoUrl);
+        const logoHtml = safeSpotlightLogo
+          ? `<img src="${escapeHtml(safeSpotlightLogo)}" alt="${escapeHtml(pro.businessName)} logo" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover bg-brand-surface shadow-lg ring-1 ring-white/15" onerror="this.remove()" />`
           : `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-brand-blue text-white font-black text-2xl sm:text-3xl flex items-center justify-center shadow-lg shadow-black/40 ring-1 ring-white/15">${getInitials(pro.businessName)}</div>`;
 
         const tagsHtml = (Array.isArray(pro.tags) && pro.tags.length > 0)
@@ -1303,7 +1313,8 @@
             <div class="shrink-0">${logoHtml}</div>
             <div class="flex-1 min-w-0">
               <p class="text-xs sm:text-sm font-bold text-brand-sky tracking-wide mb-1">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
-              <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight mb-3">${escapeHtml(pro.businessName)}</h3>
+              <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight mb-1.5">${escapeHtml(pro.businessName)}</h3>
+              ${buildRatingLineHtml(pro, 'mb-3')}
               <p class="text-sm sm:text-base text-[#e5e7eb] leading-relaxed max-w-3xl">${escapeHtml(pro.bio || '')}</p>
               ${tagsHtml}
               <div class="flex flex-wrap items-center gap-2.5 mt-6">
@@ -1461,8 +1472,10 @@
         return matchesTrade && matchesQuery;
       });
 
-      // Pin up to FEATURED_SLOT_CAP (4) Featured cards at the top; place overflow + active/free below
-      const allFeatured = filtered.filter(p => p.status === 'featured');
+      // Pin up to FEATURED_SLOT_CAP (3) Spotlight/Featured cards at the top; place overflow + active/free below
+      const allFeatured = filtered
+        .filter(p => p.status === 'spotlight' || p.status === 'featured')
+        .sort((a, b) => (a.status === 'spotlight' ? 0 : 1) - (b.status === 'spotlight' ? 0 : 1));
       const featured = allFeatured.slice(0, FEATURED_SLOT_CAP);
       const featuredOverflow = allFeatured.slice(FEATURED_SLOT_CAP);
       const standard = [
@@ -1860,7 +1873,10 @@
       activeCardPro = pro;
       document.getElementById('card-url-pill').textContent = `washcopros.com/${pro.slug}`;
       const featuredBadge = document.getElementById('card-featured-badge');
-      featuredBadge.classList.toggle('hidden', pro.status !== 'featured');
+      const isSpotlightPro = pro.status === 'spotlight';
+      const isFeaturedPro = isSpotlightPro || pro.status === 'featured';
+      featuredBadge.classList.toggle('hidden', !isFeaturedPro);
+      featuredBadge.textContent = isSpotlightPro ? '★ Spotlight' : '★ Featured';
 
       const tel = cleanPhone(pro.phone);
       const callEl = document.getElementById('card-call');
