@@ -203,7 +203,7 @@
         </a>
         <a href="for-pros.html" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-[#e5e7eb] hover:bg-white/[0.06] hover:text-white transition-colors">
           <span>Advertise / Get Featured</span>
-          <span class="text-[11px] font-bold text-brand-emerald">$7.99/mo</span>
+          <svg class="w-4 h-4 text-[#6b7280]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
         </a>
         <a href="for-pros.html#giveaway" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-[#e5e7eb] hover:bg-white/[0.06] hover:text-white transition-colors">
           <span>Win a Free 3-Month Spot</span>
@@ -357,7 +357,7 @@
             <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-1">★ Featured Spots Open</p>
             <h3 class="text-lg sm:text-xl font-black text-white leading-snug">Want your business pinned right here?</h3>
             <p class="text-sm text-[#d1d5db] mt-1 max-w-xl">
-              Featured spots are capped at 3–4 local pros per trade. Claim a top spot for $7.99/mo or enter to win a Free 3-Month Featured Spot.
+              Featured spots are capped at 3–4 local pros per trade. Claim a top spot or enter to win a Free 3-Month Featured Spot.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -697,6 +697,7 @@
         reportedHidden: raw.reportedHidden === true,
         currentPeriodEnd: raw.currentPeriodEnd || null,
         logoUrl: raw.logoUrl || raw.logo || '',
+        heroImageUrl: raw.heroImageUrl || raw.heroUrl || '',
         tags: Array.isArray(raw.tags) ? raw.tags.filter(Boolean) : [],
         photos: Array.isArray(raw.photos) ? raw.photos : []
       };
@@ -950,44 +951,61 @@
 
       if (isFeatured) {
         const card = document.createElement('article');
-        card.className = 'featured-glow rounded-3xl bg-gradient-to-br from-brand-card via-brand-card to-[#131b18] border border-brand-emerald/40 hover:border-brand-emerald/60 p-6 sm:p-7 flex flex-col justify-between transition-all';
+        const safeHeroUrl = /^https?:\/\//i.test((pro.heroImageUrl || '').trim())
+          ? pro.heroImageUrl.trim()
+          : '';
+        const safeLogoUrl = /^https?:\/\//i.test((pro.logoUrl || '').trim())
+          ? pro.logoUrl.trim()
+          : '';
+
+        card.className = 'featured-glow relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-card via-brand-card to-[#131b18] border border-brand-emerald/40 hover:border-brand-emerald/60 p-6 sm:p-7 flex flex-col justify-between transition-all';
+
+        const heroBgHtml = safeHeroUrl
+          ? `<img src="${escapeHtml(safeHeroUrl)}" alt="" aria-hidden="true" loading="lazy" class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-35" onerror="this.remove()" />
+             <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: linear-gradient(180deg, rgba(12,14,17,0.72) 0%, rgba(12,14,17,0.88) 55%, rgba(12,14,17,0.96) 100%);"></div>`
+          : '';
 
         const tagsHtml = (Array.isArray(pro.tags) && pro.tags.length > 0)
           ? `<div class="flex flex-wrap items-center gap-1.5 mt-4">${pro.tags.map(tag =>
-              `<span class="px-2.5 py-1 rounded-full bg-brand-dark/70 border border-brand-border text-[11px] font-semibold text-[#e5e7eb]">${escapeHtml(tag)}</span>`
+              `<span class="px-2.5 py-1 rounded-full bg-brand-dark/75 border border-brand-border text-[11px] font-semibold text-[#e5e7eb]">${escapeHtml(tag)}</span>`
             ).join('')}</div>`
           : '';
 
-        const logoHtml = (pro.logoUrl && pro.logoUrl.trim())
-          ? `<img src="${escapeHtml(pro.logoUrl.trim())}" alt="${escapeHtml(pro.businessName)} logo" class="w-14 h-14 rounded-2xl object-cover bg-brand-surface ring-1 ring-white/15 shrink-0" />`
-          : `<div class="w-14 h-14 rounded-2xl bg-brand-blue text-white font-black text-xl flex items-center justify-center shadow-md shadow-black/35 ring-1 ring-white/15 shrink-0">${getInitials(pro.businessName)}</div>`;
+        const logoBesideNameHtml = safeLogoUrl
+          ? `<img src="${escapeHtml(safeLogoUrl)}" alt="${escapeHtml(pro.businessName)} logo" loading="lazy" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover bg-brand-surface ring-1 ring-white/15 shrink-0" onerror="this.remove()" />`
+          : '';
 
         card.innerHTML = `
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-4">
-              ${logoHtml}
+          ${heroBgHtml}
+          <div class="relative z-10">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3 min-w-0">
+                ${logoBesideNameHtml}
+                <div class="min-w-0">
+                  <h3 class="font-black text-white text-xl sm:text-2xl tracking-tight leading-snug">${escapeHtml(pro.businessName)}</h3>
+                  <p class="text-xs sm:text-sm font-bold text-brand-sky mt-0.5">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
+                </div>
+              </div>
               <span class="shrink-0 px-2.5 py-1 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[10px] font-black uppercase tracking-wider">
                 ★ Featured
               </span>
             </div>
-            <h3 class="font-black text-white text-xl sm:text-2xl tracking-tight leading-snug">${escapeHtml(pro.businessName)}</h3>
-            <p class="text-xs sm:text-sm font-bold text-brand-sky mt-1">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
             <p class="text-sm text-[#e5e7eb] leading-relaxed mt-3">${escapeHtml(pro.bio)}</p>
             ${tagsHtml}
           </div>
 
-          <div class="mt-6 pt-4 border-t border-brand-border/70 flex flex-wrap items-center gap-2">
+          <div class="relative z-10 mt-6 pt-4 border-t border-brand-border/70 flex flex-wrap items-center gap-2">
             ${tel ? `
               <a href="tel:${tel}" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs transition-colors">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
                 Call
               </a>
-              <a href="sms:${tel}" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs transition-colors">
+              <a href="sms:${tel}" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface/90 hover:bg-white/[0.1] border border-brand-border text-white font-bold text-xs transition-colors">
                 Text
               </a>
             ` : ''}
             ${webUrl ? `
-              <a href="${webUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs transition-colors">
+              <a href="${webUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface/90 hover:bg-white/[0.1] border border-brand-border text-white font-bold text-xs transition-colors">
                 Website
               </a>
             ` : ''}
@@ -1082,7 +1100,7 @@
           kind: 'for-pros',
           ribbon: 'For Local Contractors',
           title: 'Own a Local Business in WashCo?',
-          body: 'Get pinned to the top of your trade and featured in this spotlight banner for $7.99/mo — or enter to win a Free 3-Month Featured Spot.'
+          body: 'Get pinned to the top of your trade and featured in this spotlight banner — or enter to win a Free 3-Month Featured Spot.'
         }
       ];
 
