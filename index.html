@@ -342,7 +342,7 @@
       </div>
 
       <!-- Featured Pros Container (large prominent cards, capped at 4) -->
-      <div id="featured-section" class="mb-10 hidden">
+      <div id="featured-section" class="mb-10">
         <div class="flex items-center gap-2 mb-4">
           <span class="px-2.5 py-0.5 rounded-md bg-brand-emerald/15 border border-brand-emerald/35 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">
             ★ Featured Local Pros
@@ -350,6 +350,25 @@
           <div class="h-px flex-1 bg-brand-border/60"></div>
         </div>
         <div id="featured-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+
+        <!-- Safe fallback when zero featured pros match or Firestore returns empty/error -->
+        <div id="featured-open-fallback" class="hidden rounded-2xl bg-gradient-to-br from-brand-card via-brand-surface to-brand-dark border border-dashed border-brand-emerald/40 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-1">★ Featured Spots Open</p>
+            <h3 class="text-lg sm:text-xl font-black text-white leading-snug">Want your business pinned right here?</h3>
+            <p class="text-sm text-slate-300 mt-1 max-w-xl">
+              Featured spots are capped at 3–4 local pros per trade. Claim a top spot for $7.99/mo or enter to win a Free 3-Month Featured Spot.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a href="for-pros.html" class="px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm transition-colors">
+              Get Featured
+            </a>
+            <a href="for-pros.html#giveaway" class="px-4 py-2.5 rounded-xl bg-brand-emerald/15 hover:bg-brand-emerald/25 border border-brand-emerald/40 text-emerald-300 font-bold text-xs sm:text-sm transition-colors">
+              Free 3-Mo Drawing
+            </a>
+          </div>
+        </div>
       </div>
 
       <!-- Standard Pros Container (small compact cards for active/free listings) -->
@@ -710,6 +729,7 @@
     const searchInputEl = document.getElementById('search-input');
     const featuredSectionEl = document.getElementById('featured-section');
     const featuredGridEl = document.getElementById('featured-grid');
+    const featuredOpenFallbackEl = document.getElementById('featured-open-fallback');
     const standardHeaderEl = document.getElementById('standard-header');
     const standardGridEl = document.getElementById('standard-grid');
     const emptyStateEl = document.getElementById('empty-state');
@@ -1306,23 +1326,28 @@
       standardGridEl.innerHTML = '';
 
       if (filtered.length === 0) {
-        featuredSectionEl.classList.add('hidden');
+        featuredSectionEl.classList.remove('hidden');
+        featuredGridEl.classList.add('hidden');
+        featuredOpenFallbackEl.classList.remove('hidden');
         standardHeaderEl.classList.add('hidden');
         emptyStateEl.classList.remove('hidden');
         return;
       }
 
       emptyStateEl.classList.add('hidden');
+      featuredSectionEl.classList.remove('hidden');
 
       if (featured.length > 0) {
-        featuredSectionEl.classList.remove('hidden');
+        featuredGridEl.classList.remove('hidden');
+        featuredOpenFallbackEl.classList.add('hidden');
         featured.forEach(p => featuredGridEl.appendChild(createProCard(p)));
       } else {
-        featuredSectionEl.classList.add('hidden');
+        featuredGridEl.classList.add('hidden');
+        featuredOpenFallbackEl.classList.remove('hidden');
       }
 
       if (standard.length > 0) {
-        standardHeaderEl.classList.toggle('hidden', featured.length === 0);
+        standardHeaderEl.classList.remove('hidden');
         standard.forEach(p => standardGridEl.appendChild(createProCard(p)));
       } else {
         standardHeaderEl.classList.add('hidden');
