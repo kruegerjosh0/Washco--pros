@@ -41,12 +41,23 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* Smooth slide-down mobile menu drawer */
+    #mobile-menu {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease, opacity 0.22s ease;
+    }
+    #mobile-menu.open {
+      max-height: 420px;
+      opacity: 1;
+    }
   </style>
 </head>
 <body class="bg-brand-dark text-slate-100 font-sans antialiased selection:bg-brand-blue selection:text-white min-h-screen flex flex-col">
 
   <!-- ===================== TOP NAVIGATION BAR ===================== -->
-  <header class="sticky top-0 z-40 bg-brand-dark/90 backdrop-blur-md border-b border-brand-border/80">
+  <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
         <span class="w-9 h-9 rounded-xl bg-brand-blue text-white font-black text-lg flex items-center justify-center shadow-sm shadow-blue-500/20 group-hover:scale-105 transition-transform">
@@ -58,15 +69,62 @@
         </div>
       </a>
 
-      <nav class="flex items-center gap-1.5 sm:gap-3">
-        <a href="index.html#directory" class="text-xs sm:text-sm font-semibold text-slate-300 hover:text-white px-2.5 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
-          Directory
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Desktop Inline Nav Links -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
+          <a href="index.html#directory" class="text-sm font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+            Top Pros
+          </a>
+          <a href="directory.html" aria-current="page" class="text-sm font-bold text-brand-sky px-3 py-2 rounded-lg bg-brand-surface border border-brand-sky/30">
+            Full Local Directory
+          </a>
+          <a href="index.html#get-featured" class="text-sm font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+            Advertise / Pricing
+          </a>
+          <a href="index.html#giveaway" class="text-sm font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+            Free 3-Mo Spot
+          </a>
+          <a href="index.html?pro=krueger-painting" class="text-sm font-semibold text-brand-sky hover:text-sky-300 px-3 py-2 rounded-lg hover:bg-slate-800/70 transition-colors">
+            Sample Card
+          </a>
+        </nav>
+
+        <!-- Primary Get Featured CTA -->
+        <a href="index.html#get-featured" class="px-3.5 sm:px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-sm shadow-blue-600/25 transition-all shrink-0">
+          Get Featured
         </a>
-        <a href="directory.html" aria-current="page" class="text-xs sm:text-sm font-bold text-brand-sky px-2.5 py-2 rounded-lg bg-brand-surface border border-brand-sky/30">
-          Full Directory
+
+        <!-- Mobile Menu Toggle -->
+        <button id="btn-mobile-menu" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-brand-surface hover:bg-slate-800 border border-brand-border text-slate-200 font-bold text-xs transition-colors shrink-0">
+          <svg id="icon-menu-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+          <svg id="icon-menu-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Smooth Dark Slide-Down Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="lg:hidden border-t border-brand-border/60 bg-brand-surface/95 backdrop-blur-md">
+      <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1" aria-label="Mobile navigation">
+        <a href="index.html#directory" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800/80 hover:text-white transition-colors">
+          <span>Top Pros</span>
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
         </a>
-        <a href="index.html#giveaway" class="hidden sm:inline-flex text-xs sm:text-sm font-bold bg-brand-surface hover:bg-slate-800 text-brand-sky border border-brand-sky/35 px-3 py-2 rounded-xl transition-all">
-          List Your Business
+        <a href="directory.html" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold text-brand-sky bg-slate-800/50 transition-colors">
+          <span>Full Local Directory</span>
+          <svg class="w-4 h-4 text-brand-sky" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+        </a>
+        <a href="index.html#get-featured" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800/80 hover:text-white transition-colors">
+          <span>Advertise / Pricing</span>
+          <span class="text-[11px] font-bold text-brand-emerald">$7.99/mo</span>
+        </a>
+        <a href="index.html#giveaway" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800/80 hover:text-white transition-colors">
+          <span>Win a Free 3-Month Spot</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/35 text-emerald-300">Free</span>
+        </a>
+        <a href="index.html?pro=krueger-painting" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold text-brand-sky hover:bg-slate-800/80 transition-colors">
+          <span>Preview Sample Card</span>
+          <svg class="w-4 h-4 text-brand-sky" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
         </a>
       </nav>
     </div>
@@ -346,6 +404,31 @@
       searchInputEl.value = '';
       renderFilterPills();
       renderList();
+    });
+
+    // Mobile menu drawer toggle
+    const mobileMenuBtn = document.getElementById('btn-mobile-menu');
+    const mobileMenuEl = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('icon-menu-open');
+    const menuIconClose = document.getElementById('icon-menu-close');
+
+    function setMobileMenuOpen(isOpen) {
+      mobileMenuEl.classList.toggle('open', isOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuIconOpen.classList.toggle('hidden', isOpen);
+      menuIconClose.classList.toggle('hidden', !isOpen);
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      setMobileMenuOpen(!mobileMenuEl.classList.contains('open'));
+    });
+
+    document.querySelectorAll('.mobile-menu-link').forEach((link) => {
+      link.addEventListener('click', () => setMobileMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
     });
 
     renderFilterPills();
