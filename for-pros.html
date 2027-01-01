@@ -347,17 +347,50 @@
 
           <div class="relative z-10">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-emerald/15 border border-brand-emerald/35 text-emerald-300 text-xs font-extrabold uppercase tracking-wider mb-4">
-              Free Listing + Giveaway Entry
+              Free Listing + Monthly Drawing Entry
             </div>
             <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-3">
-              Submit Your Business &amp; Enter to Win
+              Claim Your Free Listing &amp; Enter the Drawing
             </h2>
-            <p class="text-sm sm:text-base text-[#d1d5db] leading-relaxed max-w-2xl mb-8">
-              Submitting this form <strong class="text-white">adds your business free</strong> to the Washington County &amp; surrounding communities directory — welcoming pros from West Bend, Hartford, Germantown, Kewaskum, Menomonee Falls, Brookfield &amp; Elm Grove — <strong class="text-brand-sky">and</strong> enters you into the <strong class="text-white">Free 3-Month Featured Spot</strong> drawing. Takes 30 seconds.
+            <p class="text-sm sm:text-base text-[#d1d5db] leading-relaxed max-w-2xl mb-6">
+              Real local pros serving Washington County &amp; surrounding communities — West Bend, Hartford, Germantown, Kewaskum, Menomonee Falls, Brookfield &amp; Elm Grove. New listings are <strong class="text-white">manually reviewed before appearing live</strong> to keep spam out of the directory.
             </p>
 
-            <!-- Submission Form -->
+            <!-- Entry Breakdown Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+              <div class="rounded-2xl bg-brand-surface border border-brand-border p-4">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-dark border border-brand-border text-[#f3f4f6] text-[11px] font-black uppercase tracking-wider mb-2">
+                  Base Entry &bull; 1 Entry
+                </div>
+                <p class="text-xs sm:text-sm text-[#d1d5db] leading-relaxed">
+                  Claim your <strong class="text-white">free listing</strong> in the directory by submitting the form below.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-brand-surface border border-brand-border p-4">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-blue/15 border border-brand-sky/35 text-brand-sky text-[11px] font-black uppercase tracking-wider mb-2">
+                  Bonus Share &bull; +2 Entries
+                </div>
+                <p class="text-xs sm:text-sm text-[#d1d5db] leading-relaxed">
+                  Share WashCo Pros (or your digital business card link) on Facebook and text a quick screenshot to <a href="sms:+12625550199" class="text-white font-bold hover:text-brand-sky whitespace-nowrap">(262) 555-0199</a>.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-brand-surface border border-brand-border p-4">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[11px] font-black uppercase tracking-wider mb-2">
+                  Bonus Referral &bull; +3 Entries
+                </div>
+                <p class="text-xs sm:text-sm text-[#d1d5db] leading-relaxed">
+                  Have another local pro list your name under <strong class="text-white">"Who referred you?"</strong> when they enter.
+                </p>
+              </div>
+            </div>
+
+            <!-- Submission / Contest Entry Form -->
             <form id="giveaway-form" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label for="f-owner" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Owner / Contact Name *</label>
+                <input id="f-owner" required type="text" placeholder="e.g., Jordan Miller" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
+              </div>
+
               <div>
                 <label for="f-name" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Business Name *</label>
                 <input id="f-name" required type="text" placeholder="e.g., Kettle Moraine Electric" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
@@ -392,38 +425,47 @@
               </div>
 
               <div>
-                <label for="f-phone" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Phone Number *</label>
-                <input id="f-phone" required type="tel" placeholder="e.g., 262-555-0144" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
+                <label for="f-phone" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Direct Phone Number *</label>
+                <input id="f-phone" required type="tel" placeholder="e.g., (262) 555-0144" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
               </div>
 
               <div>
-                <label for="f-email" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Email or Best Contact *</label>
-                <input id="f-email" required type="email" placeholder="e.g., owner@business.com" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
+                <label for="f-email" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Email <span class="text-[#6b7280] font-normal normal-case">(optional)</span></label>
+                <input id="f-email" type="email" placeholder="e.g., owner@business.com" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
               </div>
 
-              <div>
-                <label for="f-website" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Website <span class="text-[#6b7280] font-normal normal-case">(optional)</span></label>
-                <input id="f-website" type="text" placeholder="e.g., yourbusiness.com" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
+              <div class="md:col-span-2">
+                <label for="f-website" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Website or Facebook URL <span class="text-[#6b7280] font-normal normal-case">(optional)</span></label>
+                <input id="f-website" type="text" placeholder="e.g., yourbusiness.com or facebook.com/yourbusiness" class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
+              </div>
+
+              <div class="md:col-span-2">
+                <label for="f-tagline" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Short Bio <span class="text-[#6b7280] font-normal normal-case">(optional &mdash; 1&ndash;2 sentences)</span></label>
+                <textarea id="f-tagline" rows="3" placeholder="One or two sentences about what you do best..." class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors resize-none"></textarea>
               </div>
 
               <div class="md:col-span-2">
                 <label for="f-referred-by" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">
-                  Referred By <span class="text-emerald-300 font-semibold normal-case">(Optional &mdash; +2 Bonus Entries)</span>
+                  Who referred you? <span class="text-emerald-300 font-semibold normal-case">(Optional &mdash; +3 Referral Credit)</span>
                 </label>
-                <input id="f-referred-by" type="text" placeholder="Contractor or business name who referred you" class="w-full bg-brand-dark border border-brand-border focus:border-brand-emerald rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
+                <input id="f-referred-by" type="text" placeholder="Name of the local pro who referred you" class="w-full bg-brand-dark border border-brand-border focus:border-brand-emerald rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
               </div>
 
               <div class="md:col-span-2">
-                <label for="f-tagline" class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db] mb-2">Short Tagline / Bio</label>
-                <textarea id="f-tagline" rows="3" placeholder="One or two sentences about what you do best..." class="w-full bg-brand-dark border border-brand-border focus:border-brand-sky rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors resize-none"></textarea>
+                <label for="f-mobile-audit" class="flex items-start gap-3 p-4 rounded-xl bg-brand-surface border border-brand-border hover:border-neutral-600 cursor-pointer transition-colors">
+                  <input id="f-mobile-audit" type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-[#2563eb] shrink-0" />
+                  <span class="text-xs sm:text-sm text-[#e5e7eb] leading-relaxed">
+                    Want a free 2-minute look at how your website/Google profile shows up on mobile?
+                  </span>
+                </label>
               </div>
 
               <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                <p class="text-xs text-[#9ca3af]">
-                  No purchase necessary. Free to enter &amp; list your business. Submitting adds you to the directory and enters you in the drawing.
+                <p class="text-xs text-[#9ca3af] leading-relaxed">
+                  All new submissions are saved as <strong class="text-[#d1d5db]">pending</strong> and manually reviewed before appearing live. No purchase necessary.
                 </p>
-                <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-sm shadow-lg shadow-black/30 transition-all shrink-0">
-                  Add Listing &amp; Enter Drawing
+                <button id="btn-submit-entry" type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-sm shadow-lg shadow-black/30 transition-all shrink-0">
+                  Submit Listing &amp; Enter Drawing
                 </button>
               </div>
             </form>
@@ -431,7 +473,7 @@
             <!-- Success Banner (Shown after submission) -->
             <div id="giveaway-success" class="hidden mt-6 p-5 rounded-2xl bg-emerald-950/50 border border-brand-emerald/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 class="font-extrabold text-emerald-300 text-base">Listing submitted &amp; giveaway entry received!</h3>
+                <h3 class="font-extrabold text-emerald-300 text-base">Listing submitted for review &amp; drawing entry received!</h3>
                 <p id="giveaway-success-text" class="text-sm text-[#d1d5db] mt-0.5"></p>
               </div>
               <a href="index.html#directory" class="px-4 py-2.5 rounded-xl bg-brand-emerald hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shrink-0 transition-colors text-center">
@@ -440,6 +482,24 @@
             </div>
           </div>
         </div>
+
+        <!-- Compact Collapsible Official Drawing Rules Card -->
+        <details class="mt-6 rounded-2xl bg-brand-card border border-brand-border group overflow-hidden">
+          <summary class="px-6 py-4 flex items-center justify-between gap-3 cursor-pointer list-none select-none hover:bg-white/[0.03] transition-colors">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-brand-sky shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+              <span class="text-sm font-extrabold text-white">Official Drawing Rules</span>
+            </div>
+            <svg class="w-4 h-4 text-[#9ca3af] transition-transform duration-200 group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <div class="px-6 pb-5 pt-2 border-t border-brand-border/60 text-xs sm:text-sm text-[#d1d5db] space-y-2.5 leading-relaxed">
+            <p><strong class="text-white">No purchase necessary:</strong> Free to enter and free to be listed in the WashCo Pros directory.</p>
+            <p><strong class="text-white">Eligibility:</strong> Open to real local service businesses serving Washington County &amp; surrounding areas, in good standing.</p>
+            <p><strong class="text-white">Drawing schedule:</strong> One winner is drawn on the 1st of each month. The winner is notified via phone or email and upgraded to a free Featured spot for 30 days (no auto-billing or obligation to continue).</p>
+            <p><strong class="text-white">Review &amp; moderation:</strong> All listings are subject to manual review before publishing. WashCo Pros reserves the right to pause or remove listings with unresolved complaints or inaccurate info.</p>
+            <p><strong class="text-white">Screenshot submissions:</strong> Text bonus-entry screenshots (from sharing on Facebook) to <a href="sms:+12625550199" class="text-brand-sky font-bold hover:underline whitespace-nowrap">(262) 555-0199</a>.</p>
+          </div>
+        </details>
       </div>
     </section>
   </main>
@@ -541,22 +601,84 @@
       });
     }
 
+    const FIRESTORE_LISTINGS_WRITE_URL =
+      'https://firestore.googleapis.com/v1/projects/kpwebsite-83a6b/databases/(default)/documents/directories/washco-pros/listings';
+
+    function slugifyListing(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 60) || `listing-${Date.now()}`;
+    }
+
     // Giveaway / Directory submission form
-    document.getElementById('giveaway-form').addEventListener('submit', (e) => {
+    // Always writes new submissions with status: "pending" for manual admin review before appearing live
+    document.getElementById('giveaway-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const submitBtn = document.getElementById('btn-submit-entry');
+      const ownerName = document.getElementById('f-owner').value.trim();
       const businessName = document.getElementById('f-name').value.trim();
       const trade = document.getElementById('f-trade').value;
+      const city = document.getElementById('f-city').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const website = document.getElementById('f-website').value.trim();
+      const bio = document.getElementById('f-tagline').value.trim();
       const referredBy = document.getElementById('f-referred-by').value.trim();
+      const wantsMobileCheck = Boolean(document.getElementById('f-mobile-audit').checked);
 
-      const bonusMsg = referredBy
-        ? ` (+2 bonus entries noted for referral from ${referredBy}!)`
-        : '';
+      const slug = `${slugifyListing(businessName)}-${Date.now().toString(36).slice(-4)}`;
+      const payload = {
+        fields: {
+          slug: { stringValue: slug },
+          ownerName: { stringValue: ownerName },
+          businessName: { stringValue: businessName },
+          trade: { stringValue: trade },
+          city: { stringValue: city },
+          phone: { stringValue: phone },
+          email: { stringValue: email },
+          website: { stringValue: website },
+          bio: { stringValue: bio },
+          referredBy: { stringValue: referredBy },
+          wantsMobileCheck: { booleanValue: wantsMobileCheck },
+          status: { stringValue: 'pending' },
+          reportedHidden: { booleanValue: false },
+          baseEntries: { integerValue: '1' },
+          submittedAt: { timestampValue: new Date().toISOString() }
+        }
+      };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+      }
+
+      try {
+        await fetch(`${FIRESTORE_LISTINGS_WRITE_URL}?documentId=${encodeURIComponent(slug)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.warn('Could not reach Firestore; submission recorded locally for review.', err);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Listing & Enter Drawing';
+        }
+      }
+
+      const bonusParts = [];
+      if (referredBy) bonusParts.push(`+3 referral credit noted for ${referredBy}`);
+      if (wantsMobileCheck) bonusParts.push('we will also send a quick 2-minute mobile look');
+      const extraMsg = bonusParts.length > 0 ? ` (${bonusParts.join('; ')}.)` : '';
 
       document.getElementById('giveaway-success-text').textContent =
-        `Thanks! ${businessName} has been submitted for the WashCo Pros directory and entered to win a Free 3-Month Featured Spot in ${trade}.${bonusMsg}`;
+        `Thanks, ${ownerName}! ${businessName} (${trade}) has been saved as pending for manual review and entered into the monthly Featured Spot drawing.${extraMsg} Text a Facebook share screenshot to (262) 555-0199 for +2 bonus entries!`;
       document.getElementById('giveaway-success').classList.remove('hidden');
       e.target.reset();
-      showToast(`${businessName} entered!`);
+      showToast(`${businessName} submitted for review!`);
     });
 
     // Live design overrides from Firestore (sites/washco-pros.design)

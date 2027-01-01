@@ -280,9 +280,10 @@
     const FIRESTORE_LISTINGS_URL =
       `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/${FIREBASE_CONFIG.collectionPath}?pageSize=200`;
 
-    // Good-standing statuses shown on the Full Local Directory page
-    // ("removed" and reportedHidden === true are strictly excluded)
-    const GOOD_STANDING_STATUSES = new Set(['legacy', 'active', 'free', 'featured', 'spotlight']);
+    // Strictly show ONLY manually approved statuses: spotlight, featured, active
+    // Explicitly exclude pending, removed, hidden, and reportedHidden === true
+    const GOOD_STANDING_STATUSES = new Set(['spotlight', 'featured', 'active']);
+    const EXCLUDED_STATUSES = new Set(['pending', 'removed', 'hidden']);
 
     const TRADES = [
       'All',
@@ -418,9 +419,9 @@
     function renderList() {
       const q = searchQuery.trim().toLowerCase();
 
-      // Strictly hide status === 'removed' and reportedHidden === true
+      // Strictly hide pending, removed, hidden, and reportedHidden === true
       const eligible = allListings
-        .filter(pro => pro.reportedHidden !== true && GOOD_STANDING_STATUSES.has(pro.status))
+        .filter(pro => pro.reportedHidden !== true && !EXCLUDED_STATUSES.has(pro.status) && GOOD_STANDING_STATUSES.has(pro.status))
         .sort((a, b) => a.businessName.localeCompare(b.businessName));
 
       const filtered = eligible.filter(pro => {

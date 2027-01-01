@@ -573,10 +573,19 @@
     const FIRESTORE_SITE_URL =
       `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/sites/washco-pros`;
 
-    // Allowed statuses on the main directory page
-    const VISIBLE_STATUSES = new Set(['spotlight', 'featured', 'active', 'free']);
+    // Public directory strictly shows ONLY manually approved statuses: spotlight, featured, active
+    // pending, removed, hidden, and reportedHidden === true are strictly excluded
+    const VISIBLE_STATUSES = new Set(['spotlight', 'featured', 'active']);
+    const EXCLUDED_STATUSES = new Set(['pending', 'removed', 'hidden']);
     const SPOTLIGHT_BANNER_CAP = 5;
     const FEATURED_SLOT_CAP = 3;
+
+    function isPubliclyVisible(pro) {
+      if (!pro || pro.reportedHidden === true) return false;
+      const st = String(pro.status || '').toLowerCase();
+      if (!st || EXCLUDED_STATUSES.has(st)) return false;
+      return VISIBLE_STATUSES.has(st);
+    }
 
     // Expanded trade & service categories for Washington County & surrounding communities
     const TRADES = [
@@ -737,7 +746,7 @@
         email: 'hello@cedarcreeklandscaping.com',
         website: '',
         bio: 'Weekly lawn care, retaining walls, mulch beds, and seasonal cleanups for homes and small storefronts across northern Washington County.',
-        status: 'free',
+        status: 'active',
         reportedHidden: false,
         currentPeriodEnd: null,
         photos: [
@@ -773,7 +782,7 @@
         email: 'appointments@mainststudio.com',
         website: '',
         bio: 'Modern cuts, lived-in color, and styling right in downtown West Bend. Walk-ins welcome when chairs are open.',
-        status: 'free',
+        status: 'active',
         reportedHidden: false,
         currentPeriodEnd: null,
         photos: [
@@ -810,7 +819,7 @@
     // Normalize a Firestore document or local listing into our exact schema
     function normalizeListing(raw, fallbackSlug = '') {
       const slug = raw.slug || fallbackSlug || slugify(raw.businessName || raw.name || '');
-      const status = String(raw.status || (raw.featured ? 'featured' : 'free')).toLowerCase();
+      const status = String(raw.status || (raw.featured ? 'featured' : 'pending')).toLowerCase().trim();
       return {
         slug,
         businessName: raw.businessName || raw.name || 'Local Business',
@@ -1477,11 +1486,9 @@
     function renderDirectory() {
       const q = searchQuery.trim().toLowerCase();
 
-      // Only show listings that are not hidden and have status featured, active, or free
-      // status === 'removed' and reportedHidden === true are strictly excluded
-      const eligible = directoryPros.filter(pro =>
-        pro.reportedHidden !== true && VISIBLE_STATUSES.has(pro.status)
-      );
+      // Strictly show ONLY manually approved listings (spotlight, featured, active) with reportedHidden !== true
+      // Explicitly exclude pending, removed, and hidden listings
+      const eligible = directoryPros.filter(pro => isPubliclyVisible(pro));
 
       const filtered = eligible.filter(pro => {
         const matchesTrade = activeTrade === 'All' || pro.trade === activeTrade;
@@ -1493,7 +1500,7 @@
         return matchesTrade && matchesQuery;
       });
 
-      // Pin up to FEATURED_SLOT_CAP (3) Spotlight/Featured cards at the top; place overflow + active/free below
+      // Pin up to FEATURED_SLOT_CAP (3) Spotlight/Featured cards at the top; place overflow + active below
       const allFeatured = filtered
         .filter(p => p.status === 'spotlight' || p.status === 'featured')
         .sort((a, b) => (a.status === 'spotlight' ? 0 : 1) - (b.status === 'spotlight' ? 0 : 1));
@@ -1501,7 +1508,7 @@
       const featuredOverflow = allFeatured.slice(FEATURED_SLOT_CAP);
       const standard = [
         ...featuredOverflow,
-        ...filtered.filter(p => p.status === 'active' || p.status === 'free')
+        ...filtered.filter(p => p.status === 'active')
       ];
 
       resultsLabelEl.textContent = activeTrade === 'All' ? 'Showing all trades' : `Showing ${activeTrade}`;
