@@ -227,7 +227,7 @@
               <ul class="space-y-3 text-sm text-[#4b524e] mb-8">
                 <li class="flex items-start gap-2.5">
                   <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                  <span><strong class="text-[#141715]">Basic directory listing</strong> across Washington County and neighboring Wisconsin counties</span>
+                  <span><strong class="text-[#141715]">Free Basic Listing (standard white card)</strong> across Washington County and neighboring Wisconsin counties</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -284,7 +284,7 @@
                 </li>
                 <li class="flex items-start gap-2.5">
                   <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                  <span>Includes full <strong class="text-[#141715]">Free Listing &amp; digital card</strong> features</span>
+                  <span><strong class="text-[#141715]">Custom dark/light 2-color digital card</strong> plus Free Listing features</span>
                 </li>
               </ul>
             </div>
@@ -462,10 +462,10 @@
               <div class="md:col-span-2 rounded-2xl bg-[#f7f8f7] border border-[#d6dad8] p-4 sm:p-5 space-y-4">
                 <div>
                   <span class="block text-xs font-extrabold uppercase tracking-wider text-[#141715]">
-                    Custom Card Theme <span class="font-semibold normal-case text-[#4b524e]">(Included with Featured &amp; Spotlight Plans / 60-Day Founding Trial)</span>
+                    Custom Card Theme <span class="font-semibold normal-case text-[#4b524e]">(Included with Category Featured &amp; Homepage Spotlight)</span>
                   </span>
                   <p class="text-xs text-[#4b524e] mt-1.5 leading-relaxed">
-                    Basic directory listings use our standard white card. Custom dark theme and 2-color branding unlock with Featured/Spotlight placements (included free in your 60-day Founding Trial).
+                    Free Basic Listings use our standard white card. Custom dark/light theme and 2-color branding are included with paid Category Featured and Homepage Spotlight placements.
                   </p>
                 </div>
 
@@ -531,6 +531,16 @@
                 </div>
 
                 <input id="f-card-base" type="hidden" value="dark" />
+              </div>
+
+              <!-- Required Agreement Checkbox -->
+              <div class="md:col-span-2 pt-1">
+                <label for="f-terms-accepted" class="flex items-start gap-3 p-4 rounded-xl bg-[#f7f8f7] border border-[#d6dad8] cursor-pointer hover:border-[#9ea6a1] transition-colors">
+                  <input id="f-terms-accepted" name="termsAccepted" type="checkbox" required class="mt-0.5 w-4 h-4 rounded border-[#9ea6a1] text-brand-blue accent-[#3f6e4f] shrink-0 cursor-pointer" />
+                  <span class="text-xs sm:text-sm text-[#4b524e] leading-relaxed">
+                    I confirm I own or am authorized to represent this business and agree to the WashCo Pros Listing Terms (paid placements are month-to-month, cancel anytime, and any privately offered trials revert automatically to a free basic listing with no surprise charges).
+                  </span>
+                </label>
               </div>
 
               <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
@@ -929,6 +939,11 @@
       const cardBase = (cardBaseHiddenEl && cardBaseHiddenEl.value) === 'light' ? 'light' : 'dark';
       const primaryColor = ((primaryColorInput && primaryColorInput.value) || '#3f6e4f').toLowerCase();
       const secondaryColor = ((secondaryColorInput && secondaryColorInput.value) || '#b8862d').toLowerCase();
+      const termsCheckbox = document.getElementById('f-terms-accepted');
+      if (!termsCheckbox || !termsCheckbox.checked) {
+        if (termsCheckbox) termsCheckbox.reportValidity();
+        return;
+      }
 
       const slug = String(businessName || '')
         .toLowerCase()
@@ -978,6 +993,7 @@
         'Card Base': cardBase,
         'Primary Color': primaryColor,
         'Secondary Color': secondaryColor,
+        termsAccepted: true,
         admin_import_json: JSON.stringify(adminImportObject, null, 2)
       };
 
