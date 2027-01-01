@@ -513,16 +513,22 @@
           </div>
         </div>
 
-        <!-- Optional Manual Review Rating & Link -->
-        <div id="card-reviews-row" class="hidden rounded-xl bg-brand-surface border border-brand-border px-3.5 py-2.5 flex items-center justify-between gap-3">
-          <div id="card-rating-wrap" class="min-w-0"></div>
+        <!-- Optional Social Proof, Special Offer & Read Reviews Bar -->
+        <div id="card-reviews-row" class="hidden rounded-xl bg-brand-surface border border-brand-border px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <div id="card-rating-wrap" class="min-w-0"></div>
+            <span id="card-special-offer" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-blue/20 border border-brand-sky/40 text-[#9cc7a8] text-[11px] font-bold leading-tight">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/></svg>
+              <span id="card-special-offer-text"></span>
+            </span>
+          </div>
           <a id="card-read-reviews" href="#" target="_blank" rel="noopener noreferrer" class="hidden shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-brass/10 hover:bg-brand-brass/20 border border-brand-brass/35 text-[#d9b26f] font-bold text-xs transition-colors">
             Read Reviews
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
           </a>
         </div>
 
-        <!-- Direct Quick Actions (Call / Text / Website) -->
+        <!-- Direct Quick Actions (Call / Text / Website / Directions) -->
         <div id="card-quick-actions" class="grid grid-cols-3 gap-2">
           <a id="card-call" href="#" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
             <svg class="w-4 h-4 text-brand-emerald shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
@@ -535,6 +541,22 @@
           <a id="card-website" href="#" target="_blank" rel="noopener noreferrer" class="hidden flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
             <svg class="w-4 h-4 text-brand-sky shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253M3.284 14.253A8.959 8.959 0 013 12c0-.778.099-1.533.284-2.253"/></svg>
             <span>Website</span>
+          </a>
+          <a id="card-directions" href="#" target="_blank" rel="noopener noreferrer" class="hidden flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
+            <svg class="w-4 h-4 text-brand-emerald shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+            <span>Directions</span>
+          </a>
+        </div>
+
+        <!-- Optional Social Links Row (Facebook / Instagram) -->
+        <div id="card-social-row" class="hidden flex items-center justify-center gap-2.5 pt-0.5">
+          <a id="card-facebook" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook page" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-surface hover:bg-white/[0.08] border border-brand-border text-[#d4d8d6] hover:text-white text-xs font-semibold transition-colors">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+            <span>Facebook</span>
+          </a>
+          <a id="card-instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-surface hover:bg-white/[0.08] border border-brand-border text-[#d4d8d6] hover:text-white text-xs font-semibold transition-colors">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            <span>Instagram</span>
           </a>
         </div>
 
@@ -1018,6 +1040,9 @@
         cardBase: String(raw.cardBase || raw.base || '').toLowerCase().trim(),
         accentColor: String(raw.accentColor || '').trim(),
         promoLine: String(raw.promoLine || '').trim(),
+        specialOffer: String(raw.specialOffer || raw.offer || '').trim(),
+        facebookUrl: String(raw.facebookUrl || raw.facebook || '').trim(),
+        instagramUrl: String(raw.instagramUrl || raw.instagram || '').trim(),
         tags: Array.isArray(raw.tags) ? raw.tags.filter(Boolean) : [],
         photos: Array.isArray(raw.photos) ? raw.photos : []
       };
@@ -2628,18 +2653,34 @@
       const ruleGap = 28;
       const ruleH = 6;
 
-      // Larger, bolder Phone Number + crisp WEB and AREA rows (no bio paragraph)
+      // Dynamic Contact Rows: keep PHONE, WEB, AREA; add optional ADDRESS and HOURS when present
+      const hasAddress = Boolean(pro.address && pro.address.trim());
+      const hasCity = Boolean(pro.city && pro.city.trim());
+      const showSeparateCity = hasCity && (!hasAddress || pro.city.trim().toLowerCase() !== pro.address.trim().toLowerCase());
+      const hasHours = Boolean(pro.hours && pro.hours.trim());
+      const isProsType = normalizeDirectoryType(pro.directoryType) === 'pros';
+      const cardTags = (isProsType && Array.isArray(pro.tags))
+        ? pro.tags.map(t => String(t || '').trim()).filter(Boolean).slice(0, 3)
+        : [];
+
+      const extraRowsCount = (hasAddress ? 1 : 0) + (hasHours ? 1 : 0) + (cardTags.length > 0 ? 1 : 0);
+      const compactLayout = extraRowsCount >= 2;
+
       const contactRows = [
-        { label: 'PHONE', value: formatPhoneNumber(pro.phone), font: '900 48px Inter, system-ui, sans-serif', color: b.phoneColor, labelColor: accentText, rowH: 74 },
-        { label: 'WEB', value: formatWebsiteLabel(pro.website), font: '600 29px Inter, system-ui, sans-serif', color: b.valueColor, labelColor: b.labelColor, rowH: 52 },
-        { label: 'AREA', value: (pro.address || pro.city || '').trim(), font: '600 27px Inter, system-ui, sans-serif', color: b.valueColor, labelColor: b.labelColor, rowH: 48 }
+        { label: 'PHONE', value: formatPhoneNumber(pro.phone), font: `900 ${compactLayout ? 44 : 48}px Inter, system-ui, sans-serif`, color: b.phoneColor, labelColor: accentText, rowH: compactLayout ? 60 : 72 },
+        { label: 'WEB', value: formatWebsiteLabel(pro.website), font: `600 ${compactLayout ? 26 : 29}px Inter, system-ui, sans-serif`, color: b.valueColor, labelColor: b.labelColor, rowH: compactLayout ? 44 : 52 },
+        ...(hasAddress ? [{ label: 'ADDR', value: pro.address.trim(), font: `600 ${compactLayout ? 24 : 26}px Inter, system-ui, sans-serif`, color: b.valueColor, labelColor: b.labelColor, rowH: compactLayout ? 42 : 48 }] : []),
+        ...(showSeparateCity ? [{ label: 'AREA', value: pro.city.trim(), font: `600 ${compactLayout ? 24 : 27}px Inter, system-ui, sans-serif`, color: b.valueColor, labelColor: b.labelColor, rowH: compactLayout ? 40 : 48 }] : []),
+        ...(hasHours ? [{ label: 'HOURS', value: pro.hours.trim(), font: `600 ${compactLayout ? 22 : 24}px Inter, system-ui, sans-serif`, color: b.valueColor, labelColor: b.labelColor, rowH: compactLayout ? 38 : 44 }] : [])
       ].filter(r => r.value);
 
-      const contactGap = contactRows.length > 0 ? 44 : 0;
+      const contactGap = contactRows.length > 0 ? (compactLayout ? 30 : 42) : 0;
       const contactBlockH = contactRows.reduce((sum, r) => sum + r.rowH, 0);
+      const tagsGap = cardTags.length > 0 ? 14 : 0;
+      const tagsBlockH = cardTags.length > 0 ? 40 : 0;
 
-      const totalLeftH = nameBlockH + subtitleGap + subtitleH + ruleGap + ruleH + contactGap + contactBlockH;
-      let cursorY = Math.round(bodyCenterY - totalLeftH / 2) + Math.round(nameFontSize * 0.85);
+      const totalLeftH = nameBlockH + subtitleGap + subtitleH + ruleGap + ruleH + contactGap + contactBlockH + tagsGap + tagsBlockH;
+      let cursorY = Math.max(bodyTopY + Math.round(nameFontSize * 0.85), Math.round(bodyCenterY - totalLeftH / 2) + Math.round(nameFontSize * 0.85));
 
       // Business Name headline
       ctx.fillStyle = b.nameColor;
@@ -2662,15 +2703,15 @@
       ctx.fillStyle = a.color;
       ctx.fill();
 
-      // Contact rows (large Phone with accent label, clean Web & Area)
+      // Contact rows (large Phone with accent label, clean Web, Addr, Area, Hours)
       if (contactRows.length > 0) {
-        cursorY += ruleH + contactGap + 26;
-        const labelColWidth = 108;
+        cursorY += ruleH + contactGap + 24;
+        const labelColWidth = 110;
         const valueMaxWidth = leftMaxW - labelColWidth;
 
         contactRows.forEach((row) => {
           ctx.fillStyle = row.labelColor;
-          ctx.font = '800 18px Inter, system-ui, sans-serif';
+          ctx.font = '800 17px Inter, system-ui, sans-serif';
           ctx.fillText(row.label, leftX, cursorY - 2);
 
           ctx.fillStyle = row.color;
@@ -2679,6 +2720,29 @@
           ctx.fillText(fitted, leftX + labelColWidth, cursorY);
           cursorY += row.rowH;
         });
+      }
+
+      // Up to 3 compact service/specialty tags for Pros & Trades
+      if (cardTags.length > 0) {
+        const tagY = cursorY - 8 + tagsGap;
+        const tagH = 34;
+        let tagX = leftX;
+        ctx.font = '700 16px Inter, system-ui, sans-serif';
+        ctx.textBaseline = 'middle';
+        cardTags.forEach((tagText) => {
+          const pillW = Math.ceil(ctx.measureText(tagText).width) + 28;
+          if (tagX + pillW > leftX + leftMaxW) return;
+          drawRoundedRect(ctx, tagX, tagY, pillW, tagH, 17);
+          ctx.fillStyle = isWhite ? '#f3f4f6' : 'rgba(255, 255, 255, 0.08)';
+          ctx.fill();
+          ctx.strokeStyle = isWhite ? 'rgba(15, 23, 42, 0.14)' : 'rgba(255, 255, 255, 0.18)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = isWhite ? '#1f2937' : '#e5e7eb';
+          ctx.fillText(tagText, tagX + 14, tagY + tagH / 2 + 1);
+          tagX += pillW + 10;
+        });
+        ctx.textBaseline = 'alphabetic';
       }
 
       // ---------- RIGHT COLUMN: BALANCED COMPACT QR CODE ----------
@@ -2809,6 +2873,7 @@
       const callEl = document.getElementById('card-call');
       const textEl = document.getElementById('card-text');
       const webLink = document.getElementById('card-website');
+      const directionsLink = document.getElementById('card-directions');
       const quickGrid = document.getElementById('card-quick-actions');
 
       callEl.href = tel ? `tel:${tel}` : '#';
@@ -2826,21 +2891,82 @@
         webLink.classList.add('hidden');
       }
 
-      const visibleCount = [!tel ? 0 : 1, !tel ? 0 : 1, webUrl ? 1 : 0].reduce((a, b) => a + b, 0);
+      const dirType = normalizeDirectoryType(pro.directoryType);
+      const showDirections = Boolean((dirType === 'food' || dirType === 'retail') && pro.address && pro.address.trim());
+      if (directionsLink) {
+        if (showDirections) {
+          const mapsQuery = [pro.address.trim(), pro.city && !pro.address.toLowerCase().includes(pro.city.toLowerCase()) ? pro.city.trim() : '']
+            .filter(Boolean).join(', ');
+          directionsLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
+          directionsLink.classList.remove('hidden');
+        } else {
+          directionsLink.classList.add('hidden');
+          directionsLink.removeAttribute('href');
+        }
+      }
+
+      const visibleCount = [!tel ? 0 : 1, !tel ? 0 : 1, webUrl ? 1 : 0, showDirections ? 1 : 0].reduce((a, b) => a + b, 0);
       quickGrid.classList.toggle('hidden', visibleCount === 0);
-      quickGrid.classList.toggle('grid-cols-3', visibleCount === 3);
-      quickGrid.classList.toggle('grid-cols-2', visibleCount === 2);
-      quickGrid.classList.toggle('grid-cols-1', visibleCount === 1);
+      quickGrid.classList.remove('grid-cols-1', 'grid-cols-2', 'grid-cols-3', 'sm:grid-cols-4');
+      if (visibleCount === 4) {
+        quickGrid.classList.add('grid-cols-2', 'sm:grid-cols-4');
+      } else if (visibleCount === 3) {
+        quickGrid.classList.add('grid-cols-3');
+      } else if (visibleCount === 2) {
+        quickGrid.classList.add('grid-cols-2');
+      } else {
+        quickGrid.classList.add('grid-cols-1');
+      }
+
+      // Optional Facebook / Instagram links
+      const socialRow = document.getElementById('card-social-row');
+      const fbLink = document.getElementById('card-facebook');
+      const igLink = document.getElementById('card-instagram');
+      const safeFbUrl = pro.facebookUrl ? normalizeWebsiteUrl(pro.facebookUrl) : '';
+      const safeIgUrl = pro.instagramUrl ? normalizeWebsiteUrl(pro.instagramUrl) : '';
+      if (socialRow && fbLink && igLink) {
+        if (safeFbUrl) {
+          fbLink.href = safeFbUrl;
+          fbLink.classList.remove('hidden');
+        } else {
+          fbLink.classList.add('hidden');
+          fbLink.removeAttribute('href');
+        }
+        if (safeIgUrl) {
+          igLink.href = safeIgUrl;
+          igLink.classList.remove('hidden');
+        } else {
+          igLink.classList.add('hidden');
+          igLink.removeAttribute('href');
+        }
+        socialRow.classList.toggle('hidden', !safeFbUrl && !safeIgUrl);
+      }
 
       const reviewsRow = document.getElementById('card-reviews-row');
       const ratingWrap = document.getElementById('card-rating-wrap');
+      const offerPill = document.getElementById('card-special-offer');
+      const offerText = document.getElementById('card-special-offer-text');
       const readReviewsLink = document.getElementById('card-read-reviews');
       const reviewMeta = formatReviewMeta(pro);
       const safeReviewsUrl = safeHttpUrl(pro.reviewsUrl);
+      const isPaidOrTrial = isSamplePreview || pro.status === 'spotlight' || pro.status === 'featured' || pro.status === 'trial';
+      const showOffer = Boolean(isPaidOrTrial && pro.specialOffer);
+
       if (reviewsRow && ratingWrap && readReviewsLink) {
-        if (reviewMeta || safeReviewsUrl) {
+        if (reviewMeta || showOffer || safeReviewsUrl) {
           ratingWrap.innerHTML = reviewMeta ? buildRatingLineHtml(pro) : '';
           ratingWrap.classList.toggle('hidden', !reviewMeta);
+
+          if (offerPill && offerText) {
+            if (showOffer) {
+              offerText.textContent = pro.specialOffer;
+              offerPill.classList.remove('hidden');
+            } else {
+              offerText.textContent = '';
+              offerPill.classList.add('hidden');
+            }
+          }
+
           if (safeReviewsUrl) {
             readReviewsLink.href = safeReviewsUrl;
             readReviewsLink.classList.remove('hidden');
@@ -2848,11 +2974,13 @@
             readReviewsLink.classList.add('hidden');
             readReviewsLink.removeAttribute('href');
           }
-          reviewsRow.classList.toggle('justify-between', Boolean(reviewMeta && safeReviewsUrl));
-          reviewsRow.classList.toggle('justify-end', Boolean(!reviewMeta && safeReviewsUrl));
+          const hasLeft = Boolean(reviewMeta || showOffer);
+          reviewsRow.classList.toggle('justify-between', Boolean(hasLeft && safeReviewsUrl));
+          reviewsRow.classList.toggle('justify-end', Boolean(!hasLeft && safeReviewsUrl));
           reviewsRow.classList.remove('hidden');
         } else {
           ratingWrap.innerHTML = '';
+          if (offerPill) offerPill.classList.add('hidden');
           readReviewsLink.classList.add('hidden');
           reviewsRow.classList.add('hidden');
         }
@@ -2904,18 +3032,24 @@
         ? `${pro.ownerName.trim()} - ${pro.businessName}`
         : pro.businessName;
       const webUrl = normalizeWebsiteUrl(pro.website);
-      const location = (pro.address || pro.city || '').trim();
-      const noteParts = [pro.bio, 'Listed on WashCo Pros'].filter(Boolean).join(' — ');
+      const street = (pro.address || '').trim();
+      const city = (pro.city || '').trim();
+      const adrField = (street || city)
+        ? `ADR;TYPE=WORK:;;${escapeVCardValue(street)};${escapeVCardValue(city)};;;`
+        : '';
+      const categoryLabel = [getDirectoryTypeLabel(pro.directoryType), pro.trade].filter(Boolean).join(' - ');
+      const noteParts = [pro.bio, 'Saved from WashCo Pros (washcopros.com)'].filter(Boolean).join(' — ');
 
       return [
         'BEGIN:VCARD',
         'VERSION:3.0',
         `FN:${escapeVCardValue(displayName)}`,
         `ORG:${escapeVCardValue(pro.businessName)}`,
-        `TITLE:${escapeVCardValue(pro.trade)}`,
+        pro.trade ? `TITLE:${escapeVCardValue(pro.trade)}` : '',
+        categoryLabel ? `CATEGORIES:${escapeVCardValue(categoryLabel)}` : '',
         pro.phone ? `TEL;TYPE=WORK,VOICE:${pro.phone.trim()}` : '',
         pro.email ? `EMAIL;TYPE=WORK:${pro.email.trim()}` : '',
-        location ? `ADR;TYPE=WORK:;;${escapeVCardValue(location)};;;;` : '',
+        adrField,
         webUrl ? `URL:${webUrl}` : '',
         `NOTE:${escapeVCardValue(noteParts)}`,
         'END:VCARD'
