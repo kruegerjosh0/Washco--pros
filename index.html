@@ -508,9 +508,12 @@
         <div id="card-reviews-row" class="hidden rounded-xl bg-brand-surface border border-brand-border px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex flex-wrap items-center gap-2 min-w-0">
             <div id="card-rating-wrap" class="min-w-0"></div>
-            <span id="card-special-offer" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-blue/20 border border-brand-sky/40 text-[#9cc7a8] text-[11px] font-bold leading-tight">
+            <span id="card-special-offer" title="Mention WashCo Pros • Terms apply" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-blue/20 border border-brand-sky/40 text-[#9cc7a8] text-[11px] font-bold leading-tight">
               <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/></svg>
               <span id="card-special-offer-text"></span>
+            </span>
+            <span id="card-special-offer-note" class="hidden w-full text-[10px] font-medium text-[#a3aba5] leading-tight">
+              Mention WashCo Pros &bull; Terms apply
             </span>
           </div>
           <a id="card-read-reviews" href="#" target="_blank" rel="noopener noreferrer" class="hidden shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-brass/15 hover:bg-brand-brass/25 border border-brand-brass/50 text-[#facc15] font-bold text-xs transition-colors">
@@ -862,6 +865,32 @@
       return `<div data-photo-strip="true" class="${mtCls} grid ${gridCls} gap-2">${imgsHtml}</div>`;
     }
 
+    // Strict promo/deal visibility: requires non-empty trimmed text AND unexpired promoExpiresAt (if set)
+    function isPromoActive(pro) {
+      if (!pro || pro.promoExpiresAt === undefined || pro.promoExpiresAt === null || pro.promoExpiresAt === '') {
+        return true;
+      }
+      const raw = String(pro.promoExpiresAt).trim();
+      if (!raw) return true;
+      // Date-only strings (YYYY-MM-DD) remain active through end of that local day
+      const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+      const expiresMs = dateOnlyMatch
+        ? new Date(Number(dateOnlyMatch[1]), Number(dateOnlyMatch[2]) - 1, Number(dateOnlyMatch[3]), 23, 59, 59, 999).getTime()
+        : Date.parse(raw);
+      if (!Number.isFinite(expiresMs)) return true;
+      return expiresMs >= Date.now();
+    }
+
+    function getActivePromoTexts(pro) {
+      if (!pro || !isPromoActive(pro)) {
+        return { promoLine: '', specialOffer: '' };
+      }
+      return {
+        promoLine: String(pro.promoLine || '').trim(),
+        specialOffer: String(pro.specialOffer || '').trim()
+      };
+    }
+
     // Legacy TRADES array kept for fallback compatibility
     const TRADES = [
       'All',
@@ -1136,7 +1165,8 @@
         primaryColor: String(raw.primaryColor || '').trim(),
         secondaryColor: String(raw.secondaryColor || '').trim(),
         promoLine: String(raw.promoLine || '').trim(),
-        specialOffer: String(raw.specialOffer || raw.offer || '').trim(),
+        specialOffer: String(raw.specialOffer || raw.promo || raw.offer || '').trim(),
+        promoExpiresAt: raw.promoExpiresAt !== undefined && raw.promoExpiresAt !== null ? raw.promoExpiresAt : null,
         facebookUrl: String(raw.facebookUrl || raw.facebook || '').trim(),
         instagramUrl: String(raw.instagramUrl || raw.instagram || '').trim(),
         tags: Array.isArray(raw.tags) ? raw.tags.filter(Boolean) : [],
@@ -1505,24 +1535,26 @@
              </button>`
           : '';
 
-        // Highlighted Deal / Offer pill strictly for Spotlight tier (pops above standard Featured cards)
-        const promoStripHtml = (isSpotlight && pro.promoLine)
+        const { promoLine: activePromoLine, specialOffer: activeSpecialOffer } = getActivePromoTexts(pro);
+
+        // Highlighted Deal / Offer pill strictly for Spotlight tier (hidden when blank or expired)
+        const promoStripHtml = (isSpotlight && activePromoLine)
           ? `<div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold ${isWhite ? 'bg-[#fef3c7] border border-brand-brass/75 text-[#92400e]' : 'bg-[#facc15]/15 border border-[#facc15]/60 text-[#fde047]'}">
                <span class="px-1.5 py-0.2 rounded-full text-[9px] font-black uppercase tracking-wider ${isWhite ? 'bg-[#92400e] text-white' : 'bg-[#facc15] text-[#111827]'}">Deal</span>
-               <span>${escapeHtml(pro.promoLine)}</span>
+               <span>${escapeHtml(activePromoLine)}</span>
              </div>`
           : '';
 
-        // Optional specialOffer pill: highlighted Deal pill on Spotlight, subtle neutral pill on standard Featured
-        const offerStripHtml = (pro.specialOffer && pro.specialOffer !== (isSpotlight ? pro.promoLine : ''))
+        // Optional specialOffer pill: highlighted Deal pill on Spotlight, subtle neutral pill on standard Featured (hidden when blank or expired)
+        const offerStripHtml = (activeSpecialOffer && activeSpecialOffer !== (isSpotlight ? activePromoLine : ''))
           ? (isSpotlight
               ? `<div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold ${isWhite ? 'bg-[#fef3c7] border border-brand-brass/75 text-[#92400e]' : 'bg-[#facc15]/15 border border-[#facc15]/60 text-[#fde047]'}">
                    <span class="px-1.5 py-0.2 rounded-full text-[9px] font-black uppercase tracking-wider ${isWhite ? 'bg-[#92400e] text-white' : 'bg-[#facc15] text-[#111827]'}">Deal</span>
-                   <span>${escapeHtml(pro.specialOffer)}</span>
+                   <span>${escapeHtml(activeSpecialOffer)}</span>
                  </div>`
               : `<div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isWhite ? 'bg-[#f3f4f3] border border-[#d6dad8] text-[#111827]' : 'bg-white/[0.08] border border-white/15 text-[#f1f5f9]'}">
                    <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--card-primary);" aria-hidden="true"></span>
-                   <span>${escapeHtml(pro.specialOffer)}</span>
+                   <span>${escapeHtml(activeSpecialOffer)}</span>
                  </div>`)
           : '';
 
@@ -1609,10 +1641,11 @@
       const displayPhone = formatPhoneNumber(pro.phone);
       const compactMetaHtml = buildOptionalMetaHtml(pro, true);
       const compactRatingHtml = buildRatingLineHtml(pro, 'mt-1', true);
-      const compactOfferHtml = pro.specialOffer
+      const compactOfferText = getActivePromoTexts(pro).specialOffer;
+      const compactOfferHtml = compactOfferText
         ? `<div class="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#eef5f0] border border-brand-emerald/35 text-[#2d543a] text-[11px] font-bold max-w-full">
              <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald shrink-0" aria-hidden="true"></span>
-             <span class="truncate">${escapeHtml(pro.specialOffer)}</span>
+             <span class="truncate">${escapeHtml(compactOfferText)}</span>
            </div>`
         : '';
 
@@ -1822,17 +1855,19 @@
             ).join('')}</div>`
           : '';
 
-        const promoStripHtml = pro.promoLine
+        const { promoLine: activeSpotPromo, specialOffer: activeSpotOffer } = getActivePromoTexts(pro);
+
+        const promoStripHtml = activeSpotPromo
           ? `<div class="mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#facc15]/15 border border-[#facc15]/60 text-[#fde047] text-xs sm:text-sm font-extrabold">
                <span class="px-1.5 py-0.5 rounded-full bg-[#facc15] text-[#111827] text-[10px] font-black uppercase tracking-wider">Deal</span>
-               <span>${escapeHtml(pro.promoLine)}</span>
+               <span>${escapeHtml(activeSpotPromo)}</span>
              </div>`
           : '';
 
-        const spotOfferStripHtml = (pro.specialOffer && pro.specialOffer !== pro.promoLine)
+        const spotOfferStripHtml = (activeSpotOffer && activeSpotOffer !== activeSpotPromo)
           ? `<div class="mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#facc15]/15 border border-[#facc15]/60 text-[#fde047] text-xs sm:text-sm font-extrabold">
                <span class="px-1.5 py-0.5 rounded-full bg-[#facc15] text-[#111827] text-[10px] font-black uppercase tracking-wider">Deal</span>
-               <span>${escapeHtml(pro.specialOffer)}</span>
+               <span>${escapeHtml(activeSpotOffer)}</span>
              </div>`
           : '';
 
@@ -3169,10 +3204,13 @@
       const ratingWrap = document.getElementById('card-rating-wrap');
       const offerPill = document.getElementById('card-special-offer');
       const offerText = document.getElementById('card-special-offer-text');
+      const offerNote = document.getElementById('card-special-offer-note');
       const readReviewsLink = document.getElementById('card-read-reviews');
       const reviewMeta = formatReviewMeta(pro);
       const safeReviewsUrl = safeHttpUrl(pro.reviewsUrl);
-      const showOffer = Boolean(isPaidOrTrial && pro.specialOffer);
+      const activeCardPromo = getActivePromoTexts(pro);
+      const activeOfferText = activeCardPromo.specialOffer || activeCardPromo.promoLine || '';
+      const showOffer = Boolean(isPaidOrTrial && activeOfferText);
 
       if (reviewsRow && ratingWrap && readReviewsLink) {
         if (reviewMeta || showOffer || safeReviewsUrl) {
@@ -3181,11 +3219,13 @@
 
           if (offerPill && offerText) {
             if (showOffer) {
-              offerText.textContent = pro.specialOffer;
+              offerText.textContent = activeOfferText;
               offerPill.classList.remove('hidden');
+              if (offerNote) offerNote.classList.remove('hidden');
             } else {
               offerText.textContent = '';
               offerPill.classList.add('hidden');
+              if (offerNote) offerNote.classList.add('hidden');
             }
           }
 
@@ -3203,6 +3243,7 @@
         } else {
           ratingWrap.innerHTML = '';
           if (offerPill) offerPill.classList.add('hidden');
+          if (offerNote) offerNote.classList.add('hidden');
           readReviewsLink.classList.add('hidden');
           reviewsRow.classList.add('hidden');
         }
