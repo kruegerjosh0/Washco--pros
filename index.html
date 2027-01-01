@@ -591,6 +591,29 @@
           </button>
         </div>
 
+        <!-- Spotlight-Only Printable QR Code Section -->
+        <div id="spotlight-qr-section" class="hidden pt-1">
+          <button id="btn-toggle-qr" type="button" aria-expanded="false" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/15 text-[#facc15] font-bold text-xs transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.5h5.25v5.25H3.75V4.5zm11.25 0h5.25v5.25H15V4.5zM3.75 15h5.25v5.25H3.75V15zm11.25 0h1.5v1.5H15V15zm3.75 0h1.5v1.5h-1.5V15zm-3.75 3.75h1.5v1.5H15v-1.5zm3.75 0h1.5v1.5h-1.5v-1.5zm-1.875-1.875h1.5v1.5h-1.5v-1.5z"/></svg>
+            <span>QR Code (Download / Print)</span>
+          </button>
+          <div id="card-qr-panel" class="hidden mt-3 rounded-2xl bg-[#111827] border border-white/15 p-4 text-center space-y-3">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#cbd5e1]">Scan to Open Digital Card</p>
+            <div class="inline-block rounded-2xl bg-white p-2 shadow-lg shadow-black/40">
+              <canvas id="spotlight-qr-canvas" width="280" height="280" class="w-44 h-44 sm:w-48 sm:h-48 block"></canvas>
+            </div>
+            <p id="spotlight-qr-url" class="text-[11px] font-mono text-[#94a3b8] break-all"></p>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button id="btn-download-qr" type="button" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-white font-bold text-xs transition-colors">
+                Download QR
+              </button>
+              <button id="btn-print-qr" type="button" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#facc15]/15 hover:bg-[#facc15]/25 border border-[#facc15]/50 text-[#facc15] font-bold text-xs transition-colors">
+                Print QR
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Card Footer -->
         <div class="pt-3 border-t border-brand-border/70 flex items-center justify-between gap-2 text-[11px] text-[#a3aba5]">
           <span>Powered by <strong class="text-white">WashCo Pros</strong> &mdash; Real Locals Only.</span>
@@ -765,6 +788,78 @@
 
     function isHighlightedListing(pro) {
       return isPubliclyVisible(pro) && (pro.isHighlighted === true || pro.isSpotlight === true || pro.status === 'spotlight' || pro.status === 'featured' || pro.status === 'trial');
+    }
+
+    // Tier priority rank: Spotlight (0) -> Category Featured / Trial (1) -> Free Basic (2)
+    function getTierPriorityRank(pro) {
+      if (isSpotlightListing(pro)) return 0;
+      if (isHighlightedListing(pro)) return 1;
+      return 2;
+    }
+
+    // Deterministic daily-seeded hash so slot #1 rotates fairly every day without flickering on filter clicks
+    const DAILY_ROTATION_SEED = (() => {
+      const d = new Date();
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+    })();
+
+    function getDailyRotationScore(slug) {
+      const str = `${DAILY_ROTATION_SEED}:${String(slug || '')}`;
+      let hash = 2166136261;
+      for (let i = 0; i < str.length; i += 1) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return hash >>> 0;
+    }
+
+    function compareByTierAndFairOrder(a, b) {
+      const rankDiff = getTierPriorityRank(a) - getTierPriorityRank(b);
+      if (rankDiff !== 0) return rankDiff;
+      const pinDiff = (a.pinned === true ? 0 : 1) - (b.pinned === true ? 0 : 1);
+      if (pinDiff !== 0) return pinDiff;
+      const aHasOrder = a.sortOrder !== null && a.sortOrder !== undefined;
+      const bHasOrder = b.sortOrder !== null && b.sortOrder !== undefined;
+      if (aHasOrder && bHasOrder && a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
+      if (aHasOrder !== bHasOrder) return aHasOrder ? -1 : 1;
+      return getDailyRotationScore(a.slug) - getDailyRotationScore(b.slug);
+    }
+
+    // Spotlight-only optional photo strip (up to 2 real job/food/shop photos; gracefully hidden if empty)
+    function getSpotlightPhotos(pro) {
+      if (!isSpotlightListing(pro) || !Array.isArray(pro.photos) || pro.photos.length === 0) return [];
+      const seen = new Set();
+      const valid = [];
+      for (const item of pro.photos) {
+        const rawUrl = typeof item === 'string' ? item : (item && typeof item === 'object' ? (item.url || item.src || '') : '');
+        const safeUrl = safeHttpUrl(rawUrl);
+        if (safeUrl && !seen.has(safeUrl)) {
+          seen.add(safeUrl);
+          valid.push(safeUrl);
+          if (valid.length >= 2) break;
+        }
+      }
+      return valid;
+    }
+
+    function buildSpotlightPhotoStripHtml(pro, isHero = false) {
+      const photos = getSpotlightPhotos(pro);
+      if (photos.length === 0) return '';
+      const gridCls = photos.length === 1 ? 'grid-cols-1 max-w-xs' : 'grid-cols-2 max-w-md';
+      const heightCls = isHero ? 'h-24 sm:h-28' : 'h-20 sm:h-24';
+      const mtCls = isHero ? 'mt-4' : 'mt-2.5';
+      const imgsHtml = photos.map((url, idx) => `
+        <div class="overflow-hidden rounded-xl border border-white/15 bg-black/20 ${heightCls}">
+          <img
+            src="${escapeHtml(url)}"
+            alt="${escapeHtml(pro.businessName)} photo ${idx + 1}"
+            loading="lazy"
+            class="w-full h-full object-cover block"
+            onerror="this.parentElement.remove(); if (this.closest('[data-photo-strip]') && this.closest('[data-photo-strip]').children.length === 0) this.closest('[data-photo-strip]').remove();"
+          />
+        </div>
+      `).join('');
+      return `<div data-photo-strip="true" class="${mtCls} grid ${gridCls} gap-2">${imgsHtml}</div>`;
     }
 
     // Legacy TRADES array kept for fallback compatibility
@@ -1045,7 +1140,16 @@
         facebookUrl: String(raw.facebookUrl || raw.facebook || '').trim(),
         instagramUrl: String(raw.instagramUrl || raw.instagram || '').trim(),
         tags: Array.isArray(raw.tags) ? raw.tags.filter(Boolean) : [],
-        photos: Array.isArray(raw.photos) ? raw.photos : []
+        pinned: raw.pinned === true,
+        sortOrder: (raw.sortOrder !== undefined && raw.sortOrder !== null && raw.sortOrder !== '' && Number.isFinite(Number(raw.sortOrder)))
+          ? Number(raw.sortOrder)
+          : null,
+        photos: [
+          ...(Array.isArray(raw.photos) ? raw.photos : []),
+          ...(Array.isArray(raw.galleryUrls) ? raw.galleryUrls : []),
+          ...(Array.isArray(raw.photoUrls) ? raw.photoUrls : []),
+          ...(Array.isArray(raw.featuredPhotos) ? raw.featuredPhotos : [])
+        ]
       };
     }
 
@@ -1401,20 +1505,25 @@
              </button>`
           : '';
 
-        // Optional "Now Booking / Promo Line" strictly for spotlight listings (neutral pill + primary dot)
+        // Highlighted Deal / Offer pill strictly for Spotlight tier (pops above standard Featured cards)
         const promoStripHtml = (isSpotlight && pro.promoLine)
-          ? `<div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isWhite ? 'bg-[#f3f4f3] border border-[#d6dad8] text-[#111827]' : 'bg-white/[0.08] border border-white/15 text-[#f1f5f9]'}">
-               <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--card-primary);" aria-hidden="true"></span>
+          ? `<div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold ${isWhite ? 'bg-[#fef3c7] border border-brand-brass/75 text-[#92400e]' : 'bg-[#facc15]/15 border border-[#facc15]/60 text-[#fde047]'}">
+               <span class="px-1.5 py-0.2 rounded-full text-[9px] font-black uppercase tracking-wider ${isWhite ? 'bg-[#92400e] text-white' : 'bg-[#facc15] text-[#111827]'}">Deal</span>
                <span>${escapeHtml(pro.promoLine)}</span>
              </div>`
           : '';
 
-        // Optional specialOffer pill (neutral pill + primary dot)
+        // Optional specialOffer pill: highlighted Deal pill on Spotlight, subtle neutral pill on standard Featured
         const offerStripHtml = (pro.specialOffer && pro.specialOffer !== (isSpotlight ? pro.promoLine : ''))
-          ? `<div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isWhite ? 'bg-[#f3f4f3] border border-[#d6dad8] text-[#111827]' : 'bg-white/[0.08] border border-white/15 text-[#f1f5f9]'}">
-               <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--card-primary);" aria-hidden="true"></span>
-               <span>${escapeHtml(pro.specialOffer)}</span>
-             </div>`
+          ? (isSpotlight
+              ? `<div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold ${isWhite ? 'bg-[#fef3c7] border border-brand-brass/75 text-[#92400e]' : 'bg-[#facc15]/15 border border-[#facc15]/60 text-[#fde047]'}">
+                   <span class="px-1.5 py-0.2 rounded-full text-[9px] font-black uppercase tracking-wider ${isWhite ? 'bg-[#92400e] text-white' : 'bg-[#facc15] text-[#111827]'}">Deal</span>
+                   <span>${escapeHtml(pro.specialOffer)}</span>
+                 </div>`
+              : `<div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isWhite ? 'bg-[#f3f4f3] border border-[#d6dad8] text-[#111827]' : 'bg-white/[0.08] border border-white/15 text-[#f1f5f9]'}">
+                   <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--card-primary);" aria-hidden="true"></span>
+                   <span>${escapeHtml(pro.specialOffer)}</span>
+                 </div>`)
           : '';
 
         const tagsHtml = (Array.isArray(pro.tags) && pro.tags.length > 0)
@@ -1427,6 +1536,8 @@
         const styledMetaHtml = optionalMetaHtml
           ? optionalMetaHtml.replace(/text-\[#4b524e\]/g, subtextColorClass)
           : '';
+
+        const photoStripHtml = isSpotlight ? buildSpotlightPhotoStripHtml(pro, false) : '';
 
         const displayPhone = formatPhoneNumber(pro.phone);
 
@@ -1449,6 +1560,7 @@
             ${promoStripHtml}
             ${offerStripHtml}
             ${pro.bio ? `<p class="text-xs sm:text-[13px] leading-relaxed mt-1.5 line-clamp-2 ${subtextColorClass}">${escapeHtml(pro.bio)}</p>` : ''}
+            ${photoStripHtml}
             ${tagsHtml}
           </div>
 
@@ -1545,10 +1657,12 @@
     }
 
     function getCarouselSlides() {
-      return getSpotlightPros().map(pro => ({
-        kind: 'featured',
-        pro
-      }));
+      return [...getSpotlightPros()]
+        .sort(compareByTierAndFairOrder)
+        .map(pro => ({
+          kind: 'featured',
+          pro
+        }));
     }
 
     // Standalone Seasonal Update card below the Spotlight carousel
@@ -1709,15 +1823,15 @@
           : '';
 
         const promoStripHtml = pro.promoLine
-          ? `<div class="mb-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.08] border border-white/15 text-[#f8fafc] text-xs sm:text-sm font-bold">
-               <span class="w-2 h-2 rounded-full shrink-0" style="background-color: var(--card-primary);" aria-hidden="true"></span>
+          ? `<div class="mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#facc15]/15 border border-[#facc15]/60 text-[#fde047] text-xs sm:text-sm font-extrabold">
+               <span class="px-1.5 py-0.5 rounded-full bg-[#facc15] text-[#111827] text-[10px] font-black uppercase tracking-wider">Deal</span>
                <span>${escapeHtml(pro.promoLine)}</span>
              </div>`
           : '';
 
         const spotOfferStripHtml = (pro.specialOffer && pro.specialOffer !== pro.promoLine)
-          ? `<div class="mb-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.08] border border-white/15 text-[#f1f5f9] text-xs sm:text-sm font-bold">
-               <span class="w-2 h-2 rounded-full shrink-0" style="background-color: var(--card-primary);" aria-hidden="true"></span>
+          ? `<div class="mb-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#facc15]/15 border border-[#facc15]/60 text-[#fde047] text-xs sm:text-sm font-extrabold">
+               <span class="px-1.5 py-0.5 rounded-full bg-[#facc15] text-[#111827] text-[10px] font-black uppercase tracking-wider">Deal</span>
                <span>${escapeHtml(pro.specialOffer)}</span>
              </div>`
           : '';
@@ -1729,6 +1843,8 @@
           ? `<p class="text-xs sm:text-sm text-[#d4d8d6] mb-2.5">${spotMetaParts.join(' &bull; ')}</p>`
           : '';
 
+        const spotPhotoStripHtml = buildSpotlightPhotoStripHtml(pro, true);
+
         carouselSlideContentEl.innerHTML = `
           <div class="flex flex-col sm:flex-row sm:items-start gap-6 sm:gap-7">
             <div class="shrink-0">${logoHtml}</div>
@@ -1739,6 +1855,7 @@
               ${spotMetaHtml}
               ${(promoStripHtml || spotOfferStripHtml) ? `<div class="flex flex-wrap items-center gap-2">${promoStripHtml}${spotOfferStripHtml}</div>` : ''}
               <p class="text-sm sm:text-base lg:text-[17px] text-[#e5e7eb] leading-relaxed max-w-3xl">${escapeHtml(pro.bio || '')}</p>
+              ${spotPhotoStripHtml}
               ${tagsHtml}
               <div class="flex flex-wrap items-center gap-3 mt-7">
                 ${tel ? `
@@ -1913,13 +2030,15 @@
 
       const isSpecificType = activeDirectoryType !== 'all';
 
-      // Level 2: ONLY paid showcase listings (spotlight, featured, active trial) — never mixed with free listings
+      // Level 2: Tier-priority sorted (Spotlight pinned first, then Category Featured / Trial; fair daily rotation within each tier)
       const featured = filtered
         .filter(p => isHighlightedListing(p))
-        .sort((a, b) => ((a.isSpotlight || a.status === 'spotlight') ? 0 : 1) - ((b.isSpotlight || b.status === 'spotlight') ? 0 : 1));
+        .sort(compareByTierAndFairOrder);
 
-      // Level 3: ONLY plain white Free Basic Listings ($0)
-      const standard = filtered.filter(p => !isHighlightedListing(p));
+      // Level 3: ONLY plain white Free Basic Listings ($0), fair daily rotation within tier
+      const standard = filtered
+        .filter(p => !isHighlightedListing(p))
+        .sort(compareByTierAndFairOrder);
 
       featuredGridEl.innerHTML = '';
       standardGridEl.innerHTML = '';
@@ -2953,12 +3072,25 @@
         ? 'washcopros.com/sample-card'
         : `washcopros.com/${pro.slug}`;
       const featuredBadge = document.getElementById('card-featured-badge');
-      const isSpotlightPro = !isSamplePreview && pro.status === 'spotlight';
+      const isSpotlightPro = !isSamplePreview && (pro.isSpotlight === true || pro.status === 'spotlight');
       featuredBadge.classList.toggle('hidden', !isSpotlightPro);
       featuredBadge.textContent = '★ Spotlight';
       featuredBadge.className = isSpotlightPro
         ? 'shrink-0 px-2 py-0.5 rounded-full bg-brand-brass/20 border border-brand-brass/65 text-[#facc15] text-[10px] font-black uppercase tracking-wider'
         : 'hidden';
+
+      const qrSectionEl = document.getElementById('spotlight-qr-section');
+      const qrPanelEl = document.getElementById('card-qr-panel');
+      const qrToggleBtn = document.getElementById('btn-toggle-qr');
+      const qrUrlEl = document.getElementById('spotlight-qr-url');
+      if (qrSectionEl && qrPanelEl && qrToggleBtn) {
+        qrSectionEl.classList.toggle('hidden', !isSpotlightPro);
+        qrPanelEl.classList.add('hidden');
+        qrToggleBtn.setAttribute('aria-expanded', 'false');
+        if (qrUrlEl && isSpotlightPro) {
+          qrUrlEl.textContent = getCardUrl(pro);
+        }
+      }
 
       const tel = cleanPhone(pro.phone);
       const callEl = document.getElementById('card-call');
@@ -3298,6 +3430,89 @@
     document.getElementById('btn-save-vcf').addEventListener('click', () => {
       if (activeCardPro) downloadVCard(activeCardPro);
     });
+
+    function renderSpotlightQrCanvas(pro) {
+      const canvas = document.getElementById('spotlight-qr-canvas');
+      if (!canvas || !pro) return null;
+      const ctx = canvas.getContext('2d');
+      const size = 280;
+      if (canvas.width !== size) canvas.width = size;
+      if (canvas.height !== size) canvas.height = size;
+      ctx.clearRect(0, 0, size, size);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+      drawQrCodeOnCanvas(ctx, getCardUrl(pro), 0, 0, size);
+      return canvas;
+    }
+
+    const toggleQrBtn = document.getElementById('btn-toggle-qr');
+    const cardQrPanelEl = document.getElementById('card-qr-panel');
+    if (toggleQrBtn && cardQrPanelEl) {
+      toggleQrBtn.addEventListener('click', () => {
+        if (!activeCardPro) return;
+        const willOpen = cardQrPanelEl.classList.contains('hidden');
+        cardQrPanelEl.classList.toggle('hidden', !willOpen);
+        toggleQrBtn.setAttribute('aria-expanded', String(willOpen));
+        if (willOpen) renderSpotlightQrCanvas(activeCardPro);
+      });
+    }
+
+    const downloadQrBtn = document.getElementById('btn-download-qr');
+    if (downloadQrBtn) {
+      downloadQrBtn.addEventListener('click', () => {
+        if (!activeCardPro) return;
+        const canvas = renderSpotlightQrCanvas(activeCardPro);
+        if (!canvas) return;
+        const link = document.createElement('a');
+        link.href = canvas.toDataURL('image/png');
+        link.download = `washcopros-${activeCardPro.slug || 'card'}-qr.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('QR Code PNG downloaded!');
+      });
+    }
+
+    const printQrBtn = document.getElementById('btn-print-qr');
+    if (printQrBtn) {
+      printQrBtn.addEventListener('click', () => {
+        if (!activeCardPro) return;
+        const canvas = renderSpotlightQrCanvas(activeCardPro);
+        if (!canvas) return;
+        const dataUrl = canvas.toDataURL('image/png');
+        const cardUrl = getCardUrl(activeCardPro);
+        const printWin = window.open('', '_blank', 'width=520,height=640');
+        if (!printWin) {
+          showToast('Please allow pop-ups to print your QR code.');
+          return;
+        }
+        printWin.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(activeCardPro.businessName)} — QR Code</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 40px 24px; text-align: center; color: #111827; }
+    h1 { font-size: 24px; margin: 0 0 6px; }
+    p.sub { font-size: 14px; color: #475569; margin: 0 0 24px; }
+    img { width: 260px; height: 260px; border: 1px solid #e2e8f0; border-radius: 16px; padding: 12px; }
+    p.url { font-family: ui-monospace, monospace; font-size: 12px; color: #475569; word-break: break-all; margin: 18px 0 0; }
+    p.brand { font-size: 12px; color: #64748b; margin-top: 28px; }
+    @media print { body { padding: 24px; } }
+  </style>
+</head>
+<body>
+  <h1>${escapeHtml(activeCardPro.businessName)}</h1>
+  <p class="sub">${escapeHtml(activeCardPro.trade)} &bull; ${escapeHtml(activeCardPro.city)}</p>
+  <img src="${dataUrl}" alt="QR Code for ${escapeHtml(activeCardPro.businessName)}" />
+  <p class="url">${escapeHtml(cardUrl)}</p>
+  <p class="brand">Scan to view contact info, reviews &amp; digital business card &mdash; WashCo Pros</p>
+  <script>window.onload = function(){ window.print(); };<\/script>
+</body>
+</html>`);
+        printWin.document.close();
+      });
+    }
 
     // Carousel controls
     document.getElementById('spotlight-prev').addEventListener('click', () => {
