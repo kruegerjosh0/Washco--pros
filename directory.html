@@ -405,9 +405,13 @@
         ? `<a href="tel:${tel}" class="font-mono text-sm font-semibold text-brand-sky hover:underline whitespace-nowrap">${displayPhone}</a>`
         : `<span class="text-xs text-[#6b7280]">—</span>`;
 
+      const spotlightBadge = pro.status === 'spotlight'
+        ? `<span class="inline-flex items-center shrink-0 ml-1.5 px-1.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/45 text-amber-300 text-[10px] font-black uppercase tracking-wider align-middle">★ Spotlight</span>`
+        : '';
+
       li.innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 sm:items-center">
-          <div class="sm:col-span-4 font-bold text-white text-sm sm:text-[15px] leading-snug">${pro.businessName}</div>
+          <div class="sm:col-span-4 font-bold text-white text-sm sm:text-[15px] leading-snug">${pro.businessName}${spotlightBadge}</div>
           <div class="sm:col-span-3 text-xs sm:text-sm text-[#d1d5db]">${pro.trade}</div>
           <div class="sm:col-span-3 text-xs sm:text-sm text-[#9ca3af]">${pro.city}</div>
           <div class="sm:col-span-2 sm:text-right mt-1 sm:mt-0">${phoneHtml}</div>

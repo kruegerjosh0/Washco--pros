@@ -460,8 +460,8 @@
           <span id="card-url-pill" class="text-[11px] font-mono text-[#d1d5db] bg-brand-dark border border-brand-border px-2.5 py-1 rounded-full truncate">
             washcopros.com/card
           </span>
-          <span id="card-featured-badge" class="hidden shrink-0 px-2 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[10px] font-black uppercase tracking-wider">
-            ★ Featured
+          <span id="card-featured-badge" class="hidden shrink-0 px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/45 text-amber-300 text-[10px] font-black uppercase tracking-wider">
+            ★ Spotlight
           </span>
         </div>
         <button id="btn-close-card" type="button" aria-label="Close card" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 text-[#e5e7eb] flex items-center justify-center transition-colors shrink-0">
@@ -1112,9 +1112,16 @@
         const safeLogoUrl = safeHttpUrl(pro.logoUrl);
         const safeCardImgUrl = safeHttpUrl(pro.businessCardImageUrl);
 
+        const themeAccent = (!isSpotlight && pro.cardTheme && typeof CARD_THEMES !== 'undefined' && CARD_THEMES[resolveCardThemeKey(pro.cardTheme)])
+          ? CARD_THEMES[resolveCardThemeKey(pro.cardTheme)].ruleColor
+          : '';
+        if (themeAccent && pro.cardTheme) {
+          card.style.borderColor = themeAccent;
+        }
+
         card.className = isSpotlight
           ? 'featured-glow relative overflow-hidden rounded-3xl bg-brand-card border border-amber-400/45 hover:border-amber-400/70 p-4 sm:p-5 flex flex-col justify-between transition-all'
-          : 'featured-glow relative overflow-hidden rounded-3xl bg-brand-card border border-brand-emerald/40 hover:border-brand-emerald/60 p-4 sm:p-5 flex flex-col justify-between transition-all';
+          : 'featured-glow relative overflow-hidden rounded-3xl bg-brand-card border border-brand-border hover:border-neutral-600 p-4 sm:p-5 flex flex-col justify-between transition-all';
 
         const tagsHtml = (Array.isArray(pro.tags) && pro.tags.length > 0)
           ? `<div class="flex flex-wrap items-center gap-1.5 mt-4">${pro.tags.map(tag =>
@@ -1132,10 +1139,10 @@
              </button>`
           : '';
 
-        const badgeLabel = isSpotlight ? '★ Spotlight' : '★ Featured';
-        const badgeClass = isSpotlight
-          ? 'bg-[#0c0e11]/90 backdrop-blur-sm border border-amber-400/55 text-amber-300'
-          : 'bg-[#0c0e11]/85 backdrop-blur-sm border border-brand-emerald/45 text-emerald-300';
+        // Gold star & badge reserved strictly for spotlight listings
+        const bannerBadgeHtml = isSpotlight
+          ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0c0e11]/90 backdrop-blur-sm border border-amber-400/55 text-amber-300 text-[10px] font-black uppercase tracking-wider">★ Spotlight</span>`
+          : '';
 
         card.innerHTML = `
           <div>
@@ -1143,9 +1150,7 @@
             <div class="relative h-40 sm:h-44 rounded-2xl overflow-hidden bg-brand-surface mb-4 border border-brand-border/70">
               <img src="${escapeHtml(bannerImgUrl)}" alt="${escapeHtml(pro.trade)} work by ${escapeHtml(pro.businessName)}" loading="lazy" class="w-full h-full object-cover" onerror="this.src='${TRADE_HERO_IMAGES.Default}'" />
               <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: linear-gradient(180deg, rgba(12,14,17,0.18) 0%, rgba(12,14,17,0.12) 45%, rgba(12,14,17,0.72) 100%);"></div>
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full ${badgeClass} text-[10px] font-black uppercase tracking-wider">
-                ${badgeLabel}
-              </span>
+              ${bannerBadgeHtml}
               ${logoOverlayHtml}
             </div>
 
@@ -1189,15 +1194,13 @@
         return card;
       }
 
-      // Small compact card for standard directory rows (shows small badge if paid Spotlight/Featured overflow)
+      // Small compact card for standard directory rows (gold ★ Spotlight badge reserved strictly for spotlight)
       const compact = document.createElement('article');
       compact.className = 'rounded-2xl bg-brand-surface border border-brand-border hover:border-neutral-600 p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-colors';
 
       const paidRowBadge = pro.status === 'spotlight'
         ? `<span class="inline-flex items-center shrink-0 px-1.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/45 text-amber-300 text-[10px] font-black uppercase tracking-wider">★ Spotlight</span>`
-        : pro.status === 'featured'
-          ? `<span class="inline-flex items-center shrink-0 px-1.5 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[10px] font-black uppercase tracking-wider">★ Featured</span>`
-          : '';
+        : '';
 
       compact.innerHTML = `
         <div class="min-w-0">
@@ -2022,10 +2025,9 @@
       ctx.textBaseline = 'middle';
       ctx.fillText(verifiedText, padX + 42, topBarY + topBarH / 2 + 1);
 
-      // Right pill: ★ SPOTLIGHT / ★ FEATURED / LOCAL PRO
+      // Right pill: gold ★ SPOTLIGHT exclusively for spotlight listings; clean LOCAL PRO for featured/active
       const isSpotlight = pro.status === 'spotlight';
-      const isFeatured = pro.status === 'featured';
-      const rightBadgeText = isSpotlight ? '★ SPOTLIGHT' : isFeatured ? '★ FEATURED' : 'LOCAL PRO';
+      const rightBadgeText = isSpotlight ? '★ SPOTLIGHT' : 'LOCAL PRO';
       ctx.font = '800 19px Inter, system-ui, sans-serif';
       const rightBadgeW = Math.ceil(ctx.measureText(rightBadgeText).width) + 46;
       const rightBadgeX = W - padX - rightBadgeW;
@@ -2034,23 +2036,17 @@
       const useLightBadge = resolvedKey === 'light';
       ctx.fillStyle = isSpotlight
         ? (useLightBadge ? 'rgba(217, 119, 6, 0.14)' : 'rgba(245, 158, 11, 0.16)')
-        : isFeatured
-          ? (useLightBadge ? 'rgba(5, 150, 105, 0.12)' : 'rgba(16, 185, 129, 0.14)')
-          : t.badgeBg;
+        : t.badgeBg;
       ctx.fill();
       ctx.strokeStyle = isSpotlight
         ? (useLightBadge ? 'rgba(217, 119, 6, 0.45)' : 'rgba(245, 158, 11, 0.48)')
-        : isFeatured
-          ? (useLightBadge ? 'rgba(5, 150, 105, 0.4)' : 'rgba(16, 185, 129, 0.4)')
-          : t.badgeBorder;
+        : t.badgeBorder;
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
       ctx.fillStyle = isSpotlight
         ? (useLightBadge ? '#b45309' : '#fcd34d')
-        : isFeatured
-          ? (useLightBadge ? '#047857' : '#6ee7b7')
-          : t.badgeText;
+        : t.badgeText;
       ctx.fillText(rightBadgeText, rightBadgeX + 23, topBarY + topBarH / 2 + 1);
       ctx.textBaseline = 'alphabetic';
 
@@ -2247,13 +2243,10 @@
       document.getElementById('card-url-pill').textContent = `washcopros.com/${pro.slug}`;
       const featuredBadge = document.getElementById('card-featured-badge');
       const isSpotlightPro = pro.status === 'spotlight';
-      const isFeaturedPro = isSpotlightPro || pro.status === 'featured';
-      featuredBadge.classList.toggle('hidden', !isFeaturedPro);
-      featuredBadge.textContent = isSpotlightPro ? '★ Spotlight' : '★ Featured';
-      featuredBadge.className = isFeaturedPro
-        ? (isSpotlightPro
-            ? 'shrink-0 px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/45 text-amber-300 text-[10px] font-black uppercase tracking-wider'
-            : 'shrink-0 px-2 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[10px] font-black uppercase tracking-wider')
+      featuredBadge.classList.toggle('hidden', !isSpotlightPro);
+      featuredBadge.textContent = '★ Spotlight';
+      featuredBadge.className = isSpotlightPro
+        ? 'shrink-0 px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/45 text-amber-300 text-[10px] font-black uppercase tracking-wider'
         : 'hidden';
 
       const tel = cleanPhone(pro.phone);
