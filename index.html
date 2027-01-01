@@ -82,6 +82,13 @@
     .spotlight-glow {
       box-shadow: 0 0 0 1px rgb(var(--brand-brass-rgb) / 0.35), 0 20px 44px -20px rgba(20, 23, 21, 0.42);
     }
+    /* Subtle text legibility shadows over lighter photographic overlays */
+    .hero-text-shadow {
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+    }
+    .spotlight-text-shadow {
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+    }
     /* Live design presets driven by Firestore sites/washco-pros.design */
     [data-nav="solid"] header {
       background-color: var(--brand-dark) !important;
@@ -232,18 +239,18 @@
   <!-- ===================== HERO SECTION ===================== -->
   <main id="top" class="flex-1 bg-[#f3f4f3]">
     <section class="relative overflow-hidden bg-brand-dark border-b border-brand-border">
-      <!-- Subtle background photography with strong dark charcoal overlay -->
+      <!-- Background photography with balanced dark charcoal overlay -->
       <img
         src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1400&q=80"
         alt=""
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20"
+        class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-65"
         onerror="this.remove()"
       />
       <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0"
-        style="background: linear-gradient(180deg, rgba(24,26,25,0.78) 0%, rgba(24,26,25,0.88) 55%, rgba(24,26,25,0.98) 100%);"
+        style="background: linear-gradient(180deg, rgba(24,26,25,0.45) 0%, rgba(24,26,25,0.52) 55%, rgba(24,26,25,0.58) 100%);"
       ></div>
 
       <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-14 pb-12 sm:pt-20 sm:pb-16 text-center relative z-10">
@@ -253,11 +260,11 @@
           Direct-to-Pro Local Directory &amp; Digital Cards
         </div>
 
-        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1] mb-5">
+        <h1 class="hero-text-shadow text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1] mb-5">
           Real Local Pros in <span class="text-[#d4d8d6]">Washington County.</span>
         </h1>
 
-        <p class="text-base sm:text-lg text-[#d4d8d6] max-w-2xl mx-auto leading-relaxed mb-8">
+        <p class="hero-text-shadow text-base sm:text-lg text-[#d4d8d6] max-w-2xl mx-auto leading-relaxed mb-8">
           No call centers. No fake listings. No lead selling. Direct calls and texts with local pros serving Washington County and neighboring Wisconsin counties.
         </p>
 
@@ -290,19 +297,19 @@
     <section id="directory" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-12 sm:pb-16">
       <!-- Homeowner & Spotlight Rotating Carousel -->
       <div id="spotlight-banner" class="hidden mb-10 rounded-3xl bg-brand-dark border border-brand-brass/50 spotlight-glow overflow-hidden relative select-none">
-        <!-- Dynamic background photography with strong dark gradient overlay -->
+        <!-- Dynamic background photography with balanced dark gradient overlay -->
         <img
           id="carousel-bg-img"
           src=""
           alt=""
           aria-hidden="true"
-          class="hidden pointer-events-none absolute inset-0 w-full h-full object-cover opacity-30 transition-opacity duration-500"
+          class="hidden pointer-events-none absolute inset-0 w-full h-full object-cover opacity-65 transition-opacity duration-500"
           onerror="this.classList.add('hidden')"
         />
         <div
           aria-hidden="true"
           class="pointer-events-none absolute inset-0"
-          style="background: linear-gradient(105deg, rgba(24,26,25,0.92) 0%, rgba(24,26,25,0.82) 55%, rgba(24,26,25,0.72) 100%);"
+          style="background: linear-gradient(105deg, rgba(24,26,25,0.65) 0%, rgba(24,26,25,0.60) 55%, rgba(24,26,25,0.55) 100%);"
         ></div>
 
         <!-- Top Header Ribbon -->
@@ -314,7 +321,7 @@
 
         <!-- Dynamic Slide Content -->
         <div class="relative z-10 p-6 sm:p-8 lg:p-9">
-          <div id="carousel-slide-content" class="min-h-[190px] sm:min-h-[175px] flex flex-col justify-center">
+          <div id="carousel-slide-content" class="spotlight-text-shadow min-h-[190px] sm:min-h-[175px] flex flex-col justify-center">
             <!-- Populated dynamically via JS -->
           </div>
 
