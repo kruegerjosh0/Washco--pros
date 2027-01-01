@@ -501,8 +501,8 @@
           ></canvas>
         </div>
 
-        <!-- Card Base (White / Black) & Accent Color Picker -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 px-1">
+        <!-- Card Base (White / Black) & Accent Color Picker (preview mode only; hidden on live cards) -->
+        <div id="card-style-controls" class="hidden flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 px-1">
           <div class="flex items-center gap-2.5">
             <span class="text-[11px] font-bold uppercase tracking-wider text-[#a3aba5]">Base</span>
             <div id="card-base-picker" class="inline-flex items-center p-0.5 rounded-full bg-brand-surface border border-brand-border" role="radiogroup" aria-label="Select business card base color"></div>
@@ -1016,6 +1016,7 @@
         reviewsUrl: raw.reviewsUrl || '',
         cardTheme: String(raw.cardTheme || raw.theme || '').toLowerCase().trim(),
         cardBase: String(raw.cardBase || raw.base || '').toLowerCase().trim(),
+        accentColor: String(raw.accentColor || '').trim(),
         promoLine: String(raw.promoLine || '').trim(),
         tags: Array.isArray(raw.tags) ? raw.tags.filter(Boolean) : [],
         photos: Array.isArray(raw.photos) ? raw.photos : []
@@ -2362,6 +2363,23 @@
       return CARD_ACCENTS[mapped] ? mapped : 'blue';
     }
 
+    function resolveCardAccentSpec(accentValue) {
+      const raw = String(accentValue || '').trim();
+      const hex = parseSafeHex(raw);
+      if (hex) {
+        // Match preset if hex equals a known swatch so tuned accessible text shades apply
+        const matchedKey = CARD_ACCENT_KEYS.find(k => CARD_ACCENTS[k].color.toLowerCase() === hex);
+        if (matchedKey) return CARD_ACCENTS[matchedKey];
+        return {
+          label: hex,
+          color: hex,
+          textOnWhite: darkenHex(hex, 0.78) || hex,
+          textOnBlack: hex
+        };
+      }
+      return CARD_ACCENTS[resolveCardAccentKey(raw)];
+    }
+
     // Cache CORS-safe loaded logo images so canvas PNG export never taints
     const cardLogoCache = new Map();
 
@@ -2458,9 +2476,8 @@
       if (canvas.height !== H) canvas.height = H;
 
       const resolvedBaseKey = resolveCardBaseKey(baseKey);
-      const resolvedAccentKey = resolveCardAccentKey(accentKey);
       const b = CARD_BASES[resolvedBaseKey];
-      const a = CARD_ACCENTS[resolvedAccentKey];
+      const a = resolveCardAccentSpec(accentKey);
       const accentText = resolvedBaseKey === 'white' ? a.textOnWhite : a.textOnBlack;
       const isWhite = resolvedBaseKey === 'white';
 
@@ -2763,9 +2780,18 @@
       if (!pro || (!isSamplePreview && pro.status !== 'spotlight' && pro.status !== 'featured')) return;
       activeCardPro = pro;
       activeCardBase = resolveCardBaseKey(pro.cardBase);
-      activeCardTheme = resolveCardAccentKey(pro.cardTheme);
-      renderCardBaseToggle();
-      renderCardThemeSwatches();
+      const savedAccent = pro.accentColor || pro.cardTheme || '';
+      activeCardTheme = isSamplePreview ? resolveCardAccentKey(savedAccent) : (savedAccent || 'blue');
+
+      // Show interactive Base & Accent pickers ONLY in sample preview mode; hide on live public cards
+      const styleControlsEl = document.getElementById('card-style-controls');
+      if (styleControlsEl) {
+        styleControlsEl.classList.toggle('hidden', !isSamplePreview);
+      }
+      if (isSamplePreview) {
+        renderCardBaseToggle();
+        renderCardThemeSwatches();
+      }
       if (!isSamplePreview) trackListingMetric(pro.slug, 'cardViews');
 
       document.getElementById('card-url-pill').textContent = isSamplePreview
