@@ -592,7 +592,7 @@
     // Global zero-setup metric counter via Firestore REST atomic increment(1)
     // Automatically creates cardViews, callClicks, or textClicks if missing; fails silently if offline/blocked
     function trackListingMetric(slug, fieldName) {
-      if (!slug || !fieldName) return;
+      if (!slug || !fieldName || slug === 'badger-state-plumbing') return;
       const docName = `projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/${FIREBASE_CONFIG.collectionPath}/${slug}`;
       try {
         fetch(FIRESTORE_COMMIT_URL, {
@@ -988,7 +988,7 @@
           spotlightIndex = 0;
           renderSpotlight();
           renderDirectory();
-          autoOpenFromQuery();
+          autoOpenFromQuery(true);
         }
       } catch (err) {
         console.warn('Firestore fetch unavailable; displaying sample directory listings.', err);
@@ -2305,17 +2305,20 @@
       showToast('Card PNG saved — ready to share!');
     }
 
-    // Open Digital Business Card Modal (gated strictly to paid featured & spotlight tiers)
+    // Open Digital Business Card Modal (gated to paid featured & spotlight tiers, or explicit sample preview)
     function openCardModal(pro) {
-      if (!pro || (pro.status !== 'spotlight' && pro.status !== 'featured')) return;
+      const isSamplePreview = Boolean(pro && pro.isSample === true);
+      if (!pro || (!isSamplePreview && pro.status !== 'spotlight' && pro.status !== 'featured')) return;
       activeCardPro = pro;
       activeCardTheme = resolveCardThemeKey(pro.cardTheme);
       renderCardThemeSwatches();
-      trackListingMetric(pro.slug, 'cardViews');
+      if (!isSamplePreview) trackListingMetric(pro.slug, 'cardViews');
 
-      document.getElementById('card-url-pill').textContent = `washcopros.com/${pro.slug}`;
+      document.getElementById('card-url-pill').textContent = isSamplePreview
+        ? 'washcopros.com/sample-card'
+        : `washcopros.com/${pro.slug}`;
       const featuredBadge = document.getElementById('card-featured-badge');
-      const isSpotlightPro = pro.status === 'spotlight';
+      const isSpotlightPro = !isSamplePreview && pro.status === 'spotlight';
       featuredBadge.classList.toggle('hidden', !isSpotlightPro);
       featuredBadge.textContent = '★ Spotlight';
       featuredBadge.className = isSpotlightPro
@@ -2330,10 +2333,10 @@
 
       callEl.href = tel ? `tel:${tel}` : '#';
       callEl.classList.toggle('hidden', !tel);
-      callEl.onclick = tel ? () => trackListingMetric(pro.slug, 'callClicks') : null;
+      callEl.onclick = (tel && !isSamplePreview) ? () => trackListingMetric(pro.slug, 'callClicks') : null;
       textEl.href = tel ? `sms:${tel}` : '#';
       textEl.classList.toggle('hidden', !tel);
-      textEl.onclick = tel ? () => trackListingMetric(pro.slug, 'textClicks') : null;
+      textEl.onclick = (tel && !isSamplePreview) ? () => trackListingMetric(pro.slug, 'textClicks') : null;
 
       const webUrl = normalizeWebsiteUrl(pro.website);
       if (webUrl) {
@@ -2507,13 +2510,41 @@
       }
     }
 
-    // Auto-open card if ?pro={slug} is present in URL
-    function autoOpenFromQuery() {
+    // Dedicated unlocked sample card preview (Badger State Plumbing)
+    // Always treated as featured/unlocked and never writes analytics to Firestore
+    function openSampleCard() {
+      const baseSample = SAMPLE_LISTINGS[0] || {
+        slug: 'badger-state-plumbing',
+        businessName: 'Badger State Plumbing',
+        trade: 'Plumbing',
+        city: 'West Bend, WI',
+        phone: '(262) 555-0194',
+        email: 'info@badgerstateplumbing.example',
+        website: 'https://badgerstateplumbing.example',
+        bio: 'Plumbing & Drain Services — family-owned residential repairs, water heaters, and drain clearing across Washington County.',
+        tags: ['Plumbing & Drain Services', 'Water Heaters', 'Sump Pumps', 'Free Estimates']
+      };
+      openCardModal({
+        ...baseSample,
+        status: 'featured',
+        reportedHidden: false,
+        isSample: true
+      });
+    }
+
+    // Auto-open sample card if ?previewSample=1 is present, or paid listing if ?pro={slug} is present
+    function autoOpenFromQuery(fromFirestore = false) {
       const params = new URLSearchParams(window.location.search);
+      if (params.get('previewSample') === '1' || params.get('pro') === 'badger-state-plumbing') {
+        if (!fromFirestore) openSampleCard();
+        return;
+      }
       const proParam = params.get('pro');
       if (proParam) {
         const matched = directoryPros.find(p =>
-          p.slug === proParam && p.reportedHidden !== true && VISIBLE_STATUSES.has(p.status)
+          p.slug === proParam &&
+          p.reportedHidden !== true &&
+          (p.status === 'spotlight' || p.status === 'featured')
         );
         if (matched) openCardModal(matched);
       }
@@ -2535,10 +2566,10 @@
       renderDirectory();
     });
 
-    document.getElementById('btn-sample-card').addEventListener('click', () => {
-      const sample = directoryPros.find(p => p.reportedHidden !== true && VISIBLE_STATUSES.has(p.status)) || SAMPLE_LISTINGS[0];
-      if (sample) openCardModal(sample);
-    });
+    const sampleCardBtn = document.getElementById('btn-sample-card');
+    if (sampleCardBtn) {
+      sampleCardBtn.addEventListener('click', () => openSampleCard());
+    }
 
     document.getElementById('btn-close-card').addEventListener('click', closeCardModal);
     document.getElementById('btn-back-directory').addEventListener('click', closeCardModal);
@@ -2619,11 +2650,13 @@
       link.addEventListener('click', () => setMobileMenuOpen(false));
     });
 
-    document.getElementById('btn-sample-card-mobile').addEventListener('click', () => {
-      setMobileMenuOpen(false);
-      const sample = directoryPros.find(p => p.reportedHidden !== true && VISIBLE_STATUSES.has(p.status)) || SAMPLE_LISTINGS[0];
-      if (sample) openCardModal(sample);
-    });
+    const sampleCardMobileBtn = document.getElementById('btn-sample-card-mobile');
+    if (sampleCardMobileBtn) {
+      sampleCardMobileBtn.addEventListener('click', () => {
+        setMobileMenuOpen(false);
+        openSampleCard();
+      });
+    }
 
     // Escape key closes open modals and mobile menu drawer
     document.addEventListener('keydown', (e) => {
