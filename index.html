@@ -1098,7 +1098,9 @@
         const safeLogoUrl = safeHttpUrl(pro.logoUrl);
         const safeCardImgUrl = safeHttpUrl(pro.businessCardImageUrl);
 
-        card.className = 'featured-glow relative overflow-hidden rounded-3xl bg-brand-card border border-brand-emerald/40 hover:border-brand-emerald/60 p-4 sm:p-5 flex flex-col justify-between transition-all';
+        card.className = isSpotlight
+          ? 'featured-glow relative overflow-hidden rounded-3xl bg-brand-card border border-amber-400/45 hover:border-amber-400/70 p-4 sm:p-5 flex flex-col justify-between transition-all'
+          : 'featured-glow relative overflow-hidden rounded-3xl bg-brand-card border border-brand-emerald/40 hover:border-brand-emerald/60 p-4 sm:p-5 flex flex-col justify-between transition-all';
 
         const tagsHtml = (Array.isArray(pro.tags) && pro.tags.length > 0)
           ? `<div class="flex flex-wrap items-center gap-1.5 mt-4">${pro.tags.map(tag =>
@@ -1116,9 +1118,9 @@
              </button>`
           : '';
 
-        const badgeLabel = isSpotlight ? '★ Spotlight Pro' : '★ Featured';
+        const badgeLabel = isSpotlight ? '★ Spotlight' : '★ Featured';
         const badgeClass = isSpotlight
-          ? 'bg-[#0c0e11]/85 backdrop-blur-sm border border-amber-400/50 text-amber-300'
+          ? 'bg-[#0c0e11]/90 backdrop-blur-sm border border-amber-400/55 text-amber-300'
           : 'bg-[#0c0e11]/85 backdrop-blur-sm border border-brand-emerald/45 text-emerald-300';
 
         card.innerHTML = `
@@ -1173,13 +1175,22 @@
         return card;
       }
 
-      // Small compact card for active & free listings (no full bio or tags)
+      // Small compact card for standard directory rows (shows small badge if paid Spotlight/Featured overflow)
       const compact = document.createElement('article');
       compact.className = 'rounded-2xl bg-brand-surface border border-brand-border hover:border-neutral-600 p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-colors';
 
+      const paidRowBadge = pro.status === 'spotlight'
+        ? `<span class="inline-flex items-center shrink-0 px-1.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/45 text-amber-300 text-[10px] font-black uppercase tracking-wider">★ Spotlight</span>`
+        : pro.status === 'featured'
+          ? `<span class="inline-flex items-center shrink-0 px-1.5 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[10px] font-black uppercase tracking-wider">★ Featured</span>`
+          : '';
+
       compact.innerHTML = `
         <div class="min-w-0">
-          <h3 class="font-bold text-white text-sm sm:text-[15px] leading-snug">${escapeHtml(pro.businessName)}</h3>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <h3 class="font-bold text-white text-sm sm:text-[15px] leading-snug">${escapeHtml(pro.businessName)}</h3>
+            ${paidRowBadge}
+          </div>
           <p class="text-xs font-medium text-[#9ca3af] mt-0.5">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -1997,6 +2008,11 @@
       const isFeaturedPro = isSpotlightPro || pro.status === 'featured';
       featuredBadge.classList.toggle('hidden', !isFeaturedPro);
       featuredBadge.textContent = isSpotlightPro ? '★ Spotlight' : '★ Featured';
+      featuredBadge.className = isFeaturedPro
+        ? (isSpotlightPro
+            ? 'shrink-0 px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/45 text-amber-300 text-[10px] font-black uppercase tracking-wider'
+            : 'shrink-0 px-2 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[10px] font-black uppercase tracking-wider')
+        : 'hidden';
 
       const tel = cleanPhone(pro.phone);
       const callEl = document.getElementById('card-call');
