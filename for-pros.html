@@ -418,6 +418,9 @@
                     </span>
                   </label>
                 </div>
+                <p class="text-xs text-[#4b524e] mt-2">
+                  No payment is charged until you click Checkout after submitting.
+                </p>
               </fieldset>
 
               <div>
@@ -598,14 +601,23 @@
             </form>
 
             <!-- Success Banner (Shown ONLY when Formspree returns response.ok === true) -->
-            <div id="giveaway-success" class="hidden mt-6 p-5 rounded-2xl bg-brand-blue/10 border border-brand-blue/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <h3 class="font-extrabold text-[var(--brand-accent-hover,#32583f)] text-base">Listing submitted! We'll review it and follow up shortly.</h3>
-                <p id="giveaway-success-text" class="text-sm text-[#4b524e] mt-0.5"></p>
+            <div id="giveaway-success" class="hidden mt-6 p-5 rounded-2xl bg-brand-blue/10 border border-brand-blue/35 flex flex-col gap-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h3 class="font-extrabold text-[var(--brand-accent-hover,#32583f)] text-base">Listing submitted! We'll review it and follow up shortly.</h3>
+                  <p id="giveaway-success-text" class="text-sm text-[#4b524e] mt-0.5"></p>
+                </div>
+                <a href="index.html#directory" class="px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shrink-0 transition-colors text-center">
+                  Back to Directory ↗
+                </a>
               </div>
-              <a href="index.html#directory" class="px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shrink-0 transition-colors text-center">
-                Back to Directory ↗
-              </a>
+              <div id="giveaway-checkout-wrap" class="hidden pt-4 border-t border-brand-blue/20 flex flex-col items-start gap-2.5">
+                <a id="giveaway-checkout-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-extrabold text-sm sm:text-base shadow-sm shadow-black/20 transition-all">
+                </a>
+                <p class="text-xs text-[#4b524e] leading-relaxed">
+                  Your listing stays pending review and typically goes live within 24&ndash;48 hours once verified.
+                </p>
+              </div>
             </div>
 
             <!-- Error Banner (Shown when Formspree request fails) -->
@@ -680,11 +692,11 @@
 
   <!-- ===================== APPLICATION SCRIPT ===================== -->
   <script>
-    // Stripe Payment Links (replace with your live URLs when ready)
-    // Trade Featured ($7.99/mo — limited availability)
-    const STRIPE_PAYMENT_LINK_URL = '';
+    // Stripe recurring Payment Links (used on post-submit confirmation screen)
+    // Category Featured ($7.99/mo — limited availability)
+    const STRIPE_PAYMENT_LINK_URL = 'https://buy.stripe.com/4gM14ofyadn6bqxa894Rq00';
     // Homepage Spotlight Banner ($12.99/mo — founding rate, limited availability)
-    const STRIPE_SPOTLIGHT_PAYMENT_LINK_URL = '';
+    const STRIPE_SPOTLIGHT_PAYMENT_LINK_URL = 'https://buy.stripe.com/bJeaEYclY4QAdyF6VX4Rq01';
 
     const toastEl = document.getElementById('toast');
     const toastMsgEl = document.getElementById('toast-msg');
@@ -835,28 +847,20 @@
       });
     }
 
-    // Claim Trade Featured CTA (wired to STRIPE_PAYMENT_LINK_URL)
+    // Claim Trade Featured CTA (preselects plan & scrolls to form; checkout appears after submit)
     document.getElementById('btn-claim-featured').addEventListener('click', () => {
-      if (STRIPE_PAYMENT_LINK_URL && STRIPE_PAYMENT_LINK_URL.trim()) {
-        window.open(STRIPE_PAYMENT_LINK_URL.trim(), '_blank', 'noopener,noreferrer');
-      } else {
-        setSelectedPlan('featured');
-        document.getElementById('giveaway').scrollIntoView({ behavior: 'smooth' });
-        showToast('Category Featured selected — submit your listing below!');
-      }
+      setSelectedPlan('featured');
+      document.getElementById('giveaway').scrollIntoView({ behavior: 'smooth' });
+      showToast('Category Featured selected — submit your listing below!');
     });
 
-    // Claim Homepage Spotlight Banner CTA (wired to STRIPE_SPOTLIGHT_PAYMENT_LINK_URL)
+    // Claim Homepage Spotlight Banner CTA (preselects plan & scrolls to form; checkout appears after submit)
     const claimSpotlightBtn = document.getElementById('btn-claim-spotlight');
     if (claimSpotlightBtn) {
       claimSpotlightBtn.addEventListener('click', () => {
-        if (STRIPE_SPOTLIGHT_PAYMENT_LINK_URL && STRIPE_SPOTLIGHT_PAYMENT_LINK_URL.trim()) {
-          window.open(STRIPE_SPOTLIGHT_PAYMENT_LINK_URL.trim(), '_blank', 'noopener,noreferrer');
-        } else {
-          setSelectedPlan('spotlight');
-          document.getElementById('giveaway').scrollIntoView({ behavior: 'smooth' });
-          showToast('Homepage Spotlight selected — submit your listing below!');
-        }
+        setSelectedPlan('spotlight');
+        document.getElementById('giveaway').scrollIntoView({ behavior: 'smooth' });
+        showToast('Homepage Spotlight selected — submit your listing below!');
       });
     }
 
@@ -1072,10 +1076,13 @@
       e.preventDefault();
       const submitBtn = document.getElementById('btn-submit-entry');
       const successBanner = document.getElementById('giveaway-success');
+      const checkoutWrap = document.getElementById('giveaway-checkout-wrap');
+      const checkoutBtn = document.getElementById('giveaway-checkout-btn');
       const errorBanner = document.getElementById('giveaway-error');
       const errorTextEl = document.getElementById('giveaway-error-text');
 
       if (successBanner) successBanner.classList.add('hidden');
+      if (checkoutWrap) checkoutWrap.classList.add('hidden');
       if (errorBanner) errorBanner.classList.add('hidden');
 
       const ownerName = document.getElementById('f-owner').value.trim();
@@ -1181,6 +1188,23 @@
 
         document.getElementById('giveaway-success-text').textContent =
           `Thanks, ${ownerName}! ${businessName} (${trade}) — ${selectedPlanLabel} — has been received.${extraMsg} Submissions are reviewed and typically go live within 24–48 hours once verified. You'll receive a confirmation email as soon as your listing is live. Text a Facebook share screenshot to (262) 208-5641 for +2 bonus entries!`;
+
+        if (checkoutWrap && checkoutBtn) {
+          if (selectedPlan === 'spotlight' && STRIPE_SPOTLIGHT_PAYMENT_LINK_URL) {
+            checkoutBtn.href = STRIPE_SPOTLIGHT_PAYMENT_LINK_URL;
+            checkoutBtn.textContent = 'Complete Monthly Checkout ($12.99/mo) →';
+            checkoutBtn.className = 'inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-brass hover:bg-[#d97706] text-[#111827] font-extrabold text-sm sm:text-base shadow-sm shadow-black/20 transition-all';
+            checkoutWrap.classList.remove('hidden');
+          } else if (selectedPlan === 'featured' && STRIPE_PAYMENT_LINK_URL) {
+            checkoutBtn.href = STRIPE_PAYMENT_LINK_URL;
+            checkoutBtn.textContent = 'Complete Monthly Checkout ($7.99/mo) →';
+            checkoutBtn.className = 'inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm sm:text-base shadow-sm shadow-black/20 transition-all';
+            checkoutWrap.classList.remove('hidden');
+          } else {
+            checkoutWrap.classList.add('hidden');
+          }
+        }
+
         if (successBanner) successBanner.classList.remove('hidden');
         e.target.reset();
         setSelectedPlan('free');
