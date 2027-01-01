@@ -1112,11 +1112,12 @@
         const safeLogoUrl = safeHttpUrl(pro.logoUrl);
         const safeCardImgUrl = safeHttpUrl(pro.businessCardImageUrl);
 
-        const themeAccent = (!isSpotlight && pro.cardTheme && typeof CARD_THEMES !== 'undefined' && CARD_THEMES[resolveCardThemeKey(pro.cardTheme)])
-          ? CARD_THEMES[resolveCardThemeKey(pro.cardTheme)].ruleColor
-          : '';
-        if (themeAccent && pro.cardTheme) {
-          card.style.borderColor = themeAccent;
+        const cardThemeKey = pro.cardTheme ? resolveCardThemeKey(pro.cardTheme) : '';
+        const themeObj = cardThemeKey && typeof CARD_THEMES !== 'undefined' ? CARD_THEMES[cardThemeKey] : null;
+        if (themeObj) {
+          card.style.borderColor = themeObj.outerBorder;
+          card.style.borderLeftWidth = '4px';
+          card.style.borderLeftColor = themeObj.ruleColor;
         }
 
         card.className = isSpotlight
@@ -1197,6 +1198,13 @@
       // Small compact card for standard directory rows (gold ★ Spotlight badge reserved strictly for spotlight)
       const compact = document.createElement('article');
       compact.className = 'rounded-2xl bg-brand-surface border border-brand-border hover:border-neutral-600 p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-colors';
+
+      const compactThemeKey = pro.cardTheme ? resolveCardThemeKey(pro.cardTheme) : '';
+      const compactTheme = compactThemeKey && typeof CARD_THEMES !== 'undefined' ? CARD_THEMES[compactThemeKey] : null;
+      if (compactTheme) {
+        compact.style.borderLeftWidth = '3px';
+        compact.style.borderLeftColor = compactTheme.ruleColor;
+      }
 
       const paidRowBadge = pro.status === 'spotlight'
         ? `<span class="inline-flex items-center shrink-0 px-1.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/45 text-amber-300 text-[10px] font-black uppercase tracking-wider">★ Spotlight</span>`
@@ -1368,6 +1376,18 @@
         const pro = slide.pro;
         const tel = cleanPhone(pro.phone);
         const webUrl = normalizeWebsiteUrl(pro.website);
+
+        const spotThemeKey = pro.cardTheme ? resolveCardThemeKey(pro.cardTheme) : '';
+        const spotTheme = spotThemeKey && typeof CARD_THEMES !== 'undefined' ? CARD_THEMES[spotThemeKey] : null;
+        if (spotTheme) {
+          spotlightBannerEl.style.borderColor = spotTheme.outerBorder;
+          spotlightBannerEl.style.borderLeftWidth = '4px';
+          spotlightBannerEl.style.borderLeftColor = spotTheme.ruleColor;
+        } else {
+          spotlightBannerEl.style.borderColor = '';
+          spotlightBannerEl.style.borderLeftWidth = '';
+          spotlightBannerEl.style.borderLeftColor = '';
+        }
 
         carouselRibbonLabelEl.className = 'inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-widest text-amber-300';
         carouselRibbonLabelEl.textContent = '★ Spotlight Local Pro';

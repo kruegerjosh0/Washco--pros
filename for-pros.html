@@ -452,6 +452,20 @@
                 <p class="text-xs text-emerald-300/90 mt-1.5">(Optional &mdash; the pro who referred you gets +3 bonus entries)</p>
               </div>
 
+              <!-- Card Color Theme Selector (6 circular swatches) -->
+              <div class="md:col-span-2 rounded-2xl bg-brand-dark border border-brand-border p-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <span class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db]">Card Color Theme</span>
+                    <p class="text-xs text-[#9ca3af] mt-0.5">
+                      Selected: <strong id="signup-theme-label" class="text-white">Midnight</strong>
+                    </p>
+                  </div>
+                  <div id="signup-theme-picker" class="flex items-center gap-2.5 flex-wrap" role="radiogroup" aria-label="Select card color theme"></div>
+                </div>
+                <input id="f-card-theme" type="hidden" value="midnight" />
+              </div>
+
               <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                 <p class="text-xs text-[#9ca3af] leading-relaxed">
                   All new submissions are saved as <strong class="text-[#d1d5db]">pending</strong> and manually reviewed before appearing live. No purchase necessary.
@@ -609,6 +623,48 @@
         .slice(0, 60) || `listing-${Date.now()}`;
     }
 
+    const SIGNUP_CARD_THEMES = [
+      { key: 'midnight', label: 'Midnight', swatch: '#2563eb' },
+      { key: 'gold', label: 'Gold', swatch: '#d4af37' },
+      { key: 'forest', label: 'Forest', swatch: '#10b981' },
+      { key: 'crimson', label: 'Crimson', swatch: '#dc2626' },
+      { key: 'copper', label: 'Copper', swatch: '#ea580c' },
+      { key: 'light', label: 'Light', swatch: '#f8fafc' }
+    ];
+    let selectedSignupTheme = 'midnight';
+
+    function renderSignupThemePicker() {
+      const pickerEl = document.getElementById('signup-theme-picker');
+      const labelEl = document.getElementById('signup-theme-label');
+      const hiddenEl = document.getElementById('f-card-theme');
+      if (!pickerEl) return;
+
+      const activeMeta = SIGNUP_CARD_THEMES.find(t => t.key === selectedSignupTheme) || SIGNUP_CARD_THEMES[0];
+      if (labelEl) labelEl.textContent = activeMeta.label;
+      if (hiddenEl) hiddenEl.value = activeMeta.key;
+
+      pickerEl.innerHTML = '';
+      SIGNUP_CARD_THEMES.forEach((theme) => {
+        const isActive = theme.key === selectedSignupTheme;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', String(isActive));
+        btn.setAttribute('aria-label', `${theme.label} card theme`);
+        btn.title = theme.label;
+        btn.style.backgroundColor = theme.swatch;
+        btn.className = isActive
+          ? 'w-7 h-7 rounded-full border-2 border-white ring-2 ring-brand-sky ring-offset-2 ring-offset-[#0c0e11] scale-110 transition-all shadow-md'
+          : 'w-6 h-6 rounded-full border border-white/30 hover:border-white hover:scale-105 transition-all opacity-85 hover:opacity-100';
+        btn.addEventListener('click', () => {
+          selectedSignupTheme = theme.key;
+          renderSignupThemePicker();
+        });
+        pickerEl.appendChild(btn);
+      });
+    }
+    renderSignupThemePicker();
+
     // Giveaway / Directory submission form
     // Always writes new submissions with status: "pending" for manual admin review before appearing live
     document.getElementById('giveaway-form').addEventListener('submit', async (e) => {
@@ -623,6 +679,7 @@
       const website = document.getElementById('f-website').value.trim();
       const bio = document.getElementById('f-tagline').value.trim();
       const referredBy = document.getElementById('f-referred-by').value.trim();
+      const cardTheme = document.getElementById('f-card-theme')?.value || selectedSignupTheme || 'midnight';
 
       const slug = `${slugifyListing(businessName)}-${Date.now().toString(36).slice(-4)}`;
       const payload = {
@@ -637,6 +694,7 @@
           website: { stringValue: website },
           bio: { stringValue: bio },
           referredBy: { stringValue: referredBy },
+          cardTheme: { stringValue: cardTheme },
           status: { stringValue: 'pending' },
           reportedHidden: { booleanValue: false },
           baseEntries: { integerValue: '1' },
@@ -672,6 +730,8 @@
         `Thanks, ${ownerName}! ${businessName} (${trade}) has been saved as pending for manual review and entered into the monthly Featured Spot drawing.${extraMsg} Text a Facebook share screenshot to (262) 208-5641 for +2 bonus entries!`;
       document.getElementById('giveaway-success').classList.remove('hidden');
       e.target.reset();
+      selectedSignupTheme = 'midnight';
+      renderSignupThemePicker();
       showToast(`${businessName} submitted for review!`);
     });
 
