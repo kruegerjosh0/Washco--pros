@@ -399,25 +399,19 @@
               </div>
 
               <div>
-                <label for="f-trade" class="block text-xs font-bold uppercase tracking-wider text-[#141715] mb-2">Trade / Category *</label>
+                <label for="f-directory-type" class="block text-xs font-bold uppercase tracking-wider text-[#141715] mb-2">Listing Type *</label>
+                <select id="f-directory-type" required class="w-full bg-[#f7f8f7] focus:bg-white border border-[#d6dad8] focus:border-brand-blue rounded-xl px-4 py-3.5 text-sm text-[#141715] outline-none transition-colors">
+                  <option value="pros">Pros &amp; Trades</option>
+                  <option value="food">Food &amp; Drink</option>
+                  <option value="retail">Shops &amp; Retail</option>
+                  <option value="services">Local Services</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="f-trade" class="block text-xs font-bold uppercase tracking-wider text-[#141715] mb-2">Category *</label>
                 <select id="f-trade" required class="w-full bg-[#f7f8f7] focus:bg-white border border-[#d6dad8] focus:border-brand-blue rounded-xl px-4 py-3.5 text-sm text-[#141715] outline-none transition-colors">
                   <option value="Painting">Painting</option>
-                  <option value="Plumbing">Plumbing</option>
-                  <option value="Roofing">Roofing</option>
-                  <option value="HVAC">HVAC</option>
-                  <option value="Electrical">Electrical</option>
-                  <option value="Handyman">Handyman</option>
-                  <option value="Concrete & Masonry">Concrete &amp; Masonry</option>
-                  <option value="Landscaping">Landscaping</option>
-                  <option value="Tree Service">Tree Service</option>
-                  <option value="Gutters & Siding">Gutters &amp; Siding</option>
-                  <option value="Garage Doors">Garage Doors</option>
-                  <option value="Junk Removal">Junk Removal</option>
-                  <option value="Cleaning">Cleaning</option>
-                  <option value="Salon & Beauty">Salon &amp; Beauty</option>
-                  <option value="Pet Grooming">Pet Grooming</option>
-                  <option value="Auto Detailing">Auto Detailing</option>
-                  <option value="Auto Repair">Auto Repair</option>
                 </select>
               </div>
 
@@ -432,11 +426,21 @@
               </div>
 
               <div>
+                <label for="f-address" class="block text-xs font-bold uppercase tracking-wider text-[#141715] mb-2">Street Address <span class="text-[#737b76] font-normal normal-case">(optional)</span></label>
+                <input id="f-address" type="text" placeholder="e.g., 123 Main St, West Bend, WI" class="w-full bg-[#f7f8f7] focus:bg-white border border-[#d6dad8] focus:border-brand-blue rounded-xl px-4 py-3.5 text-sm text-[#141715] placeholder-[#737b76] outline-none transition-colors" />
+              </div>
+
+              <div>
+                <label for="f-hours" class="block text-xs font-bold uppercase tracking-wider text-[#141715] mb-2">Business Hours <span class="text-[#737b76] font-normal normal-case">(optional)</span></label>
+                <input id="f-hours" type="text" placeholder="e.g., Mon–Fri 8am–5pm" class="w-full bg-[#f7f8f7] focus:bg-white border border-[#d6dad8] focus:border-brand-blue rounded-xl px-4 py-3.5 text-sm text-[#141715] placeholder-[#737b76] outline-none transition-colors" />
+              </div>
+
+              <div>
                 <label for="f-email" class="block text-xs font-bold uppercase tracking-wider text-[#141715] mb-2">Email <span class="text-[#737b76] font-normal normal-case">(optional)</span></label>
                 <input id="f-email" type="email" placeholder="e.g., owner@business.com" class="w-full bg-[#f7f8f7] focus:bg-white border border-[#d6dad8] focus:border-brand-blue rounded-xl px-4 py-3.5 text-sm text-[#141715] placeholder-[#737b76] outline-none transition-colors" />
               </div>
 
-              <div class="md:col-span-2">
+              <div>
                 <label for="f-website" class="block text-xs font-bold uppercase tracking-wider text-[#141715] mb-2">Website or Facebook URL <span class="text-[#737b76] font-normal normal-case">(optional)</span></label>
                 <input id="f-website" type="text" placeholder="e.g., yourbusiness.com or facebook.com/yourbusiness" class="w-full bg-[#f7f8f7] focus:bg-white border border-[#d6dad8] focus:border-brand-blue rounded-xl px-4 py-3.5 text-sm text-[#141715] placeholder-[#737b76] outline-none transition-colors" />
               </div>
@@ -632,6 +636,73 @@
 
     const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xvzyorqq';
 
+    const DIRECTORY_TYPE_LABELS = {
+      pros: 'Pros & Trades',
+      food: 'Food & Drink',
+      retail: 'Shops & Retail',
+      services: 'Local Services'
+    };
+
+    const DIRECTORY_CATEGORIES = {
+      pros: [
+        'Painting',
+        'Plumbing',
+        'Roofing',
+        'HVAC',
+        'Electrical',
+        'Handyman',
+        'Concrete & Masonry',
+        'Landscaping',
+        'Tree Service',
+        'Gutters & Siding',
+        'Garage Doors',
+        'Junk Removal',
+        'Cleaning',
+        'Auto Detailing',
+        'Auto Repair'
+      ],
+      food: [
+        'Restaurants',
+        'Bars & Pubs',
+        'Coffee & Bakery',
+        'Breweries'
+      ],
+      retail: [
+        'Local Stores',
+        'Boutiques',
+        'Gift Shops',
+        'Automotive'
+      ],
+      services: [
+        'Salons & Barbers',
+        'Wellness & Fitness',
+        'Pet Care',
+        'Other'
+      ]
+    };
+
+    const directoryTypeSelect = document.getElementById('f-directory-type');
+    const categorySelect = document.getElementById('f-trade');
+
+    function populateCategoryOptions(typeKey) {
+      if (!categorySelect) return;
+      const list = DIRECTORY_CATEGORIES[typeKey] || DIRECTORY_CATEGORIES.pros;
+      categorySelect.innerHTML = '';
+      list.forEach((cat) => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        categorySelect.appendChild(opt);
+      });
+    }
+
+    if (directoryTypeSelect) {
+      populateCategoryOptions(directoryTypeSelect.value);
+      directoryTypeSelect.addEventListener('change', () => {
+        populateCategoryOptions(directoryTypeSelect.value);
+      });
+    }
+
     const SIGNUP_CARD_THEMES = [
       { key: 'midnight', label: 'Midnight', swatch: '#2563eb' },
       { key: 'gold', label: 'Gold', swatch: '#d4af37' },
@@ -687,9 +758,13 @@
 
       const ownerName = document.getElementById('f-owner').value.trim();
       const businessName = document.getElementById('f-name').value.trim();
+      const directoryType = (directoryTypeSelect && directoryTypeSelect.value) || 'pros';
+      const directoryTypeLabel = DIRECTORY_TYPE_LABELS[directoryType] || 'Pros & Trades';
       const trade = document.getElementById('f-trade').value;
       const city = document.getElementById('f-city').value.trim();
       const phone = document.getElementById('f-phone').value.trim();
+      const address = (document.getElementById('f-address')?.value || '').trim();
+      const hours = (document.getElementById('f-hours')?.value || '').trim();
       const email = document.getElementById('f-email').value.trim();
       const website = document.getElementById('f-website').value.trim();
       const bio = document.getElementById('f-tagline').value.trim();
@@ -709,8 +784,11 @@
         businessName,
         name: businessName,
         ownerName,
+        directoryType,
         trade,
         city,
+        address,
+        hours,
         phone,
         email,
         website,
@@ -718,17 +796,22 @@
         referredBy,
         cardTheme: cardThemeKey,
         status: 'pending',
+        isSpotlight: false,
+        isHighlighted: false,
         reportedHidden: false,
         tags: []
       };
 
       const emailPayload = {
         _subject: 'New WashCo Pros Listing Submission',
+        'Listing Type': `${directoryTypeLabel} (${directoryType})`,
         'Owner / Contact Name': ownerName,
         'Business Name': businessName,
         'Trade': trade,
         'Phone': phone,
         'City': city,
+        'Street Address': address || '(not provided)',
+        'Business Hours': hours || '(not provided)',
         'Email': email || '(not provided)',
         'Website': website || '(not provided)',
         'Bio': bio || '(not provided)',
@@ -764,6 +847,7 @@
           `Thanks, ${ownerName}! ${businessName} (${trade}) has been sent for review and entered into the monthly Featured Spot drawing.${extraMsg} Text a Facebook share screenshot to (262) 208-5641 for +2 bonus entries!`;
         if (successBanner) successBanner.classList.remove('hidden');
         e.target.reset();
+        populateCategoryOptions('pros');
         selectedSignupTheme = 'midnight';
         renderSignupThemePicker();
         showToast(`${businessName} submitted!`);
