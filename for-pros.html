@@ -478,7 +478,7 @@
               </div>
             </form>
 
-            <!-- Success Banner (Shown after submission) -->
+            <!-- Success Banner (Shown ONLY after confirmed Firestore write) -->
             <div id="giveaway-success" class="hidden mt-6 p-5 rounded-2xl bg-brand-blue/10 border border-brand-blue/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h3 class="font-extrabold text-[var(--brand-accent-hover,#32583f)] text-base">Listing submitted for review &amp; drawing entry received!</h3>
@@ -486,6 +486,17 @@
               </div>
               <a href="index.html#directory" class="px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shrink-0 transition-colors text-center">
                 Back to Directory ↗
+              </a>
+            </div>
+
+            <!-- Error Banner (Shown when Firestore write fails or is denied) -->
+            <div id="giveaway-error" role="alert" class="hidden mt-6 p-5 rounded-2xl bg-red-50 border border-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 class="font-extrabold text-red-800 text-base">Submission failed — your listing was not saved</h3>
+                <p id="giveaway-error-text" class="text-sm text-red-700 mt-0.5"></p>
+              </div>
+              <a href="sms:+12622085641" class="px-4 py-2.5 rounded-xl bg-white hover:bg-red-100 border border-red-200 text-red-800 font-bold text-xs sm:text-sm shrink-0 transition-colors text-center whitespace-nowrap">
+                Text (262) 208-5641
               </a>
             </div>
           </div>
@@ -614,8 +625,8 @@
       });
     }
 
-    const FIRESTORE_LISTINGS_WRITE_URL =
-      'https://firestore.googleapis.com/v1/projects/kpwebsite-83a6b/databases/(default)/documents/directories/washco-pros/listings';
+    const FIRESTORE_LISTINGS_COMMIT_URL =
+      'https://firestore.googleapis.com/v1/projects/kpwebsite-83a6b/databases/(default)/documents:commit';
 
     function slugifyListing(str) {
       return String(str || '')
@@ -668,10 +679,18 @@
     renderSignupThemePicker();
 
     // Giveaway / Directory submission form
-    // Always writes new submissions with status: "pending" for manual admin review before appearing live
+    // Always writes new submissions to directories/washco-pros/listings with status: "pending"
+    // and createdAt: serverTimestamp (REQUEST_TIME). Never shows success unless Firestore confirms.
     document.getElementById('giveaway-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = document.getElementById('btn-submit-entry');
+      const successBanner = document.getElementById('giveaway-success');
+      const errorBanner = document.getElementById('giveaway-error');
+      const errorTextEl = document.getElementById('giveaway-error-text');
+
+      if (successBanner) successBanner.classList.add('hidden');
+      if (errorBanner) errorBanner.classList.add('hidden');
+
       const ownerName = document.getElementById('f-owner').value.trim();
       const businessName = document.getElementById('f-name').value.trim();
       const trade = document.getElementById('f-trade').value;
@@ -684,24 +703,40 @@
       const cardTheme = document.getElementById('f-card-theme')?.value || selectedSignupTheme || 'midnight';
 
       const slug = `${slugifyListing(businessName)}-${Date.now().toString(36).slice(-4)}`;
-      const payload = {
-        fields: {
-          slug: { stringValue: slug },
-          ownerName: { stringValue: ownerName },
-          businessName: { stringValue: businessName },
-          trade: { stringValue: trade },
-          city: { stringValue: city },
-          phone: { stringValue: phone },
-          email: { stringValue: email },
-          website: { stringValue: website },
-          bio: { stringValue: bio },
-          referredBy: { stringValue: referredBy },
-          cardTheme: { stringValue: cardTheme },
-          status: { stringValue: 'pending' },
-          reportedHidden: { booleanValue: false },
-          baseEntries: { integerValue: '1' },
-          submittedAt: { timestampValue: new Date().toISOString() }
-        }
+      const docName = `projects/kpwebsite-83a6b/databases/(default)/documents/directories/washco-pros/listings/${slug}`;
+      const commitPayload = {
+        writes: [
+          {
+            currentDocument: { exists: false },
+            update: {
+              name: docName,
+              fields: {
+                slug: { stringValue: slug },
+                ownerName: { stringValue: ownerName },
+                name: { stringValue: businessName },
+                businessName: { stringValue: businessName },
+                trade: { stringValue: trade },
+                city: { stringValue: city },
+                phone: { stringValue: phone },
+                email: { stringValue: email },
+                website: { stringValue: website },
+                bio: { stringValue: bio },
+                referredBy: { stringValue: referredBy },
+                cardTheme: { stringValue: cardTheme },
+                status: { stringValue: 'pending' },
+                reportedHidden: { booleanValue: false },
+                baseEntries: { integerValue: '1' },
+                submittedAt: { timestampValue: new Date().toISOString() }
+              }
+            },
+            updateTransforms: [
+              {
+                fieldPath: 'createdAt',
+                setToServerValue: 'REQUEST_TIME'
+              }
+            ]
+          }
+        ]
       };
 
       if (submitBtn) {
@@ -710,31 +745,59 @@
       }
 
       try {
-        await fetch(`${FIRESTORE_LISTINGS_WRITE_URL}?documentId=${encodeURIComponent(slug)}`, {
+        const res = await fetch(FIRESTORE_LISTINGS_COMMIT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(commitPayload)
         });
+
+        if (!res.ok) {
+          let errCode = `HTTP_${res.status}`;
+          let errMessage = `Firestore rejected the submission (HTTP ${res.status}).`;
+          try {
+            const errJson = await res.json();
+            const fsErr = errJson && errJson.error ? errJson.error : null;
+            if (fsErr) {
+              errCode = fsErr.status || errCode;
+              errMessage = fsErr.message || errMessage;
+            }
+          } catch (_) {
+            // Keep HTTP status fallback message
+          }
+          const writeErr = new Error(`${errCode}: ${errMessage}`);
+          writeErr.code = errCode;
+          writeErr.status = res.status;
+          throw writeErr;
+        }
+
+        const extraMsg = referredBy
+          ? ` (+3 bonus entries noted for ${referredBy}.)`
+          : '';
+
+        document.getElementById('giveaway-success-text').textContent =
+          `Thanks, ${ownerName}! ${businessName} (${trade}) has been saved as pending for manual review and entered into the monthly Featured Spot drawing.${extraMsg} Text a Facebook share screenshot to (262) 208-5641 for +2 bonus entries!`;
+        if (successBanner) successBanner.classList.remove('hidden');
+        e.target.reset();
+        selectedSignupTheme = 'midnight';
+        renderSignupThemePicker();
+        showToast(`${businessName} submitted for review!`);
       } catch (err) {
-        console.warn('Could not reach Firestore; submission recorded locally for review.', err);
+        console.error('Firestore listing submission failed:', err);
+        const isPermissionDenied =
+          err && (err.status === 403 || String(err.code || '').toUpperCase().includes('PERMISSION_DENIED'));
+        if (errorTextEl) {
+          errorTextEl.textContent = isPermissionDenied
+            ? 'Permission denied while saving to the directory. Please try again shortly or text your listing details directly to (262) 208-5641.'
+            : 'We could not save your listing right now. Please check your connection and try again, or text your details directly to (262) 208-5641.';
+        }
+        if (errorBanner) errorBanner.classList.remove('hidden');
+        showToast('Could not submit listing — please try again.');
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = 'Submit Listing & Enter Drawing';
         }
       }
-
-      const extraMsg = referredBy
-        ? ` (+3 bonus entries noted for ${referredBy}.)`
-        : '';
-
-      document.getElementById('giveaway-success-text').textContent =
-        `Thanks, ${ownerName}! ${businessName} (${trade}) has been saved as pending for manual review and entered into the monthly Featured Spot drawing.${extraMsg} Text a Facebook share screenshot to (262) 208-5641 for +2 bonus entries!`;
-      document.getElementById('giveaway-success').classList.remove('hidden');
-      e.target.reset();
-      selectedSignupTheme = 'midnight';
-      renderSignupThemePicker();
-      showToast(`${businessName} submitted for review!`);
     });
 
     // Live design overrides from Firestore (sites/washco-pros.design)
