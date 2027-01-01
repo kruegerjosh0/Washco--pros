@@ -50,8 +50,8 @@
       --brand-sky-rgb: 138 180 150;
       --brand-emerald: var(--brand-accent, #3f6e4f);
       --brand-emerald-rgb: var(--brand-accent-rgb, 63 110 79);
-      --brand-brass: #b8862d;
-      --brand-brass-rgb: 184 134 45;
+      --brand-brass: #f59e0b;
+      --brand-brass-rgb: 245 158 11;
       --brand-dark: #181a19;
       --brand-dark-rgb: 24 26 25;
       --brand-surface: #222624;
@@ -466,7 +466,7 @@
           <span id="card-url-pill" class="text-[11px] font-mono text-[#d1d5db] bg-brand-dark border border-brand-border px-2.5 py-1 rounded-full truncate">
             washcopros.com/card
           </span>
-          <span id="card-featured-badge" class="hidden shrink-0 px-2 py-0.5 rounded-full bg-brand-brass/15 border border-brand-brass/45 text-[#d9b26f] text-[10px] font-black uppercase tracking-wider">
+          <span id="card-featured-badge" class="hidden shrink-0 px-2 py-0.5 rounded-full bg-brand-brass/20 border border-brand-brass/65 text-[#facc15] text-[10px] font-black uppercase tracking-wider">
             ★ Spotlight
           </span>
         </div>
@@ -510,7 +510,7 @@
               <span id="card-special-offer-text"></span>
             </span>
           </div>
-          <a id="card-read-reviews" href="#" target="_blank" rel="noopener noreferrer" class="hidden shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-brass/10 hover:bg-brand-brass/20 border border-brand-brass/35 text-[#d9b26f] font-bold text-xs transition-colors">
+          <a id="card-read-reviews" href="#" target="_blank" rel="noopener noreferrer" class="hidden shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-brass/15 hover:bg-brand-brass/25 border border-brand-brass/50 text-[#facc15] font-bold text-xs transition-colors">
             Read Reviews
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
           </a>
@@ -1371,14 +1371,14 @@
              </button>`
           : '';
 
-        // Warm brass badge reserved strictly for spotlight listings
+        // Rich golden yellow badge reserved strictly for spotlight listings
         const bannerBadgeHtml = isSpotlight
-          ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#181a19]/92 backdrop-blur-sm border border-brand-brass/75 text-[#e8c67e] text-[10px] font-black uppercase tracking-wider">★ Spotlight</span>`
+          ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#181a19]/92 backdrop-blur-sm border border-brand-brass/80 text-[#facc15] text-[10px] font-black uppercase tracking-wider">★ Spotlight</span>`
           : '';
 
         // Optional "Now Booking / Promo Line" highlight strip strictly for spotlight listings
         const promoStripHtml = (isSpotlight && pro.promoLine)
-          ? `<div class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f8f3e8] border border-brand-brass/45 text-[#7a5817] text-xs font-bold">
+          ? `<div class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef3c7] border border-brand-brass/65 text-[#92400e] text-xs font-bold">
                <span class="w-1.5 h-1.5 rounded-full bg-brand-brass shrink-0" aria-hidden="true"></span>
                <span>${escapeHtml(pro.promoLine)}</span>
              </div>`
@@ -1635,7 +1635,7 @@
           spotlightBannerEl.style.borderLeftColor = '';
         }
 
-        carouselRibbonLabelEl.className = 'inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-widest text-[#d9b26f]';
+        carouselRibbonLabelEl.className = 'inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-widest text-[#facc15]';
         carouselRibbonLabelEl.textContent = `★ Spotlight • ${getDirectoryTypeLabel(pro.directoryType)}`;
 
         const safeSpotlightLogo = safeHttpUrl(pro.logoUrl);
@@ -1653,7 +1653,7 @@
           : '';
 
         const promoStripHtml = pro.promoLine
-          ? `<div class="mb-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-brass/15 border border-brand-brass/45 text-[#e3c48d] text-xs sm:text-sm font-bold">
+          ? `<div class="mb-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-brass/20 border border-brand-brass/60 text-[#fde68a] text-xs sm:text-sm font-bold">
                <span class="w-2 h-2 rounded-full bg-brand-brass shrink-0" aria-hidden="true"></span>
                <span>${escapeHtml(pro.promoLine)}</span>
              </div>`
@@ -1874,7 +1874,7 @@
             : 'rounded-2xl bg-white border border-[#d6dad8] hover:border-[#b8bfbb] p-3.5 flex flex-col justify-between gap-2.5 shadow-sm shadow-black/[0.03] transition-colors';
 
           const badge = isSpot
-            ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#f8f3e8] border border-brand-brass/50 text-[#8a631b] text-[10px] font-black uppercase tracking-wider shrink-0">★ Spotlight</span>`
+            ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#fef3c7] border border-brand-brass/70 text-[#92400e] text-[10px] font-black uppercase tracking-wider shrink-0">★ Spotlight</span>`
             : '';
 
           chip.innerHTML = `
@@ -2918,7 +2918,7 @@
       featuredBadge.classList.toggle('hidden', !isSpotlightPro);
       featuredBadge.textContent = '★ Spotlight';
       featuredBadge.className = isSpotlightPro
-        ? 'shrink-0 px-2 py-0.5 rounded-full bg-brand-brass/15 border border-brand-brass/45 text-[#d9b26f] text-[10px] font-black uppercase tracking-wider'
+        ? 'shrink-0 px-2 py-0.5 rounded-full bg-brand-brass/20 border border-brand-brass/65 text-[#facc15] text-[10px] font-black uppercase tracking-wider'
         : 'hidden';
 
       const tel = cleanPhone(pro.phone);
