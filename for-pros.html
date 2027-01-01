@@ -458,18 +458,79 @@
                 <p class="text-xs text-brand-blue font-medium mt-1.5">(Optional &mdash; the pro who referred you gets +3 bonus entries)</p>
               </div>
 
-              <!-- Card Color Theme Selector (6 circular swatches) -->
-              <div class="md:col-span-2 rounded-2xl bg-[#f7f8f7] border border-[#d6dad8] p-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <span class="block text-xs font-bold uppercase tracking-wider text-[#141715]">Card Color Theme</span>
-                    <p class="text-xs text-[#4b524e] mt-0.5">
-                      Selected: <strong id="signup-theme-label" class="text-[#141715]">Midnight</strong>
-                    </p>
-                  </div>
-                  <div id="signup-theme-picker" class="flex items-center gap-2.5 flex-wrap" role="radiogroup" aria-label="Select card color theme"></div>
+              <!-- Custom Card Theme Selector (Dark/Light Base + Primary/Secondary 2-Color + Live Preview) -->
+              <div class="md:col-span-2 rounded-2xl bg-[#f7f8f7] border border-[#d6dad8] p-4 sm:p-5 space-y-4">
+                <div>
+                  <span class="block text-xs font-extrabold uppercase tracking-wider text-[#141715]">
+                    Custom Card Theme <span class="font-semibold normal-case text-[#4b524e]">(Included with Featured &amp; Spotlight Plans / 60-Day Founding Trial)</span>
+                  </span>
+                  <p class="text-xs text-[#4b524e] mt-1.5 leading-relaxed">
+                    Basic directory listings use our standard white card. Custom dark theme and 2-color branding unlock with Featured/Spotlight placements (included free in your 60-day Founding Trial).
+                  </p>
                 </div>
-                <input id="f-card-theme" type="hidden" value="midnight" />
+
+                <!-- Controls Row: Dark/Light Base Toggle + Primary & Secondary Color Pickers -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-[#4b524e] mb-1.5">Card Base</span>
+                    <div id="signup-base-toggle" class="inline-flex w-full p-0.5 rounded-xl bg-white border border-[#d6dad8]" role="radiogroup" aria-label="Select card base">
+                      <button type="button" data-card-base="dark" role="radio" aria-checked="true" class="flex-1 py-2 px-3 rounded-lg text-xs font-extrabold bg-[#181a19] text-white transition-all">Dark</button>
+                      <button type="button" data-card-base="light" role="radio" aria-checked="false" class="flex-1 py-2 px-3 rounded-lg text-xs font-bold text-[#4b524e] hover:text-[#141715] transition-all">Light</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="f-primary-color" class="block text-[11px] font-bold uppercase tracking-wider text-[#4b524e] mb-1.5">Primary Color</label>
+                    <label class="flex items-center gap-2.5 bg-white border border-[#d6dad8] rounded-xl px-3 py-1.5 cursor-pointer hover:border-[#9ea6a1] transition-colors">
+                      <input id="f-primary-color" type="color" value="#3f6e4f" class="w-7 h-7 rounded-md border-0 bg-transparent p-0 cursor-pointer shrink-0" />
+                      <span id="primary-color-hex" class="font-mono text-xs font-bold text-[#141715] uppercase">#3f6e4f</span>
+                    </label>
+                  </div>
+
+                  <div>
+                    <label for="f-secondary-color" class="block text-[11px] font-bold uppercase tracking-wider text-[#4b524e] mb-1.5">Secondary Color</label>
+                    <label class="flex items-center gap-2.5 bg-white border border-[#d6dad8] rounded-xl px-3 py-1.5 cursor-pointer hover:border-[#9ea6a1] transition-colors">
+                      <input id="f-secondary-color" type="color" value="#b8862d" class="w-7 h-7 rounded-md border-0 bg-transparent p-0 cursor-pointer shrink-0" />
+                      <span id="secondary-color-hex" class="font-mono text-xs font-bold text-[#141715] uppercase">#b8862d</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Live Card Preview -->
+                <div>
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-[#4b524e] mb-2">Live Card Preview</span>
+                  <div id="signup-card-preview" class="relative rounded-2xl overflow-hidden shadow-lg shadow-black/20 p-5 sm:p-6 transition-all" style="background: linear-gradient(135deg, #1a1f24 0%, #13171b 55%, #0e1114 100%); border: 1px solid rgba(255,255,255,0.12);">
+                    <!-- Subtle inner hairline border -->
+                    <div id="preview-inner-border" aria-hidden="true" class="pointer-events-none absolute inset-2.5 rounded-xl border border-white/10"></div>
+                    <!-- Bold left vertical 2-color accent bar -->
+                    <div id="preview-accent-bar" aria-hidden="true" class="pointer-events-none absolute left-2.5 top-2.5 bottom-2.5 w-2 rounded-full" style="background: linear-gradient(180deg, #3f6e4f 0%, #b8862d 100%);"></div>
+
+                    <div class="relative z-10 pl-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                          <span id="preview-verified-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-extrabold uppercase tracking-wider text-[#e5e7eb]">
+                            <span id="preview-dot" class="w-1.5 h-1.5 rounded-full" style="background-color: #3f6e4f;"></span>
+                            WashCo Pros &bull; Verified Local
+                          </span>
+                        </div>
+                        <h4 id="preview-biz-name" class="text-xl sm:text-2xl font-black uppercase tracking-tight leading-tight truncate" style="color: #6ea881;">YOUR BUSINESS NAME</h4>
+                        <p id="preview-biz-category" class="text-xs sm:text-sm font-extrabold uppercase tracking-wide mt-0.5" style="color: #d4a853;">PAINTING</p>
+                        <div id="preview-rule" class="w-12 h-1 rounded-full my-3" style="background: linear-gradient(90deg, #3f6e4f 0%, #b8862d 100%);"></div>
+                        <p id="preview-biz-phone" class="text-base sm:text-lg font-black text-white tracking-tight">(262) 555-0144</p>
+                        <p id="preview-biz-city" class="text-xs font-semibold text-[#cbd5e1] mt-0.5">Washington County, WI</p>
+                      </div>
+
+                      <div class="shrink-0 flex flex-col items-center gap-2">
+                        <div id="preview-action-btn" class="px-4 py-2 rounded-xl text-xs font-extrabold text-white shadow-sm whitespace-nowrap" style="background-color: #3f6e4f;">
+                          Save Contact
+                        </div>
+                        <span id="preview-qr-caption" class="text-[10px] font-bold uppercase tracking-wider text-[#9ca3af]">QR + .VCF Ready</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <input id="f-card-base" type="hidden" value="dark" />
               </div>
 
               <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
@@ -703,47 +764,143 @@
       });
     }
 
-    const SIGNUP_CARD_THEMES = [
-      { key: 'midnight', label: 'Midnight', swatch: '#2563eb' },
-      { key: 'gold', label: 'Gold', swatch: '#d4af37' },
-      { key: 'forest', label: 'Forest', swatch: '#10b981' },
-      { key: 'crimson', label: 'Crimson', swatch: '#dc2626' },
-      { key: 'copper', label: 'Copper', swatch: '#ea580c' },
-      { key: 'light', label: 'Light', swatch: '#f8fafc' }
-    ];
-    let selectedSignupTheme = 'midnight';
+    const baseToggleEl = document.getElementById('signup-base-toggle');
+    const cardBaseHiddenEl = document.getElementById('f-card-base');
+    const primaryColorInput = document.getElementById('f-primary-color');
+    const secondaryColorInput = document.getElementById('f-secondary-color');
+    const primaryHexLabel = document.getElementById('primary-color-hex');
+    const secondaryHexLabel = document.getElementById('secondary-color-hex');
+    let selectedCardBase = 'dark';
 
-    function renderSignupThemePicker() {
-      const pickerEl = document.getElementById('signup-theme-picker');
-      const labelEl = document.getElementById('signup-theme-label');
-      const hiddenEl = document.getElementById('f-card-theme');
-      if (!pickerEl) return;
+    function lightenPreviewHex(hex, amount = 0.28) {
+      const clean = /^#[0-9a-f]{6}$/i.test(hex || '') ? hex : '#3f6e4f';
+      const num = parseInt(clean.slice(1), 16);
+      const r = Math.min(255, Math.round(((num >> 16) & 255) + (255 - ((num >> 16) & 255)) * amount));
+      const g = Math.min(255, Math.round(((num >> 8) & 255) + (255 - ((num >> 8) & 255)) * amount));
+      const b = Math.min(255, Math.round((num & 255) + (255 - (num & 255)) * amount));
+      return `#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`;
+    }
 
-      const activeMeta = SIGNUP_CARD_THEMES.find(t => t.key === selectedSignupTheme) || SIGNUP_CARD_THEMES[0];
-      if (labelEl) labelEl.textContent = activeMeta.label;
-      if (hiddenEl) hiddenEl.value = activeMeta.key;
+    function darkenPreviewHex(hex, factor = 0.76) {
+      const clean = /^#[0-9a-f]{6}$/i.test(hex || '') ? hex : '#3f6e4f';
+      const num = parseInt(clean.slice(1), 16);
+      const r = Math.max(0, Math.round(((num >> 16) & 255) * factor));
+      const g = Math.max(0, Math.round(((num >> 8) & 255) * factor));
+      const b = Math.max(0, Math.round((num & 255) * factor));
+      return `#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`;
+    }
 
-      pickerEl.innerHTML = '';
-      SIGNUP_CARD_THEMES.forEach((theme) => {
-        const isActive = theme.key === selectedSignupTheme;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.setAttribute('role', 'radio');
-        btn.setAttribute('aria-checked', String(isActive));
-        btn.setAttribute('aria-label', `${theme.label} card theme`);
-        btn.title = theme.label;
-        btn.style.backgroundColor = theme.swatch;
-        btn.className = isActive
-          ? 'w-7 h-7 rounded-full border-2 border-white ring-2 ring-brand-blue ring-offset-2 ring-offset-[#f7f8f7] scale-110 transition-all shadow-md'
-          : 'w-6 h-6 rounded-full border border-[#141715]/25 hover:border-[#141715]/60 hover:scale-105 transition-all opacity-90 hover:opacity-100';
-        btn.addEventListener('click', () => {
-          selectedSignupTheme = theme.key;
-          renderSignupThemePicker();
+    function getPreviewButtonText(hex) {
+      const clean = /^#[0-9a-f]{6}$/i.test(hex || '') ? hex : '#3f6e4f';
+      const num = parseInt(clean.slice(1), 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return ((0.299 * r + 0.587 * g + 0.114 * b) / 255) > 0.62 ? '#111827' : '#ffffff';
+    }
+
+    function updateSignupCardPreview() {
+      const primary = (primaryColorInput && primaryColorInput.value) || '#3f6e4f';
+      const secondary = (secondaryColorInput && secondaryColorInput.value) || '#b8862d';
+      const isDark = selectedCardBase === 'dark';
+
+      if (cardBaseHiddenEl) cardBaseHiddenEl.value = selectedCardBase;
+      if (primaryHexLabel) primaryHexLabel.textContent = primary.toUpperCase();
+      if (secondaryHexLabel) secondaryHexLabel.textContent = secondary.toUpperCase();
+
+      if (baseToggleEl) {
+        baseToggleEl.querySelectorAll('button[data-card-base]').forEach((btn) => {
+          const active = btn.getAttribute('data-card-base') === selectedCardBase;
+          btn.setAttribute('aria-checked', String(active));
+          btn.className = active
+            ? (selectedCardBase === 'dark'
+                ? 'flex-1 py-2 px-3 rounded-lg text-xs font-extrabold bg-[#181a19] text-white transition-all'
+                : 'flex-1 py-2 px-3 rounded-lg text-xs font-extrabold bg-[#f3f4f3] text-[#141715] border border-[#d6dad8] transition-all')
+            : 'flex-1 py-2 px-3 rounded-lg text-xs font-bold text-[#4b524e] hover:text-[#141715] transition-all';
         });
-        pickerEl.appendChild(btn);
+      }
+
+      const cardEl = document.getElementById('signup-card-preview');
+      const innerBorderEl = document.getElementById('preview-inner-border');
+      const barEl = document.getElementById('preview-accent-bar');
+      const pillEl = document.getElementById('preview-verified-pill');
+      const dotEl = document.getElementById('preview-dot');
+      const nameEl = document.getElementById('preview-biz-name');
+      const catEl = document.getElementById('preview-biz-category');
+      const ruleEl = document.getElementById('preview-rule');
+      const phoneEl = document.getElementById('preview-biz-phone');
+      const cityEl = document.getElementById('preview-biz-city');
+      const btnEl = document.getElementById('preview-action-btn');
+      const captionEl = document.getElementById('preview-qr-caption');
+      if (!cardEl) return;
+
+      if (isDark) {
+        cardEl.style.background = 'linear-gradient(135deg, #1a1f24 0%, #13171b 55%, #0e1114 100%)';
+        cardEl.style.border = '1px solid rgba(255,255,255,0.12)';
+        if (innerBorderEl) innerBorderEl.style.borderColor = 'rgba(255,255,255,0.09)';
+        if (pillEl) {
+          pillEl.style.backgroundColor = 'rgba(255,255,255,0.08)';
+          pillEl.style.borderColor = 'rgba(255,255,255,0.16)';
+          pillEl.style.color = '#e5e7eb';
+        }
+        if (nameEl) nameEl.style.color = getPreviewButtonText(primary) === '#111827' ? primary : lightenPreviewHex(primary, 0.25);
+        if (catEl) catEl.style.color = getPreviewButtonText(secondary) === '#111827' ? secondary : lightenPreviewHex(secondary, 0.26);
+        if (phoneEl) phoneEl.style.color = '#ffffff';
+        if (cityEl) cityEl.style.color = '#cbd5e1';
+        if (captionEl) captionEl.style.color = '#9ca3af';
+      } else {
+        cardEl.style.background = '#ffffff';
+        cardEl.style.border = '1px solid #d6dad8';
+        if (innerBorderEl) innerBorderEl.style.borderColor = 'rgba(15,23,42,0.08)';
+        if (pillEl) {
+          pillEl.style.backgroundColor = '#f3f4f3';
+          pillEl.style.borderColor = 'rgba(15,23,42,0.12)';
+          pillEl.style.color = '#1f2937';
+        }
+        if (nameEl) nameEl.style.color = darkenPreviewHex(primary, 0.72);
+        if (catEl) catEl.style.color = darkenPreviewHex(secondary, 0.76);
+        if (phoneEl) phoneEl.style.color = '#111827';
+        if (cityEl) cityEl.style.color = '#4b524e';
+        if (captionEl) captionEl.style.color = '#4b524e';
+      }
+
+      if (barEl) barEl.style.background = `linear-gradient(180deg, ${primary} 0%, ${secondary} 100%)`;
+      if (dotEl) dotEl.style.backgroundColor = primary;
+      if (ruleEl) ruleEl.style.background = `linear-gradient(90deg, ${primary} 0%, ${secondary} 100%)`;
+      if (btnEl) {
+        btnEl.style.backgroundColor = primary;
+        btnEl.style.color = getPreviewButtonText(primary);
+      }
+
+      const rawName = (document.getElementById('f-name')?.value || '').trim();
+      const rawCat = (document.getElementById('f-trade')?.value || '').trim();
+      const rawPhone = (document.getElementById('f-phone')?.value || '').trim();
+      const rawCity = (document.getElementById('f-city')?.value || '').trim();
+
+      if (nameEl) nameEl.textContent = (rawName || 'Your Business Name').toUpperCase();
+      if (catEl) catEl.textContent = (rawCat || 'Painting').toUpperCase();
+      if (phoneEl) phoneEl.textContent = rawPhone || '(262) 555-0144';
+      if (cityEl) cityEl.textContent = rawCity || 'Washington County, WI';
+    }
+
+    if (baseToggleEl) {
+      baseToggleEl.querySelectorAll('button[data-card-base]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedCardBase = btn.getAttribute('data-card-base') === 'light' ? 'light' : 'dark';
+          updateSignupCardPreview();
+        });
       });
     }
-    renderSignupThemePicker();
+    if (primaryColorInput) primaryColorInput.addEventListener('input', updateSignupCardPreview);
+    if (secondaryColorInput) secondaryColorInput.addEventListener('input', updateSignupCardPreview);
+    ['f-name', 'f-trade', 'f-phone', 'f-city', 'f-directory-type'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', updateSignupCardPreview);
+        el.addEventListener('change', updateSignupCardPreview);
+      }
+    });
+    updateSignupCardPreview();
 
     // Giveaway / Directory submission form (email-only via Formspree; no Firestore write)
     document.getElementById('giveaway-form').addEventListener('submit', async (e) => {
@@ -769,9 +926,9 @@
       const website = document.getElementById('f-website').value.trim();
       const bio = document.getElementById('f-tagline').value.trim();
       const referredBy = document.getElementById('f-referred-by').value.trim();
-      const cardThemeKey = document.getElementById('f-card-theme')?.value || selectedSignupTheme || 'midnight';
-      const cardThemeMeta = SIGNUP_CARD_THEMES.find(t => t.key === cardThemeKey);
-      const cardThemeLabel = cardThemeMeta ? cardThemeMeta.label : cardThemeKey;
+      const cardBase = (cardBaseHiddenEl && cardBaseHiddenEl.value) === 'light' ? 'light' : 'dark';
+      const primaryColor = ((primaryColorInput && primaryColorInput.value) || '#3f6e4f').toLowerCase();
+      const secondaryColor = ((secondaryColorInput && secondaryColorInput.value) || '#b8862d').toLowerCase();
 
       const slug = String(businessName || '')
         .toLowerCase()
@@ -794,7 +951,9 @@
         website,
         bio,
         referredBy,
-        cardTheme: cardThemeKey,
+        cardBase,
+        primaryColor,
+        secondaryColor,
         status: 'pending',
         isSpotlight: false,
         isHighlighted: false,
@@ -816,7 +975,9 @@
         'Website': website || '(not provided)',
         'Bio': bio || '(not provided)',
         'Who Referred You': referredBy || '(none)',
-        'Card Color Theme': cardThemeLabel,
+        'Card Base': cardBase,
+        'Primary Color': primaryColor,
+        'Secondary Color': secondaryColor,
         admin_import_json: JSON.stringify(adminImportObject, null, 2)
       };
 
@@ -848,8 +1009,10 @@
         if (successBanner) successBanner.classList.remove('hidden');
         e.target.reset();
         populateCategoryOptions('pros');
-        selectedSignupTheme = 'midnight';
-        renderSignupThemePicker();
+        selectedCardBase = 'dark';
+        if (primaryColorInput) primaryColorInput.value = '#3f6e4f';
+        if (secondaryColorInput) secondaryColorInput.value = '#b8862d';
+        updateSignupCardPreview();
         showToast(`${businessName} submitted!`);
       } catch (err) {
         console.error('Formspree listing submission failed:', err);

@@ -1027,6 +1027,8 @@
         cardTheme: String(raw.cardTheme || raw.theme || '').toLowerCase().trim(),
         cardBase: String(raw.cardBase || raw.base || '').toLowerCase().trim(),
         accentColor: String(raw.accentColor || '').trim(),
+        primaryColor: String(raw.primaryColor || '').trim(),
+        secondaryColor: String(raw.secondaryColor || '').trim(),
         promoLine: String(raw.promoLine || '').trim(),
         specialOffer: String(raw.specialOffer || raw.offer || '').trim(),
         facebookUrl: String(raw.facebookUrl || raw.facebook || '').trim(),
@@ -2352,7 +2354,28 @@
 
     function resolveCardBaseKey(baseKey) {
       const normalized = String(baseKey || '').toLowerCase().trim();
-      return normalized === 'black' ? 'black' : 'white';
+      return (normalized === 'dark' || normalized === 'black') ? 'black' : 'white';
+    }
+
+    function lightenHex(hex, amount = 0.28) {
+      const clean = parseSafeHex(hex);
+      if (!clean) return null;
+      const num = parseInt(clean.slice(1), 16);
+      const r = Math.min(255, Math.round(((num >> 16) & 255) + (255 - ((num >> 16) & 255)) * amount));
+      const g = Math.min(255, Math.round(((num >> 8) & 255) + (255 - ((num >> 8) & 255)) * amount));
+      const b = Math.min(255, Math.round((num & 255) + (255 - (num & 255)) * amount));
+      return `#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`;
+    }
+
+    function getContrastTextColor(hex) {
+      const clean = parseSafeHex(hex);
+      if (!clean) return '#ffffff';
+      const num = parseInt(clean.slice(1), 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return luminance > 0.62 ? '#111827' : '#ffffff';
     }
 
     function resolveCardAccentKey(accentKey) {
@@ -2467,10 +2490,10 @@
       });
     }
 
-    // Render crisp 1400x800 (1.75:1) printed-style landscape business card onto #card-canvas
-    // Pure White or deep Matte Black base with bold accent color bar + accents strictly on top
+    // Render crisp 1400x800 (1.75:1) Krueger OS-style landscape business card onto #card-canvas
+    // Supports dark slate/charcoal or clean white base with bold left vertical 2-color accent bar & inner hairline border
     // Used identically by both the on-screen card modal preview and PNG export (Save / Share)
-    function renderBusinessCardCanvas(pro, accentKey = activeCardTheme, baseKey = activeCardBase) {
+    function renderBusinessCardCanvas(pro, accentKey = activeCardTheme, baseKey = activeCardBase, secondaryOverride = '') {
       const canvas = document.getElementById('card-canvas');
       if (!canvas) return null;
       const ctx = canvas.getContext('2d');
@@ -2479,37 +2502,70 @@
       if (canvas.width !== W) canvas.width = W;
       if (canvas.height !== H) canvas.height = H;
 
-      const resolvedBaseKey = resolveCardBaseKey(baseKey);
+      const isPaidOrTrial = Boolean(pro && (pro.isSample === true || pro.status === 'spotlight' || pro.status === 'featured' || pro.status === 'trial'));
+      const effectiveBaseInput = isPaidOrTrial ? baseKey : 'light';
+      const resolvedBaseKey = resolveCardBaseKey(effectiveBaseInput);
       const b = CARD_BASES[resolvedBaseKey];
-      const a = resolveCardAccentSpec(accentKey);
-      const accentText = resolvedBaseKey === 'white' ? a.textOnWhite : a.textOnBlack;
       const isWhite = resolvedBaseKey === 'white';
+
+      const primaryInput = isPaidOrTrial
+        ? (pro.primaryColor || accentKey || pro.accentColor || pro.cardTheme || '#3f6e4f')
+        : '#3f6e4f';
+      const a = resolveCardAccentSpec(primaryInput);
+
+      const rawSecondary = secondaryOverride || (isPaidOrTrial ? pro.secondaryColor : '');
+      const secondaryHex = parseSafeHex(rawSecondary) || a.color;
+      const accentText = isWhite ? a.textOnWhite : (parseSafeHex(a.color) && getContrastTextColor(a.color) === '#111827' ? a.color : (lightenHex(a.color, 0.25) || a.textOnBlack));
+      const secondaryText = isWhite ? (darkenHex(secondaryHex, 0.78) || secondaryHex) : (parseSafeHex(secondaryHex) && getContrastTextColor(secondaryHex) === '#111827' ? secondaryHex : (lightenHex(secondaryHex, 0.26) || secondaryHex));
+      const titleColor = isWhite
+        ? (isPaidOrTrial && parseSafeHex(pro.primaryColor) ? (darkenHex(a.color, 0.72) || '#111827') : '#111827')
+        : (isPaidOrTrial && (parseSafeHex(pro.primaryColor) || parseSafeHex(accentKey)) ? accentText : '#ffffff');
 
       // Sync modal preview frame with selected base
       const canvasWrap = document.getElementById('card-canvas-wrap');
       if (canvasWrap) {
-        canvasWrap.style.backgroundColor = b.wrapBg;
-        canvasWrap.style.borderColor = b.wrapBorder;
+        canvasWrap.style.backgroundColor = isWhite ? '#f3f4f3' : '#121619';
+        canvasWrap.style.borderColor = isWhite ? '#d6dad8' : 'rgba(255,255,255,0.16)';
       }
 
       ctx.clearRect(0, 0, W, H);
 
-      // Pure crisp White or deep matte Black base (no full-card color wash/tint)
-      ctx.fillStyle = b.bg;
-      ctx.fillRect(0, 0, W, H);
+      // Base surface: sleek dark slate/charcoal gradient OR clean crisp white
+      if (isWhite) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#1a1f24');
+        bgGrad.addColorStop(0.5, '#13171b');
+        bgGrad.addColorStop(1, '#0e1114');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+      }
 
-      // Subtle outer hairline border around card
-      ctx.strokeStyle = b.outerBorder;
+      // Outer border
+      ctx.strokeStyle = isWhite ? 'rgba(15, 23, 42, 0.14)' : 'rgba(255, 255, 255, 0.12)';
       ctx.lineWidth = 2;
       ctx.strokeRect(1, 1, W - 2, H - 2);
 
-      // Bold solid accent bar across the bottom edge of the card
-      const barH = 26;
-      ctx.fillStyle = a.color;
-      ctx.fillRect(0, H - barH, W, barH);
+      // Subtle inner hairline border (Krueger OS card aesthetic)
+      drawRoundedRect(ctx, 26, 26, W - 52, H - 52, 24);
+      ctx.strokeStyle = isWhite ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.09)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
 
+      // Bold left vertical 2-color accent bar
+      const barW = 22;
+      const barGrad = ctx.createLinearGradient(0, 26, 0, H - 26);
+      barGrad.addColorStop(0, a.color);
+      barGrad.addColorStop(1, secondaryHex);
+      drawRoundedRect(ctx, 26, 26, barW, H - 52, 11);
+      ctx.fillStyle = barGrad;
+      ctx.fill();
+
+      const barH = 26; // bottom breathing room constant
       // Layout constants
-      const padX = 76;
+      const padX = 82;
       const topBarY = 58;
       const topBarH = 48;
 
@@ -2661,25 +2717,28 @@
       const totalLeftH = nameBlockH + subtitleGap + subtitleH + ruleGap + ruleH + contactGap + contactBlockH + tagsGap + tagsBlockH;
       let cursorY = Math.max(bodyTopY + Math.round(nameFontSize * 0.85), Math.round(bodyCenterY - totalLeftH / 2) + Math.round(nameFontSize * 0.85));
 
-      // Business Name headline
-      ctx.fillStyle = b.nameColor;
+      // Business Name headline (colored primary accent on dark card, crisp contrast on white)
+      ctx.fillStyle = titleColor;
       ctx.font = `900 ${nameFontSize}px Inter, system-ui, sans-serif`;
       nameLines.forEach((line, idx) => {
         ctx.fillText(line, leftX, cursorY);
         if (idx < nameLines.length - 1) cursorY += nameLineHeight;
       });
 
-      // Accent-colored Trade subtitle directly beneath name
+      // Secondary accent-colored Trade subtitle directly beneath name
       cursorY += Math.round(nameFontSize * 0.14) + subtitleGap + 26;
-      ctx.fillStyle = accentText;
+      ctx.fillStyle = secondaryText;
       ctx.font = '800 28px Inter, system-ui, sans-serif';
       const fittedTrade = wrapCanvasText(ctx, tradeSubtitle, leftMaxW, 1)[0] || tradeSubtitle;
       ctx.fillText(fittedTrade, leftX, cursorY);
 
-      // Short bold accent divider rule
+      // Short bold 2-color accent divider rule
       cursorY += ruleGap;
-      drawRoundedRect(ctx, leftX, cursorY, 88, ruleH, 3);
-      ctx.fillStyle = a.color;
+      const ruleGrad = ctx.createLinearGradient(leftX, cursorY, leftX + 104, cursorY);
+      ruleGrad.addColorStop(0, a.color);
+      ruleGrad.addColorStop(1, secondaryHex);
+      drawRoundedRect(ctx, leftX, cursorY, 104, ruleH, 3);
+      ctx.fillStyle = ruleGrad;
       ctx.fill();
 
       // Contact rows (large Phone with accent label, clean Web, Addr, Area, Hours)
@@ -2817,14 +2876,28 @@
       showToast('Card PNG saved — ready to share!');
     }
 
-    // Open Digital Business Card Modal (gated to paid featured & spotlight tiers, or explicit sample preview)
+    // Open Digital Business Card Modal (gated to paid featured, spotlight & trial tiers, or explicit sample preview)
     function openCardModal(pro) {
       const isSamplePreview = Boolean(pro && pro.isSample === true);
-      if (!pro || (!isSamplePreview && pro.status !== 'spotlight' && pro.status !== 'featured')) return;
+      const isPaidOrTrial = isSamplePreview || (pro && (pro.status === 'spotlight' || pro.status === 'featured' || pro.status === 'trial'));
+      if (!pro || !isPaidOrTrial) return;
       activeCardPro = pro;
-      activeCardBase = resolveCardBaseKey(pro.cardBase);
-      const savedAccent = pro.accentColor || pro.cardTheme || '';
-      activeCardTheme = isSamplePreview ? resolveCardAccentKey(savedAccent) : (savedAccent || 'blue');
+      activeCardBase = isPaidOrTrial ? resolveCardBaseKey(pro.cardBase) : 'white';
+      const savedPrimary = isPaidOrTrial ? (pro.primaryColor || pro.accentColor || pro.cardTheme || '') : '#3f6e4f';
+      activeCardTheme = isSamplePreview ? resolveCardAccentKey(savedPrimary) : (savedPrimary || '#3f6e4f');
+
+      // Match modal primary action button (#btn-share-card-image) to card's primaryColor on trial/paid listings
+      const shareCardBtn = document.getElementById('btn-share-card-image');
+      if (shareCardBtn) {
+        const btnHex = isPaidOrTrial ? (parseSafeHex(pro.primaryColor) || parseSafeHex(pro.accentColor)) : null;
+        if (btnHex) {
+          shareCardBtn.style.backgroundColor = btnHex;
+          shareCardBtn.style.color = getContrastTextColor(btnHex);
+        } else {
+          shareCardBtn.style.backgroundColor = '';
+          shareCardBtn.style.color = '';
+        }
+      }
 
       // Show interactive Base & Accent pickers ONLY in sample preview mode; hide on live public cards
       const styleControlsEl = document.getElementById('card-style-controls');
@@ -2928,7 +3001,6 @@
       const readReviewsLink = document.getElementById('card-read-reviews');
       const reviewMeta = formatReviewMeta(pro);
       const safeReviewsUrl = safeHttpUrl(pro.reviewsUrl);
-      const isPaidOrTrial = isSamplePreview || pro.status === 'spotlight' || pro.status === 'featured' || pro.status === 'trial';
       const showOffer = Boolean(isPaidOrTrial && pro.specialOffer);
 
       if (reviewsRow && ratingWrap && readReviewsLink) {
