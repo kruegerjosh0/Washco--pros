@@ -23,6 +23,7 @@
               blueHover: 'rgb(var(--brand-blue-hover-rgb) / <alpha-value>)',
               sky: 'rgb(var(--brand-sky-rgb) / <alpha-value>)',
               emerald: 'rgb(var(--brand-emerald-rgb) / <alpha-value>)',
+              brass: 'rgb(var(--brand-brass-rgb) / <alpha-value>)',
               dark: 'rgb(var(--brand-dark-rgb) / <alpha-value>)',
               surface: 'rgb(var(--brand-surface-rgb) / <alpha-value>)',
               card: 'rgb(var(--brand-card-rgb) / <alpha-value>)',
@@ -35,22 +36,24 @@
   </script>
   <style>
     :root {
-      --brand-blue: #2563eb;
-      --brand-blue-rgb: 37 99 235;
-      --brand-blue-hover: #1d4ed8;
-      --brand-blue-hover-rgb: 29 78 216;
-      --brand-sky: #38bdf8;
-      --brand-sky-rgb: 56 189 248;
-      --brand-emerald: #10b981;
-      --brand-emerald-rgb: 16 185 129;
-      --brand-dark: #0c0e11;
-      --brand-dark-rgb: 12 14 17;
-      --brand-surface: #111418;
-      --brand-surface-rgb: 17 20 24;
-      --brand-card: #15181d;
-      --brand-card-rgb: 21 24 29;
-      --brand-border: #262a33;
-      --brand-border-rgb: 38 42 51;
+      --brand-blue: #4a7c59;
+      --brand-blue-rgb: 74 124 89;
+      --brand-blue-hover: #5b916b;
+      --brand-blue-hover-rgb: 91 145 107;
+      --brand-sky: #7fb08d;
+      --brand-sky-rgb: 127 176 141;
+      --brand-emerald: #5e946e;
+      --brand-emerald-rgb: 94 148 110;
+      --brand-brass: #c99a4a;
+      --brand-brass-rgb: 201 154 74;
+      --brand-dark: #171a18;
+      --brand-dark-rgb: 23 26 24;
+      --brand-surface: #1c201d;
+      --brand-surface-rgb: 28 32 29;
+      --brand-card: #1f2421;
+      --brand-card-rgb: 31 36 33;
+      --brand-border: #2f3632;
+      --brand-border-rgb: 47 54 50;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -103,10 +106,10 @@
     }
   </style>
 </head>
-<body class="bg-brand-dark text-[#f3f4f6] font-sans antialiased selection:bg-brand-blue selection:text-white min-h-screen flex flex-col">
+<body class="bg-brand-dark text-[#f0f2ef] font-sans antialiased selection:bg-brand-blue selection:text-white min-h-screen flex flex-col">
 
   <!-- ===================== TOP NAVIGATION BAR ===================== -->
-  <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border/80">
+  <header class="sticky top-0 z-40 bg-brand-card/95 backdrop-blur-md border-b border-brand-border/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="/" class="flex items-center gap-2.5 group shrink-0">
         <span class="w-9 h-9 rounded-xl bg-brand-blue text-white font-black text-lg flex items-center justify-center shadow-sm shadow-black/30 group-hover:scale-105 transition-transform">
@@ -114,7 +117,7 @@
         </span>
         <div class="flex flex-col leading-tight">
           <span class="font-extrabold text-white tracking-tight text-base sm:text-lg">WashCo <span class="text-brand-sky">Pros</span></span>
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#9ca3af] hidden sm:block">Washington County, WI</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#a3aba5] hidden sm:block">Washington County, WI</span>
         </div>
       </a>
 
@@ -133,7 +136,7 @@
           <a href="for-pros.html#giveaway" class="text-sm font-semibold text-[#d1d5db] hover:text-white px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
             Free 3-Mo Spot
           </a>
-          <a href="index.html?previewSample=1" class="text-sm font-semibold text-brand-sky hover:text-sky-300 px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
+          <a href="index.html?previewSample=1" class="text-sm font-semibold text-brand-sky hover:text-[#9cc7a8] px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
             Sample Card
           </a>
         </nav>
@@ -169,7 +172,7 @@
         </a>
         <a href="for-pros.html#giveaway" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-[#e5e7eb] hover:bg-white/[0.06] hover:text-white transition-colors">
           <span>Win a Free 3-Month Spot</span>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/35 text-emerald-300">Free</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/35 text-[#8fc19e]">Free</span>
         </a>
         <a href="index.html?previewSample=1" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold text-brand-sky hover:bg-white/[0.06] transition-colors">
           <span>Preview Sample Card</span>
@@ -203,11 +206,11 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">Local Business List</h2>
-          <p class="text-sm text-[#9ca3af] mt-1">Filter by trade or search by business name or city.</p>
+          <p class="text-sm text-[#a3aba5] mt-1">Filter by trade or search by business name or city.</p>
         </div>
 
         <div class="relative w-full md:w-80">
-          <svg class="w-4 h-4 text-[#9ca3af] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-[#a3aba5] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
           </svg>
           <input
@@ -223,7 +226,7 @@
       <div id="filter-pills" class="flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth overscroll-x-contain pb-2 mb-6"></div>
 
       <!-- Results Count -->
-      <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#9ca3af] mb-3">
+      <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#a3aba5] mb-3">
         <span id="results-label">Showing all trades</span>
         <span id="results-count" class="text-brand-sky">0 Listings</span>
       </div>
@@ -235,7 +238,7 @@
 
       <!-- Compact Directory Table / List -->
       <div id="directory-container" class="hidden rounded-2xl bg-brand-surface border border-brand-border overflow-hidden">
-        <div class="hidden sm:grid sm:grid-cols-12 gap-4 px-5 py-3 bg-brand-card border-b border-brand-border text-[11px] font-bold uppercase tracking-wider text-[#9ca3af]">
+        <div class="hidden sm:grid sm:grid-cols-12 gap-4 px-5 py-3 bg-brand-card border-b border-brand-border text-[11px] font-bold uppercase tracking-wider text-[#a3aba5]">
           <div class="col-span-4">Business Name</div>
           <div class="col-span-3">Trade</div>
           <div class="col-span-3">City</div>
@@ -247,7 +250,7 @@
       <!-- Empty State -->
       <div id="empty-state" class="hidden text-center py-16 px-4 rounded-2xl bg-brand-surface border border-dashed border-brand-border">
         <p class="text-lg font-bold text-white mb-1">No local businesses match that filter.</p>
-        <p class="text-sm text-[#9ca3af] mb-5">Try clearing your search or switching back to All trades.</p>
+        <p class="text-sm text-[#a3aba5] mb-5">Try clearing your search or switching back to All trades.</p>
         <button id="btn-reset-filters" type="button" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-sm transition-colors">
           Reset Filters
         </button>
@@ -257,13 +260,13 @@
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="border-t border-brand-border bg-brand-dark py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9ca3af]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a3aba5]">
       <div class="flex items-center gap-2">
         <span class="w-6 h-6 rounded-lg bg-brand-blue text-white font-black text-xs flex items-center justify-center">W</span>
         <span>Built for <strong class="text-[#e5e7eb]">Washington County, WI</strong> &bull; No Lead Selling &bull; No Spam</span>
       </div>
       <div class="flex items-center gap-4">
-        <a href="/" class="text-[#9ca3af] hover:text-brand-sky font-semibold transition-colors">
+        <a href="/" class="text-[#a3aba5] hover:text-brand-sky font-semibold transition-colors">
           Back to WashCo Pros Home
         </a>
       </div>
@@ -431,14 +434,14 @@
         : `<span class="text-xs text-[#6b7280]">—</span>`;
 
       const spotlightBadge = pro.status === 'spotlight'
-        ? `<span class="inline-flex items-center shrink-0 ml-1.5 px-1.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/45 text-amber-300 text-[10px] font-black uppercase tracking-wider align-middle">★ Spotlight</span>`
+        ? `<span class="inline-flex items-center shrink-0 ml-1.5 px-1.5 py-0.5 rounded-full bg-brand-brass/15 border border-brand-brass/45 text-[#d9b26f] text-[10px] font-black uppercase tracking-wider align-middle">★ Spotlight</span>`
         : '';
 
       li.innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 sm:items-center">
           <div class="sm:col-span-4 font-bold text-white text-sm sm:text-[15px] leading-snug">${pro.businessName}${spotlightBadge}</div>
           <div class="sm:col-span-3 text-xs sm:text-sm text-[#d1d5db]">${pro.trade}</div>
-          <div class="sm:col-span-3 text-xs sm:text-sm text-[#9ca3af]">${pro.city}</div>
+          <div class="sm:col-span-3 text-xs sm:text-sm text-[#a3aba5]">${pro.city}</div>
           <div class="sm:col-span-2 sm:text-right mt-1 sm:mt-0">${phoneHtml}</div>
         </div>
       `;

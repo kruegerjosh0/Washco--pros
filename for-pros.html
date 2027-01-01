@@ -23,6 +23,7 @@
               blueHover: 'rgb(var(--brand-blue-hover-rgb) / <alpha-value>)',
               sky: 'rgb(var(--brand-sky-rgb) / <alpha-value>)',
               emerald: 'rgb(var(--brand-emerald-rgb) / <alpha-value>)',
+              brass: 'rgb(var(--brand-brass-rgb) / <alpha-value>)',
               dark: 'rgb(var(--brand-dark-rgb) / <alpha-value>)',
               surface: 'rgb(var(--brand-surface-rgb) / <alpha-value>)',
               card: 'rgb(var(--brand-card-rgb) / <alpha-value>)',
@@ -35,22 +36,24 @@
   </script>
   <style>
     :root {
-      --brand-blue: #2563eb;
-      --brand-blue-rgb: 37 99 235;
-      --brand-blue-hover: #1d4ed8;
-      --brand-blue-hover-rgb: 29 78 216;
-      --brand-sky: #38bdf8;
-      --brand-sky-rgb: 56 189 248;
-      --brand-emerald: #10b981;
-      --brand-emerald-rgb: 16 185 129;
-      --brand-dark: #0c0e11;
-      --brand-dark-rgb: 12 14 17;
-      --brand-surface: #111418;
-      --brand-surface-rgb: 17 20 24;
-      --brand-card: #15181d;
-      --brand-card-rgb: 21 24 29;
-      --brand-border: #262a33;
-      --brand-border-rgb: 38 42 51;
+      --brand-blue: #4a7c59;
+      --brand-blue-rgb: 74 124 89;
+      --brand-blue-hover: #5b916b;
+      --brand-blue-hover-rgb: 91 145 107;
+      --brand-sky: #7fb08d;
+      --brand-sky-rgb: 127 176 141;
+      --brand-emerald: #5e946e;
+      --brand-emerald-rgb: 94 148 110;
+      --brand-brass: #c99a4a;
+      --brand-brass-rgb: 201 154 74;
+      --brand-dark: #171a18;
+      --brand-dark-rgb: 23 26 24;
+      --brand-surface: #1c201d;
+      --brand-surface-rgb: 28 32 29;
+      --brand-card: #1f2421;
+      --brand-card-rgb: 31 36 33;
+      --brand-border: #2f3632;
+      --brand-border-rgb: 47 54 50;
     }
     .spotlight-glow {
       box-shadow: 0 0 0 1px rgb(var(--brand-emerald-rgb) / 0.32), 0 20px 44px -20px rgba(0, 0, 0, 0.65);
@@ -99,10 +102,10 @@
     }
   </style>
 </head>
-<body class="bg-brand-dark text-[#f3f4f6] font-sans antialiased selection:bg-brand-blue selection:text-white min-h-screen flex flex-col">
+<body class="bg-brand-dark text-[#f0f2ef] font-sans antialiased selection:bg-brand-blue selection:text-white min-h-screen flex flex-col">
 
   <!-- ===================== TOP NAVIGATION BAR ===================== -->
-  <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border/80">
+  <header class="sticky top-0 z-40 bg-brand-card/95 backdrop-blur-md border-b border-brand-border/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand Logo -->
       <a href="/" class="flex items-center gap-2.5 group shrink-0">
@@ -111,7 +114,7 @@
         </span>
         <div class="flex flex-col leading-tight">
           <span class="font-extrabold text-white tracking-tight text-base sm:text-lg">WashCo <span class="text-brand-sky">Pros</span></span>
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#9ca3af] hidden sm:block">Washington County, WI</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#a3aba5] hidden sm:block">Washington County, WI</span>
         </div>
       </a>
 
@@ -131,7 +134,7 @@
           <a href="#giveaway" class="text-sm font-semibold text-[#d1d5db] hover:text-white px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
             Free 3-Mo Spot
           </a>
-          <a href="index.html?previewSample=1" class="text-sm font-semibold text-brand-sky hover:text-sky-300 px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
+          <a href="index.html?previewSample=1" class="text-sm font-semibold text-brand-sky hover:text-[#9cc7a8] px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
             Sample Card
           </a>
         </nav>
@@ -167,7 +170,7 @@
         </a>
         <a href="for-pros.html#giveaway" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-[#e5e7eb] hover:bg-white/[0.06] hover:text-white transition-colors">
           <span>Win a Free 3-Month Spot</span>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/35 text-emerald-300">Free</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/35 text-[#8fc19e]">Free</span>
         </a>
         <a href="index.html?previewSample=1" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold text-brand-sky hover:bg-white/[0.06] transition-colors">
           <span>Preview Sample Card</span>
@@ -204,15 +207,15 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-brand-surface border border-brand-border text-[#d1d5db] text-[11px] font-black uppercase tracking-wider">
                   Free Forever
                 </span>
-                <span class="text-xs font-semibold text-[#9ca3af]">No card required</span>
+                <span class="text-xs font-semibold text-[#a3aba5]">No card required</span>
               </div>
 
               <h2 class="text-xl sm:text-2xl font-black text-white mb-2">Free Listing</h2>
               <div class="flex items-baseline gap-2 mb-1">
                 <span class="text-3xl sm:text-4xl font-black text-white">$0</span>
-                <span class="text-sm font-semibold text-[#9ca3af]">/forever</span>
+                <span class="text-sm font-semibold text-[#a3aba5]">/forever</span>
               </div>
-              <p class="text-xs font-semibold text-emerald-300 mb-6">
+              <p class="text-xs font-semibold text-[#8fc19e] mb-6">
                 Includes Free 3-Month Featured drawing entry
               </p>
 
@@ -244,16 +247,16 @@
 
             <div class="relative z-10">
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="px-2.5 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[11px] font-black uppercase tracking-wider">
+                <span class="px-2.5 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-[#8fc19e] text-[11px] font-black uppercase tracking-wider">
                   ★ Popular
                 </span>
-                <span class="text-xs font-semibold text-[#9ca3af]">Limited spots</span>
+                <span class="text-xs font-semibold text-[#a3aba5]">Limited spots</span>
               </div>
 
               <h2 class="text-xl sm:text-2xl font-black text-white mb-2">Trade Featured</h2>
               <div class="flex items-baseline gap-2 mb-1">
                 <span class="text-3xl sm:text-4xl font-black text-white">$7.99</span>
-                <span class="text-sm font-semibold text-[#9ca3af]">/month</span>
+                <span class="text-sm font-semibold text-[#a3aba5]">/month</span>
               </div>
               <p class="text-xs font-semibold text-brand-sky mb-6">
                 Cancel anytime &bull; Direct contact only
@@ -290,47 +293,47 @@
           </div>
 
           <!-- Tier 3: Homepage Spotlight Banner ($12.99/mo) -->
-          <div class="rounded-3xl bg-gradient-to-br from-brand-card via-brand-card to-[#1c1810] border border-amber-400/50 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
-            <div class="pointer-events-none absolute -right-14 -top-14 w-44 h-44 bg-amber-400/[0.06] blur-[65px] rounded-full"></div>
+          <div class="rounded-3xl bg-gradient-to-br from-brand-card via-brand-card to-[#22201b] border border-brand-brass/50 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+            <div class="pointer-events-none absolute -right-14 -top-14 w-44 h-44 bg-brand-brass/[0.06] blur-[65px] rounded-full"></div>
 
             <div class="relative z-10">
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/45 text-amber-300 text-[11px] font-black uppercase tracking-wider">
+                <span class="px-2.5 py-0.5 rounded-full bg-brand-brass/15 border border-brand-brass/45 text-[#d9b26f] text-[11px] font-black uppercase tracking-wider">
                   ★ Top Exposure
                 </span>
-                <span class="text-xs font-semibold text-amber-300/90">Limited availability</span>
+                <span class="text-xs font-semibold text-[#d9b26f]/90">Limited availability</span>
               </div>
 
               <h2 class="text-xl sm:text-2xl font-black text-white mb-2">Homepage Spotlight Banner</h2>
               <div class="flex items-baseline gap-2 mb-1">
                 <span class="text-3xl sm:text-4xl font-black text-white">$12.99</span>
-                <span class="text-sm font-semibold text-[#9ca3af]">/month</span>
+                <span class="text-sm font-semibold text-[#a3aba5]">/month</span>
               </div>
-              <p class="text-xs font-semibold text-amber-300 mb-6">
+              <p class="text-xs font-semibold text-[#d9b26f] mb-6">
                 Founding rate &bull; Cancel anytime
               </p>
 
               <ul class="space-y-3 text-sm text-[#e5e7eb] mb-8">
                 <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <svg class="w-5 h-5 text-brand-brass shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span><strong class="text-white">Includes both the main homepage banner and Trade Featured placement</strong></span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <svg class="w-5 h-5 text-brand-brass shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span><strong class="text-white">Gold ★ Spotlight badge</strong> across the directory and your digital card</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <svg class="w-5 h-5 text-brand-brass shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span><strong class="text-white">Free priority website preview</strong> built from your WashCo Pros card (via WashCo Web)</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <svg class="w-5 h-5 text-brand-brass shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span><strong class="text-white">Direct Call, Text &amp; Open Card CTA</strong> above the trade filters</span>
                 </li>
               </ul>
             </div>
 
-            <button id="btn-claim-spotlight" type="button" class="relative z-10 w-full py-3.5 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0c0e11] font-extrabold text-sm shadow-lg shadow-black/35 transition-all flex items-center justify-center gap-2">
+            <button id="btn-claim-spotlight" type="button" class="relative z-10 w-full py-3.5 px-5 rounded-xl bg-brand-brass hover:bg-[#d6aa5e] text-[#171a18] font-extrabold text-sm shadow-lg shadow-black/35 transition-all flex items-center justify-center gap-2">
               <span>Claim Spotlight Banner</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
             </button>
@@ -346,7 +349,7 @@
           <div class="absolute top-0 right-0 w-56 h-56 bg-white/[0.03] blur-[80px] rounded-full pointer-events-none"></div>
 
           <div class="relative z-10">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-emerald/15 border border-brand-emerald/35 text-emerald-300 text-xs font-extrabold uppercase tracking-wider mb-4">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-emerald/15 border border-brand-emerald/35 text-[#8fc19e] text-xs font-extrabold uppercase tracking-wider mb-4">
               Free Listing + Monthly Drawing Entry
             </div>
             <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-3">
@@ -359,7 +362,7 @@
             <!-- Entry Breakdown Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
               <div class="rounded-2xl bg-brand-surface border border-brand-border p-4">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-dark border border-brand-border text-[#f3f4f6] text-[11px] font-black uppercase tracking-wider mb-2">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-dark border border-brand-border text-[#f0f2ef] text-[11px] font-black uppercase tracking-wider mb-2">
                   Base Entry &bull; 1 Entry
                 </div>
                 <p class="text-xs sm:text-sm text-[#d1d5db] leading-relaxed">
@@ -375,7 +378,7 @@
                 </p>
               </div>
               <div class="rounded-2xl bg-brand-surface border border-brand-border p-4">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-emerald-300 text-[11px] font-black uppercase tracking-wider mb-2">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-emerald/15 border border-brand-emerald/40 text-[#8fc19e] text-[11px] font-black uppercase tracking-wider mb-2">
                   Bonus Referral &bull; +3 Entries
                 </div>
                 <p class="text-xs sm:text-sm text-[#d1d5db] leading-relaxed">
@@ -449,7 +452,7 @@
                   Who referred you?
                 </label>
                 <input id="f-referred-by" type="text" placeholder="Name of the local pro who referred you" class="w-full bg-brand-dark border border-brand-border focus:border-brand-emerald rounded-xl px-4 py-3.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors" />
-                <p class="text-xs text-emerald-300/90 mt-1.5">(Optional &mdash; the pro who referred you gets +3 bonus entries)</p>
+                <p class="text-xs text-[#8fc19e]/90 mt-1.5">(Optional &mdash; the pro who referred you gets +3 bonus entries)</p>
               </div>
 
               <!-- Card Color Theme Selector (6 circular swatches) -->
@@ -457,7 +460,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <span class="block text-xs font-bold uppercase tracking-wider text-[#d1d5db]">Card Color Theme</span>
-                    <p class="text-xs text-[#9ca3af] mt-0.5">
+                    <p class="text-xs text-[#a3aba5] mt-0.5">
                       Selected: <strong id="signup-theme-label" class="text-white">Midnight</strong>
                     </p>
                   </div>
@@ -467,7 +470,7 @@
               </div>
 
               <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                <p class="text-xs text-[#9ca3af] leading-relaxed">
+                <p class="text-xs text-[#a3aba5] leading-relaxed">
                   All new submissions are saved as <strong class="text-[#d1d5db]">pending</strong> and manually reviewed before appearing live. No purchase necessary.
                 </p>
                 <button id="btn-submit-entry" type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-sm shadow-lg shadow-black/30 transition-all shrink-0">
@@ -477,12 +480,12 @@
             </form>
 
             <!-- Success Banner (Shown after submission) -->
-            <div id="giveaway-success" class="hidden mt-6 p-5 rounded-2xl bg-emerald-950/50 border border-brand-emerald/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div id="giveaway-success" class="hidden mt-6 p-5 rounded-2xl bg-[#1b2920]/70 border border-brand-emerald/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 class="font-extrabold text-emerald-300 text-base">Listing submitted for review &amp; drawing entry received!</h3>
+                <h3 class="font-extrabold text-[#8fc19e] text-base">Listing submitted for review &amp; drawing entry received!</h3>
                 <p id="giveaway-success-text" class="text-sm text-[#d1d5db] mt-0.5"></p>
               </div>
-              <a href="index.html#directory" class="px-4 py-2.5 rounded-xl bg-brand-emerald hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shrink-0 transition-colors text-center">
+              <a href="index.html#directory" class="px-4 py-2.5 rounded-xl bg-brand-emerald hover:bg-brand-blueHover text-[#171a18] font-extrabold text-xs sm:text-sm shrink-0 transition-colors text-center">
                 Back to Directory ↗
               </a>
             </div>
@@ -496,7 +499,7 @@
               <svg class="w-4 h-4 text-brand-sky shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
               <span class="text-sm font-extrabold text-white">Official Drawing Rules</span>
             </div>
-            <svg class="w-4 h-4 text-[#9ca3af] transition-transform duration-200 group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            <svg class="w-4 h-4 text-[#a3aba5] transition-transform duration-200 group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
           </summary>
           <div class="px-6 pb-5 pt-2 border-t border-brand-border/60 text-xs sm:text-sm text-[#d1d5db] space-y-2.5 leading-relaxed">
             <p><strong class="text-white">No purchase necessary:</strong> Free to enter and free to be listed in the WashCo Pros directory.</p>
@@ -508,7 +511,7 @@
         </details>
 
         <!-- Subtle WashCo Web Preview Note -->
-        <p class="mt-6 text-center text-xs sm:text-sm text-[#9ca3af] leading-relaxed max-w-2xl mx-auto">
+        <p class="mt-6 text-center text-xs sm:text-sm text-[#a3aba5] leading-relaxed max-w-2xl mx-auto">
           Need a full website? Since your info is already on a WashCo Pros card, we can drop it into a free custom mobile preview&mdash;no obligation.
         </p>
       </div>
@@ -517,17 +520,17 @@
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="border-t border-brand-border bg-brand-dark py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9ca3af]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a3aba5]">
       <div class="flex items-center gap-2">
         <span class="w-6 h-6 rounded-lg bg-brand-blue text-white font-black text-xs flex items-center justify-center">W</span>
         <span>Built for <strong class="text-[#e5e7eb]">Washington County, WI</strong> &bull; No Lead Selling &bull; No Spam</span>
       </div>
       <div class="flex items-center gap-4">
-        <a href="/" class="text-[#9ca3af] hover:text-brand-sky font-semibold transition-colors">
+        <a href="/" class="text-[#a3aba5] hover:text-brand-sky font-semibold transition-colors">
           Home
         </a>
         <span class="text-[#374151]" aria-hidden="true">&bull;</span>
-        <a href="directory.html" class="text-[#9ca3af] hover:text-brand-sky font-semibold transition-colors">
+        <a href="directory.html" class="text-[#a3aba5] hover:text-brand-sky font-semibold transition-colors">
           Full Local Directory
         </a>
       </div>
@@ -654,7 +657,7 @@
         btn.title = theme.label;
         btn.style.backgroundColor = theme.swatch;
         btn.className = isActive
-          ? 'w-7 h-7 rounded-full border-2 border-white ring-2 ring-brand-sky ring-offset-2 ring-offset-[#0c0e11] scale-110 transition-all shadow-md'
+          ? 'w-7 h-7 rounded-full border-2 border-white ring-2 ring-brand-sky ring-offset-2 ring-offset-[#171a18] scale-110 transition-all shadow-md'
           : 'w-6 h-6 rounded-full border border-white/30 hover:border-white hover:scale-105 transition-all opacity-85 hover:opacity-100';
         btn.addEventListener('click', () => {
           selectedSignupTheme = theme.key;
