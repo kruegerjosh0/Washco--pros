@@ -586,6 +586,38 @@
     const FIRESTORE_SITE_URL =
       `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/sites/washco-pros`;
 
+    const FIRESTORE_COMMIT_URL =
+      `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents:commit`;
+
+    // Global zero-setup metric counter via Firestore REST atomic increment(1)
+    // Automatically creates cardViews, callClicks, or textClicks if missing; fails silently if offline/blocked
+    function trackListingMetric(slug, fieldName) {
+      if (!slug || !fieldName) return;
+      const docName = `projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/${FIREBASE_CONFIG.collectionPath}/${slug}`;
+      try {
+        fetch(FIRESTORE_COMMIT_URL, {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            writes: [
+              {
+                transform: {
+                  document: docName,
+                  fieldTransforms: [
+                    {
+                      fieldPath: fieldName,
+                      increment: { integerValue: '1' }
+                    }
+                  ]
+                }
+              }
+            ]
+          })
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
     // Public directory strictly shows ONLY manually approved statuses: spotlight, featured, active
     // pending, removed, hidden, and reportedHidden === true are strictly excluded
     const VISIBLE_STATUSES = new Set(['spotlight', 'featured', 'active']);
@@ -854,6 +886,7 @@
         reviewCount: raw.reviewCount !== undefined && raw.reviewCount !== null ? raw.reviewCount : '',
         reviewsUrl: raw.reviewsUrl || '',
         cardTheme: String(raw.cardTheme || raw.theme || '').toLowerCase().trim(),
+        promoLine: String(raw.promoLine || '').trim(),
         tags: Array.isArray(raw.tags) ? raw.tags.filter(Boolean) : [],
         photos: Array.isArray(raw.photos) ? raw.photos : []
       };
@@ -1145,6 +1178,14 @@
           ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0c0e11]/90 backdrop-blur-sm border border-amber-400/55 text-amber-300 text-[10px] font-black uppercase tracking-wider">★ Spotlight</span>`
           : '';
 
+        // Optional "Now Booking / Promo Line" highlight strip strictly for spotlight listings
+        const promoStripHtml = (isSpotlight && pro.promoLine)
+          ? `<div class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/12 border border-amber-400/40 text-amber-200 text-xs font-bold">
+               <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" aria-hidden="true"></span>
+               <span>${escapeHtml(pro.promoLine)}</span>
+             </div>`
+          : '';
+
         card.innerHTML = `
           <div>
             <!-- Top Banner Image (custom heroImageUrl or curated trade fallback) -->
@@ -1159,6 +1200,7 @@
               <h3 class="font-black text-white text-xl sm:text-2xl tracking-tight leading-snug">${escapeHtml(pro.businessName)}</h3>
               ${buildRatingLineHtml(pro, 'mt-1')}
               <p class="text-xs sm:text-sm font-bold text-brand-sky mt-0.5">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
+              ${promoStripHtml}
               <p class="text-sm text-[#e5e7eb] leading-relaxed mt-3">${escapeHtml(pro.bio)}</p>
               ${tagsHtml}
             </div>
@@ -1166,11 +1208,11 @@
 
           <div class="mt-5 pt-4 border-t border-brand-border/70 px-1 flex flex-wrap items-center gap-2">
             ${tel ? `
-              <a href="tel:${tel}" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs transition-colors">
+              <a href="tel:${tel}" data-track-call="true" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs transition-colors">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
                 Call
               </a>
-              <a href="sms:${tel}" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface hover:bg-white/[0.1] border border-brand-border text-white font-bold text-xs transition-colors">
+              <a href="sms:${tel}" data-track-text="true" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface hover:bg-white/[0.1] border border-brand-border text-white font-bold text-xs transition-colors">
                 Text
               </a>
             ` : ''}
@@ -1192,46 +1234,40 @@
         card.querySelectorAll('[data-open-card]').forEach(btn => {
           btn.addEventListener('click', () => openCardModal(pro));
         });
+        card.querySelectorAll('[data-track-call]').forEach(link => {
+          link.addEventListener('click', () => trackListingMetric(pro.slug, 'callClicks'));
+        });
+        card.querySelectorAll('[data-track-text]').forEach(link => {
+          link.addEventListener('click', () => trackListingMetric(pro.slug, 'textClicks'));
+        });
         return card;
       }
 
-      // Small compact card for standard directory rows (gold ★ Spotlight badge reserved strictly for spotlight)
+      // Basic directory entry for active (Free) listings:
+      // Business name, trade, city, and direct phone number ONLY.
+      // No logo, custom cardTheme accent, bio, website link, or digital card buttons.
       const compact = document.createElement('article');
       compact.className = 'rounded-2xl bg-brand-surface border border-brand-border hover:border-neutral-600 p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-colors';
 
-      const compactThemeKey = pro.cardTheme ? resolveCardThemeKey(pro.cardTheme) : '';
-      const compactTheme = compactThemeKey && typeof CARD_THEMES !== 'undefined' ? CARD_THEMES[compactThemeKey] : null;
-      if (compactTheme) {
-        compact.style.borderLeftWidth = '3px';
-        compact.style.borderLeftColor = compactTheme.ruleColor;
-      }
-
-      const paidRowBadge = pro.status === 'spotlight'
-        ? `<span class="inline-flex items-center shrink-0 px-1.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/45 text-amber-300 text-[10px] font-black uppercase tracking-wider">★ Spotlight</span>`
-        : '';
+      const displayPhone = formatPhoneNumber(pro.phone);
 
       compact.innerHTML = `
         <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <h3 class="font-bold text-white text-sm sm:text-[15px] leading-snug">${escapeHtml(pro.businessName)}</h3>
-            ${paidRowBadge}
-          </div>
+          <h3 class="font-bold text-white text-sm sm:text-[15px] leading-snug">${escapeHtml(pro.businessName)}</h3>
           <p class="text-xs font-medium text-[#9ca3af] mt-0.5">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="shrink-0">
           ${tel ? `
-            <a href="tel:${tel}" class="px-2.5 py-1.5 rounded-lg bg-brand-dark hover:bg-white/[0.07] border border-brand-border text-brand-sky font-bold text-xs transition-colors">
-              Call
+            <a href="tel:${tel}" data-track-call="true" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-brand-dark hover:bg-white/[0.07] border border-brand-border text-brand-sky font-mono font-bold text-xs whitespace-nowrap transition-colors">
+              ${escapeHtml(displayPhone)}
             </a>
           ` : ''}
-          <button type="button" data-open-card="true" class="px-2.5 py-1.5 rounded-lg bg-brand-surface hover:bg-white/[0.08] border border-brand-border text-[#f3f4f6] font-bold text-xs transition-colors">
-            Card
-          </button>
         </div>
       `;
 
-      const openBtn = compact.querySelector('[data-open-card]');
-      if (openBtn) openBtn.addEventListener('click', () => openCardModal(pro));
+      compact.querySelectorAll('[data-track-call]').forEach(link => {
+        link.addEventListener('click', () => trackListingMetric(pro.slug, 'callClicks'));
+      });
       return compact;
     }
 
@@ -1406,22 +1442,30 @@
             ).join('')}</div>`
           : '';
 
+        const promoStripHtml = pro.promoLine
+          ? `<div class="mb-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/45 text-amber-200 text-xs sm:text-sm font-bold">
+               <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0" aria-hidden="true"></span>
+               <span>${escapeHtml(pro.promoLine)}</span>
+             </div>`
+          : '';
+
         carouselSlideContentEl.innerHTML = `
           <div class="flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-6">
             <div class="shrink-0">${logoHtml}</div>
             <div class="flex-1 min-w-0">
               <p class="text-xs sm:text-sm font-bold text-brand-sky tracking-wide mb-1">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
               <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight mb-1.5">${escapeHtml(pro.businessName)}</h3>
-              ${buildRatingLineHtml(pro, 'mb-3')}
+              ${buildRatingLineHtml(pro, 'mb-2.5')}
+              ${promoStripHtml}
               <p class="text-sm sm:text-base text-[#e5e7eb] leading-relaxed max-w-3xl">${escapeHtml(pro.bio || '')}</p>
               ${tagsHtml}
               <div class="flex flex-wrap items-center gap-2.5 mt-6">
                 ${tel ? `
-                  <a href="tel:${tel}" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-black/35 transition-all">
+                  <a href="tel:${tel}" data-slide-track-call="true" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-black/35 transition-all">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
                     Call Now
                   </a>
-                  <a href="sms:${tel}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
+                  <a href="sms:${tel}" data-slide-track-text="true" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">
                     Text
                   </a>
                 ` : ''}
@@ -1444,8 +1488,12 @@
 
         const openBtn = carouselSlideContentEl.querySelector('[data-slide-open-card]');
         const shareBtn = carouselSlideContentEl.querySelector('[data-slide-share-card]');
+        const slideCall = carouselSlideContentEl.querySelector('[data-slide-track-call]');
+        const slideText = carouselSlideContentEl.querySelector('[data-slide-track-text]');
         if (openBtn) openBtn.addEventListener('click', () => openCardModal(pro));
         if (shareBtn) shareBtn.addEventListener('click', () => shareCard(pro));
+        if (slideCall) slideCall.addEventListener('click', () => trackListingMetric(pro.slug, 'callClicks'));
+        if (slideText) slideText.addEventListener('click', () => trackListingMetric(pro.slug, 'textClicks'));
       } else if (slide.kind === 'remote') {
         carouselRibbonLabelEl.className = 'inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-widest text-brand-sky';
         carouselRibbonLabelEl.textContent = slide.ribbon;
@@ -2026,7 +2074,10 @@
       const topBarH = 54;
 
       // ---------- TOP BAR (Clean, slightly larger pills) ----------
-      const verifiedText = 'WASHCO PROS  •  VERIFIED LOCAL';
+      const isPaidPro = pro.status === 'spotlight' || pro.status === 'featured';
+      const verifiedText = isPaidPro
+        ? 'WASHCO PROS  •  VERIFIED LOCAL'
+        : 'WASHCO PROS  •  PUBLIC LISTING';
       ctx.font = '800 20px Inter, system-ui, sans-serif';
       const leftPillW = Math.ceil(ctx.measureText(verifiedText).width) + 64;
       drawRoundedRect(ctx, padX, topBarY, leftPillW, topBarH, 27);
@@ -2254,11 +2305,13 @@
       showToast('Card PNG saved — ready to share!');
     }
 
-    // Open Digital Business Card Modal
+    // Open Digital Business Card Modal (gated strictly to paid featured & spotlight tiers)
     function openCardModal(pro) {
+      if (!pro || (pro.status !== 'spotlight' && pro.status !== 'featured')) return;
       activeCardPro = pro;
       activeCardTheme = resolveCardThemeKey(pro.cardTheme);
       renderCardThemeSwatches();
+      trackListingMetric(pro.slug, 'cardViews');
 
       document.getElementById('card-url-pill').textContent = `washcopros.com/${pro.slug}`;
       const featuredBadge = document.getElementById('card-featured-badge');
@@ -2277,8 +2330,10 @@
 
       callEl.href = tel ? `tel:${tel}` : '#';
       callEl.classList.toggle('hidden', !tel);
+      callEl.onclick = tel ? () => trackListingMetric(pro.slug, 'callClicks') : null;
       textEl.href = tel ? `sms:${tel}` : '#';
       textEl.classList.toggle('hidden', !tel);
+      textEl.onclick = tel ? () => trackListingMetric(pro.slug, 'textClicks') : null;
 
       const webUrl = normalizeWebsiteUrl(pro.website);
       if (webUrl) {

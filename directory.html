@@ -280,6 +280,31 @@
     const FIRESTORE_LISTINGS_URL =
       `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/${FIREBASE_CONFIG.collectionPath}?pageSize=200`;
 
+    const FIRESTORE_COMMIT_URL =
+      `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents:commit`;
+
+    function trackListingMetric(slug, fieldName) {
+      if (!slug || !fieldName) return;
+      const docName = `projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/${FIREBASE_CONFIG.collectionPath}/${slug}`;
+      try {
+        fetch(FIRESTORE_COMMIT_URL, {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            writes: [
+              {
+                transform: {
+                  document: docName,
+                  fieldTransforms: [{ fieldPath: fieldName, increment: { integerValue: '1' } }]
+                }
+              }
+            ]
+          })
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
     // Strictly show ONLY manually approved statuses: spotlight, featured, active
     // Explicitly exclude pending, removed, hidden, and reportedHidden === true
     const GOOD_STANDING_STATUSES = new Set(['spotlight', 'featured', 'active']);
@@ -417,6 +442,10 @@
           <div class="sm:col-span-2 sm:text-right mt-1 sm:mt-0">${phoneHtml}</div>
         </div>
       `;
+      const callLink = li.querySelector('a[href^="tel:"]');
+      if (callLink) {
+        callLink.addEventListener('click', () => trackListingMetric(pro.slug, 'callClicks'));
+      }
       return li;
     }
 
