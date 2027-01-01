@@ -326,6 +326,43 @@
         </div>
       </div>
 
+      <!-- Standalone Seasonal Local Update Card (separate from paid Spotlight carousel) -->
+      <div id="seasonal-update-card" class="mb-9 rounded-3xl bg-brand-card border border-brand-border overflow-hidden relative">
+        <img
+          id="seasonal-bg-img"
+          src="https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&w=1400&q=80"
+          alt=""
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-25"
+          onerror="this.classList.add('hidden')"
+        />
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0"
+          style="background: linear-gradient(105deg, rgba(12,14,17,0.94) 0%, rgba(12,14,17,0.84) 55%, rgba(12,14,17,0.74) 100%);"
+        ></div>
+
+        <div class="relative z-10 px-6 sm:px-8 py-3 border-b border-brand-border/70 flex items-center justify-between gap-3">
+          <span id="seasonal-ribbon-label" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-widest text-brand-sky">
+            Homeowner Tip &bull; Washington County, WI
+          </span>
+        </div>
+
+        <div id="seasonal-card-content" class="relative z-10 p-6 sm:p-8">
+          <div class="max-w-3xl">
+            <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight leading-tight mb-2.5">Winter Pipe &amp; Draft Check</h3>
+            <p class="text-sm sm:text-base text-[#e5e7eb] leading-relaxed mb-5">
+              Before deep freezes hit Washington County, disconnect outdoor hoses, insulate exposed basement pipes, check your sump pump, and seal drafty doors or windows with a real local pro.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" data-seasonal-trade="Roofing" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-xs sm:text-sm transition-colors">Browse Roofing</button>
+              <button type="button" data-seasonal-trade="Plumbing" class="px-4 py-2 rounded-xl bg-brand-surface hover:bg-white/[0.08] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">Browse Plumbing</button>
+              <button type="button" data-seasonal-trade="HVAC" class="px-4 py-2 rounded-xl bg-brand-surface hover:bg-white/[0.08] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">Browse HVAC</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Trade Filter Pills -->
       <div id="filter-pills" class="flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth overscroll-x-contain pb-2 mb-7">
         <!-- Populated dynamically via JS -->
@@ -804,7 +841,7 @@
         status,
         reportedHidden: raw.reportedHidden === true,
         currentPeriodEnd: raw.currentPeriodEnd || null,
-        logoUrl: raw.logoUrl || raw.logo || '',
+        logoUrl: raw.logoUrl || raw.logo || raw.ownerPhotoUrl || raw.ownerPhoto || raw.photoUrl || raw.avatarUrl || '',
         heroImageUrl: raw.heroImageUrl || raw.heroUrl || '',
         businessCardImageUrl: raw.businessCardImageUrl || raw.cardImageUrl || '',
         rating: raw.rating !== undefined && raw.rating !== null ? raw.rating : '',
@@ -1025,8 +1062,7 @@
               enabled: s.enabled !== false
             }))
             .filter(s => s.title || s.subtitle);
-          spotlightIndex = 0;
-          renderSpotlight();
+          renderSeasonalUpdateCard();
         }
       } catch (err) {
         console.warn('Firestore site config unavailable; using fallback design and carousel slides.', err);
@@ -1189,9 +1225,8 @@
         .replace(/'/g, '&#39;');
     }
 
-    // Build blended Homeowner & Spotlight carousel slides:
-    // 1. Live status === 'spotlight' businesses (reportedHidden !== true, capped at 5 site-wide)
-    // 2. Enabled seasonal slides from sites/washco-pros.carouselSlides (or helpful fallback slides)
+    // Top rotating Spotlight Carousel strictly shows ONLY paid status === 'spotlight' listings
+    // (Seasonal / Local Update card lives separately below the carousel)
     function getSpotlightPros() {
       return directoryPros
         .filter(pro => pro.reportedHidden !== true && pro.status === 'spotlight')
@@ -1199,47 +1234,71 @@
     }
 
     function getCarouselSlides() {
-      const spotlightSlides = getSpotlightPros().map(pro => ({
+      return getSpotlightPros().map(pro => ({
         kind: 'featured',
         pro
       }));
+    }
 
-      // Prefer live Firestore slides from sites/washco-pros (carouselSlides) when present
+    // Standalone Seasonal Update card below the Spotlight carousel
+    function renderSeasonalUpdateCard() {
+      const cardEl = document.getElementById('seasonal-update-card');
+      const ribbonEl = document.getElementById('seasonal-ribbon-label');
+      const contentEl = document.getElementById('seasonal-card-content');
+      const bgImgEl = document.getElementById('seasonal-bg-img');
+      if (!cardEl || !contentEl) return;
+
       if (remoteCarouselSlides.length > 0) {
-        const liveSlides = remoteCarouselSlides.map(slide => ({
-          kind: 'remote',
-          ribbon: 'WashCo Pros • Local Update',
-          title: slide.title,
-          subtitle: slide.subtitle,
-          buttonLabel: slide.buttonLabel,
-          buttonUrl: slide.buttonUrl
-        }));
-        return [...spotlightSlides, ...liveSlides];
+        const slide = remoteCarouselSlides[0];
+        if (ribbonEl) ribbonEl.textContent = 'WashCo Pros • Local Update';
+        if (bgImgEl) {
+          const isWinter = /winter|pipe|freeze|snow|draft/i.test(`${slide.title || ''} ${slide.subtitle || ''}`);
+          bgImgEl.src = isWinter ? TRADE_HERO_IMAGES.Winter : TRADE_HERO_IMAGES.Default;
+          bgImgEl.classList.remove('hidden');
+        }
+
+        const isExternal = /^https?:\/\//i.test(slide.buttonUrl || '');
+        const hasSafeUrl = isExternal || /^(#|\/|[a-z0-9_.-]+\.html)/i.test(slide.buttonUrl || '');
+        const buttonHtml = (slide.buttonLabel && slide.buttonUrl && hasSafeUrl)
+          ? `<div class="flex flex-wrap items-center gap-2.5">
+              <a href="${escapeHtml(slide.buttonUrl)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-black/35 transition-all">
+                ${escapeHtml(slide.buttonLabel)}
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </a>
+            </div>`
+          : '';
+
+        contentEl.innerHTML = `
+          <div class="max-w-3xl">
+            <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight leading-tight mb-2.5">${escapeHtml(slide.title)}</h3>
+            ${slide.subtitle ? `<p class="text-sm sm:text-base text-[#e5e7eb] leading-relaxed mb-5">${escapeHtml(slide.subtitle)}</p>` : ''}
+            ${buttonHtml}
+          </div>
+        `;
+      } else {
+        if (ribbonEl) ribbonEl.textContent = 'Homeowner Tip • Washington County, WI';
+        if (bgImgEl) {
+          bgImgEl.src = TRADE_HERO_IMAGES.Winter;
+          bgImgEl.classList.remove('hidden');
+        }
+        contentEl.innerHTML = `
+          <div class="max-w-3xl">
+            <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight leading-tight mb-2.5">Winter Pipe &amp; Draft Check</h3>
+            <p class="text-sm sm:text-base text-[#e5e7eb] leading-relaxed mb-5">
+              Before deep freezes hit Washington County, disconnect outdoor hoses, insulate exposed basement pipes, check your sump pump, and seal drafty doors or windows with a real local pro.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" data-seasonal-trade="Roofing" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-xs sm:text-sm transition-colors">Browse Roofing</button>
+              <button type="button" data-seasonal-trade="Plumbing" class="px-4 py-2 rounded-xl bg-brand-surface hover:bg-white/[0.08] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">Browse Plumbing</button>
+              <button type="button" data-seasonal-trade="HVAC" class="px-4 py-2 rounded-xl bg-brand-surface hover:bg-white/[0.08] border border-brand-border text-white font-bold text-xs sm:text-sm transition-colors">Browse HVAC</button>
+            </div>
+          </div>
+        `;
       }
 
-      // Sensible fallback when carouselSlides is empty or fails to load
-      const fallbackSlides = [
-        {
-          kind: 'homeowner-tips',
-          ribbon: 'Homeowner Tip • Washington County, WI',
-          title: 'Winter Pipe & Draft Check',
-          body: 'Before deep freezes hit Washington County, disconnect outdoor hoses, insulate exposed basement pipes, check your sump pump, and seal drafty doors or windows with a real local pro.'
-        },
-        {
-          kind: 'trade-shortcuts',
-          ribbon: 'Quick Trade Shortcuts',
-          title: 'Need a Local Pro Today?',
-          body: 'Jump straight to trusted Washington County trades — direct calls and texts, zero call centers, and no lead selling.'
-        },
-        {
-          kind: 'for-pros',
-          ribbon: 'For Local Contractors',
-          title: 'Own a Local Business in WashCo?',
-          body: 'Get pinned to the top of your trade and featured in this spotlight banner — or enter to win a Free 3-Month Featured Spot.'
-        }
-      ];
-
-      return [...spotlightSlides, ...fallbackSlides];
+      contentEl.querySelectorAll('[data-seasonal-trade]').forEach(btn => {
+        btn.addEventListener('click', () => jumpToTradeFilter(btn.getAttribute('data-seasonal-trade')));
+      });
     }
 
     function stopSpotlightRotation() {
@@ -1273,6 +1332,7 @@
       if (slides.length === 0) {
         spotlightBannerEl.classList.add('hidden');
         stopSpotlightRotation();
+        renderSeasonalUpdateCard();
         return;
       }
 
@@ -1285,17 +1345,8 @@
       }
 
       const carouselBgImgEl = document.getElementById('carousel-bg-img');
-      if (carouselBgImgEl) {
-        let bgUrl = TRADE_HERO_IMAGES.Default;
-        if (slide.kind === 'featured' && slide.pro) {
-          bgUrl = getTradeHeroUrl(slide.pro.trade, slide.pro.heroImageUrl);
-        } else if (slide.kind === 'homeowner-tips') {
-          bgUrl = TRADE_HERO_IMAGES.Winter;
-        } else if (slide.kind === 'remote') {
-          bgUrl = /winter|pipe|freeze|snow|draft/i.test(`${slide.title || ''} ${slide.subtitle || ''}`)
-            ? TRADE_HERO_IMAGES.Winter
-            : TRADE_HERO_IMAGES.Default;
-        }
+      if (carouselBgImgEl && slide.pro) {
+        const bgUrl = getTradeHeroUrl(slide.pro.trade, slide.pro.heroImageUrl);
         if (carouselBgImgEl.getAttribute('src') !== bgUrl) {
           carouselBgImgEl.src = bgUrl;
         }
@@ -1311,9 +1362,12 @@
         carouselRibbonLabelEl.textContent = '★ Spotlight Local Pro';
 
         const safeSpotlightLogo = safeHttpUrl(pro.logoUrl);
+        const initials = getInitials(pro.businessName);
         const logoHtml = safeSpotlightLogo
-          ? `<img src="${escapeHtml(safeSpotlightLogo)}" alt="${escapeHtml(pro.businessName)} logo" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover bg-brand-surface shadow-lg ring-1 ring-white/15" onerror="this.remove()" />`
-          : `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-brand-blue text-white font-black text-2xl sm:text-3xl flex items-center justify-center shadow-lg shadow-black/40 ring-1 ring-white/15">${getInitials(pro.businessName)}</div>`;
+          ? `<div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-[#0c0e11]/85 shadow-lg ring-1 ring-white/20 flex items-center justify-center p-1">
+               <img src="${escapeHtml(safeSpotlightLogo)}" alt="${escapeHtml(pro.businessName)} logo" class="w-full h-full object-contain rounded-xl" onerror="this.parentElement.innerHTML='<div class=&quot;w-full h-full rounded-xl bg-brand-blue text-white font-black text-2xl sm:text-3xl flex items-center justify-center&quot;>${escapeHtml(initials)}</div>'" />
+             </div>`
+          : `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-brand-blue text-white font-black text-2xl sm:text-3xl flex items-center justify-center shadow-lg shadow-black/40 ring-1 ring-white/15">${initials}</div>`;
 
         const tagsHtml = (Array.isArray(pro.tags) && pro.tags.length > 0)
           ? `<div class="flex flex-wrap items-center gap-2 mt-4">${pro.tags.map(tag =>
@@ -2279,6 +2333,7 @@
     // Initialize app on load
     renderFilterPills();
     renderSpotlight();
+    renderSeasonalUpdateCard();
     renderDirectory();
     autoOpenFromQuery();
     loadListingsFromFirestore();
