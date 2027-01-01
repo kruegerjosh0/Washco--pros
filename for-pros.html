@@ -36,14 +36,18 @@
   </script>
   <style>
     :root {
-      --brand-blue: #3f6e4f;
-      --brand-blue-rgb: 63 110 79;
-      --brand-blue-hover: #32583f;
-      --brand-blue-hover-rgb: 50 88 63;
+      --brand-accent: #3f6e4f;
+      --brand-accent-rgb: 63 110 79;
+      --brand-accent-hover: #32583f;
+      --brand-accent-hover-rgb: 50 88 63;
+      --brand-blue: var(--brand-accent, #3f6e4f);
+      --brand-blue-rgb: var(--brand-accent-rgb, 63 110 79);
+      --brand-blue-hover: var(--brand-accent-hover, #32583f);
+      --brand-blue-hover-rgb: var(--brand-accent-hover-rgb, 50 88 63);
       --brand-sky: #8ab496;
       --brand-sky-rgb: 138 180 150;
-      --brand-emerald: #3f6e4f;
-      --brand-emerald-rgb: 63 110 79;
+      --brand-emerald: var(--brand-accent, #3f6e4f);
+      --brand-emerald-rgb: var(--brand-accent-rgb, 63 110 79);
       --brand-brass: #b8862d;
       --brand-brass-rgb: 184 134 45;
       --brand-dark: #181a19;
@@ -216,21 +220,21 @@
                 <span class="text-3xl sm:text-4xl font-black text-[#141715]">$0</span>
                 <span class="text-sm font-semibold text-[#4b524e]">/forever</span>
               </div>
-              <p class="text-xs font-semibold text-[#3f6e4f] mb-6">
+              <p class="text-xs font-semibold text-brand-blue mb-6">
                 Includes Free 3-Month Featured drawing entry
               </p>
 
               <ul class="space-y-3 text-sm text-[#4b524e] mb-8">
                 <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-[#3f6e4f] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span><strong class="text-[#141715]">Basic directory listing</strong> across Washington County and neighboring Wisconsin counties</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-[#3f6e4f] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span><strong class="text-[#141715]">Name, trade, city &amp; direct phone number</strong> with zero lead selling</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-[#3f6e4f] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span><strong class="text-[#141715]">1 drawing entry</strong> (+3 bonus entries per contractor referral)</span>
                 </li>
               </ul>
@@ -243,10 +247,10 @@
           </div>
 
           <!-- Tier 2: Trade Featured ($7.99/mo) -->
-          <div class="rounded-3xl bg-white border-2 border-[#3f6e4f]/55 spotlight-glow p-6 sm:p-7 flex flex-col justify-between">
+          <div class="rounded-3xl bg-white border-2 border-brand-blue/55 spotlight-glow p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="px-2.5 py-0.5 rounded-full bg-[#eef3ef] border border-[#3f6e4f]/30 text-[#2e553b] text-[11px] font-black uppercase tracking-wider">
+                <span class="px-2.5 py-0.5 rounded-full bg-brand-blue/10 border border-brand-blue/30 text-[var(--brand-accent-hover,#32583f)] text-[11px] font-black uppercase tracking-wider">
                   ★ Popular
                 </span>
                 <span class="text-xs font-semibold text-[#4b524e]">Limited spots</span>
@@ -257,29 +261,29 @@
                 <span class="text-3xl sm:text-4xl font-black text-[#141715]">$7.99</span>
                 <span class="text-sm font-semibold text-[#4b524e]">/month</span>
               </div>
-              <p class="text-xs font-semibold text-[#3f6e4f] mb-6">
+              <p class="text-xs font-semibold text-brand-blue mb-6">
                 Cancel anytime &bull; Direct contact only
               </p>
 
               <ul class="space-y-3 text-sm text-[#4b524e] mb-8">
                 <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-[#3f6e4f] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span><strong class="text-[#141715]">Pinned at the top of your trade</strong> (limited availability)</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-[#3f6e4f] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span><strong class="text-[#141715]">Trade hero banner</strong> with custom photo or curated backdrop</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-[#3f6e4f] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span><strong class="text-[#141715]">Photo/logo overlay</strong> &amp; physical business card thumbnail</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-[#3f6e4f] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span><strong class="text-[#141715]">Review rating &amp; link</strong> plus Call, Text &amp; Website buttons</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <svg class="w-5 h-5 text-[#3f6e4f] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <svg class="w-5 h-5 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                   <span>Includes full <strong class="text-[#141715]">Free Listing &amp; digital card</strong> features</span>
                 </li>
               </ul>
@@ -344,7 +348,7 @@
       <div class="max-w-4xl mx-auto px-4 sm:px-6">
         <div class="rounded-3xl bg-white border border-[#d6dad8] p-6 sm:p-10 shadow-sm shadow-black/[0.04]">
           <div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eef3ef] border border-[#3f6e4f]/30 text-[#2e553b] text-xs font-extrabold uppercase tracking-wider mb-4">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-blue/10 border border-brand-blue/30 text-[var(--brand-accent-hover,#32583f)] text-xs font-extrabold uppercase tracking-wider mb-4">
               Free Listing + Monthly Drawing Entry
             </div>
             <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-[#141715] mb-3">
@@ -369,11 +373,11 @@
                   Bonus Share &bull; +2 Entries
                 </div>
                 <p class="text-xs sm:text-sm text-[#4b524e] leading-relaxed">
-                  Share WashCo Pros (or your digital business card link) on Facebook and text a quick screenshot to <a href="sms:+12622085641" class="text-[#141715] font-bold hover:text-[#3f6e4f] whitespace-nowrap">(262) 208-5641</a>.
+                  Share WashCo Pros (or your digital business card link) on Facebook and text a quick screenshot to <a href="sms:+12622085641" class="text-[#141715] font-bold hover:text-brand-blue whitespace-nowrap">(262) 208-5641</a>.
                 </p>
               </div>
               <div class="rounded-2xl bg-[#f7f8f7] border border-[#d6dad8] p-4">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#eef3ef] border border-[#3f6e4f]/30 text-[#2e553b] text-[11px] font-black uppercase tracking-wider mb-2">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-blue/10 border border-brand-blue/30 text-[var(--brand-accent-hover,#32583f)] text-[11px] font-black uppercase tracking-wider mb-2">
                   Bonus Referral &bull; +3 Entries
                 </div>
                 <p class="text-xs sm:text-sm text-[#4b524e] leading-relaxed">
@@ -447,7 +451,7 @@
                   Who referred you?
                 </label>
                 <input id="f-referred-by" type="text" placeholder="Name of the local pro who referred you" class="w-full bg-[#f7f8f7] focus:bg-white border border-[#d6dad8] focus:border-brand-blue rounded-xl px-4 py-3.5 text-sm text-[#141715] placeholder-[#737b76] outline-none transition-colors" />
-                <p class="text-xs text-[#3f6e4f] font-medium mt-1.5">(Optional &mdash; the pro who referred you gets +3 bonus entries)</p>
+                <p class="text-xs text-brand-blue font-medium mt-1.5">(Optional &mdash; the pro who referred you gets +3 bonus entries)</p>
               </div>
 
               <!-- Card Color Theme Selector (6 circular swatches) -->
@@ -475,9 +479,9 @@
             </form>
 
             <!-- Success Banner (Shown after submission) -->
-            <div id="giveaway-success" class="hidden mt-6 p-5 rounded-2xl bg-[#eef3ef] border border-[#3f6e4f]/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div id="giveaway-success" class="hidden mt-6 p-5 rounded-2xl bg-brand-blue/10 border border-brand-blue/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 class="font-extrabold text-[#2e553b] text-base">Listing submitted for review &amp; drawing entry received!</h3>
+                <h3 class="font-extrabold text-[var(--brand-accent-hover,#32583f)] text-base">Listing submitted for review &amp; drawing entry received!</h3>
                 <p id="giveaway-success-text" class="text-sm text-[#4b524e] mt-0.5"></p>
               </div>
               <a href="index.html#directory" class="px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs sm:text-sm shrink-0 transition-colors text-center">
@@ -491,7 +495,7 @@
         <details class="mt-6 rounded-2xl bg-white border border-[#d6dad8] group overflow-hidden">
           <summary class="px-6 py-4 flex items-center justify-between gap-3 cursor-pointer list-none select-none hover:bg-[#f7f8f7] transition-colors">
             <div class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 text-[#3f6e4f] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+              <svg class="w-4 h-4 text-brand-blue shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
               <span class="text-sm font-extrabold text-[#141715]">Official Drawing Rules</span>
             </div>
             <svg class="w-4 h-4 text-[#4b524e] transition-transform duration-200 group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
@@ -501,7 +505,7 @@
             <p><strong class="text-[#141715]">Eligibility:</strong> Open to real local service businesses serving Washington County and neighboring Wisconsin counties, in good standing.</p>
             <p><strong class="text-[#141715]">Drawing schedule:</strong> One winner is drawn on the 1st of each month. The winner is notified via phone or email and upgraded to a free Featured spot for 30 days (no auto-billing or obligation to continue).</p>
             <p><strong class="text-[#141715]">Review &amp; moderation:</strong> All listings are subject to manual review before publishing. WashCo Pros reserves the right to pause or remove listings with unresolved complaints or inaccurate info.</p>
-            <p><strong class="text-[#141715]">Screenshot submissions:</strong> Text bonus-entry screenshots (from sharing on Facebook) to <a href="sms:+12622085641" class="text-[#3f6e4f] font-bold hover:underline whitespace-nowrap">(262) 208-5641</a>.</p>
+            <p><strong class="text-[#141715]">Screenshot submissions:</strong> Text bonus-entry screenshots (from sharing on Facebook) to <a href="sms:+12622085641" class="text-brand-blue font-bold hover:underline whitespace-nowrap">(262) 208-5641</a>.</p>
           </div>
         </details>
 
@@ -652,7 +656,7 @@
         btn.title = theme.label;
         btn.style.backgroundColor = theme.swatch;
         btn.className = isActive
-          ? 'w-7 h-7 rounded-full border-2 border-white ring-2 ring-[#3f6e4f] ring-offset-2 ring-offset-[#f7f8f7] scale-110 transition-all shadow-md'
+          ? 'w-7 h-7 rounded-full border-2 border-white ring-2 ring-brand-blue ring-offset-2 ring-offset-[#f7f8f7] scale-110 transition-all shadow-md'
           : 'w-6 h-6 rounded-full border border-[#141715]/25 hover:border-[#141715]/60 hover:scale-105 transition-all opacity-90 hover:opacity-100';
         btn.addEventListener('click', () => {
           selectedSignupTheme = theme.key;
@@ -833,7 +837,48 @@
       }
     }
 
+
+    // Dynamic brand accent controlled from Firestore (directories/washco-pros.themeColor)
+    const FIRESTORE_DIRECTORY_URL =
+      'https://firestore.googleapis.com/v1/projects/kpwebsite-83a6b/databases/(default)/documents/directories/washco-pros';
+
+    function applyBrandAccent(hexColor) {
+      const safe = parseSafeHex(hexColor);
+      const rgb = hexToRgbTuple(safe);
+      if (!safe || !rgb) return;
+      const hover = darkenHex(safe, 0.82);
+      const hoverRgb = hexToRgbTuple(hover);
+      const root = document.documentElement.style;
+      root.setProperty('--brand-accent', safe);
+      root.setProperty('--brand-accent-rgb', rgb);
+      root.setProperty('--brand-blue', safe);
+      root.setProperty('--brand-blue-rgb', rgb);
+      root.setProperty('--brand-emerald', safe);
+      root.setProperty('--brand-emerald-rgb', rgb);
+      if (hover && hoverRgb) {
+        root.setProperty('--brand-accent-hover', hover);
+        root.setProperty('--brand-accent-hover-rgb', hoverRgb);
+        root.setProperty('--brand-blue-hover', hover);
+        root.setProperty('--brand-blue-hover-rgb', hoverRgb);
+      }
+    }
+
+    async function loadDirectoryThemeFromFirestore() {
+      try {
+        const res = await fetch(FIRESTORE_DIRECTORY_URL, { headers: { Accept: 'application/json' } });
+        if (!res.ok) return;
+        const doc = await res.json();
+        const themeColor = parseFirestoreValue(doc?.fields?.themeColor);
+        if (typeof themeColor === 'string') {
+          applyBrandAccent(themeColor);
+        }
+      } catch (err) {
+        // Offline or missing themeColor: silently keep default #3f6e4f
+      }
+    }
+
     loadSiteDesignFromFirestore();
+    loadDirectoryThemeFromFirestore();
   </script>
 </body>
 </html>

@@ -36,14 +36,18 @@
   </script>
   <style>
     :root {
-      --brand-blue: #3f6e4f;
-      --brand-blue-rgb: 63 110 79;
-      --brand-blue-hover: #32583f;
-      --brand-blue-hover-rgb: 50 88 63;
+      --brand-accent: #3f6e4f;
+      --brand-accent-rgb: 63 110 79;
+      --brand-accent-hover: #32583f;
+      --brand-accent-hover-rgb: 50 88 63;
+      --brand-blue: var(--brand-accent, #3f6e4f);
+      --brand-blue-rgb: var(--brand-accent-rgb, 63 110 79);
+      --brand-blue-hover: var(--brand-accent-hover, #32583f);
+      --brand-blue-hover-rgb: var(--brand-accent-hover-rgb, 50 88 63);
       --brand-sky: #8ab496;
       --brand-sky-rgb: 138 180 150;
-      --brand-emerald: #3f6e4f;
-      --brand-emerald-rgb: 63 110 79;
+      --brand-emerald: var(--brand-accent, #3f6e4f);
+      --brand-emerald-rgb: var(--brand-accent-rgb, 63 110 79);
       --brand-brass: #b8862d;
       --brand-brass-rgb: 184 134 45;
       --brand-dark: #181a19;
@@ -428,7 +432,7 @@
       const tel = cleanPhone(pro.phone);
       const displayPhone = formatPhoneNumber(pro.phone);
       const phoneHtml = displayPhone
-        ? `<a href="tel:${tel}" class="font-mono text-sm font-bold text-[#3f6e4f] hover:text-[#32583f] hover:underline whitespace-nowrap">${displayPhone}</a>`
+        ? `<a href="tel:${tel}" class="font-mono text-sm font-bold text-brand-blue hover:text-brand-blueHover hover:underline whitespace-nowrap">${displayPhone}</a>`
         : `<span class="text-xs text-[#737b76]">—</span>`;
 
       const spotlightBadge = pro.status === 'spotlight'
@@ -623,7 +627,48 @@
 
     renderFilterPills();
     loadDirectoryListings();
+
+    // Dynamic brand accent controlled from Firestore (directories/washco-pros.themeColor)
+    const FIRESTORE_DIRECTORY_URL =
+      'https://firestore.googleapis.com/v1/projects/kpwebsite-83a6b/databases/(default)/documents/directories/washco-pros';
+
+    function applyBrandAccent(hexColor) {
+      const safe = parseSafeHex(hexColor);
+      const rgb = hexToRgbTuple(safe);
+      if (!safe || !rgb) return;
+      const hover = darkenHex(safe, 0.82);
+      const hoverRgb = hexToRgbTuple(hover);
+      const root = document.documentElement.style;
+      root.setProperty('--brand-accent', safe);
+      root.setProperty('--brand-accent-rgb', rgb);
+      root.setProperty('--brand-blue', safe);
+      root.setProperty('--brand-blue-rgb', rgb);
+      root.setProperty('--brand-emerald', safe);
+      root.setProperty('--brand-emerald-rgb', rgb);
+      if (hover && hoverRgb) {
+        root.setProperty('--brand-accent-hover', hover);
+        root.setProperty('--brand-accent-hover-rgb', hoverRgb);
+        root.setProperty('--brand-blue-hover', hover);
+        root.setProperty('--brand-blue-hover-rgb', hoverRgb);
+      }
+    }
+
+    async function loadDirectoryThemeFromFirestore() {
+      try {
+        const res = await fetch(FIRESTORE_DIRECTORY_URL, { headers: { Accept: 'application/json' } });
+        if (!res.ok) return;
+        const doc = await res.json();
+        const themeColor = parseFirestoreValue(doc?.fields?.themeColor);
+        if (typeof themeColor === 'string') {
+          applyBrandAccent(themeColor);
+        }
+      } catch (err) {
+        // Offline or missing themeColor: silently keep default #3f6e4f
+      }
+    }
+
     loadSiteDesignFromFirestore();
+    loadDirectoryThemeFromFirestore();
   </script>
 </body>
 </html>
