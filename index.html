@@ -472,7 +472,7 @@
       <!-- Modal Body -->
       <div class="p-4 sm:p-6 space-y-4">
         <!-- Landscape 1.75:1 Business Card Canvas Preview -->
-        <div class="w-full rounded-2xl overflow-hidden border border-brand-border bg-[#0c0e11] shadow-2xl shadow-black/60">
+        <div id="card-canvas-wrap" class="w-full rounded-2xl overflow-hidden border border-brand-border bg-[#0c0e11] shadow-2xl shadow-black/60 transition-colors">
           <canvas
             id="card-canvas"
             width="1400"
@@ -481,6 +481,12 @@
             style="aspect-ratio: 1.75 / 1;"
             aria-label="Digital Business Card preview"
           ></canvas>
+        </div>
+
+        <!-- Card Color Theme Picker (6 curated high-contrast themes) -->
+        <div class="flex items-center justify-between gap-3 px-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#9ca3af]">Card Theme</span>
+          <div id="card-theme-picker" class="flex items-center gap-2.5" role="radiogroup" aria-label="Select business card color theme"></div>
         </div>
 
         <!-- Optional Manual Review Rating & Link -->
@@ -847,6 +853,7 @@
         rating: raw.rating !== undefined && raw.rating !== null ? raw.rating : '',
         reviewCount: raw.reviewCount !== undefined && raw.reviewCount !== null ? raw.reviewCount : '',
         reviewsUrl: raw.reviewsUrl || '',
+        cardTheme: String(raw.cardTheme || raw.theme || '').toLowerCase().trim(),
         tags: Array.isArray(raw.tags) ? raw.tags.filter(Boolean) : [],
         photos: Array.isArray(raw.photos) ? raw.photos : []
       };
@@ -869,6 +876,7 @@
     let activeTrade = 'All';
     let searchQuery = '';
     let activeCardPro = null;
+    let activeCardTheme = 'midnight';
     let lastSubmittedSlug = null;
     let spotlightIndex = 0;
     let spotlightTimer = null;
@@ -1720,9 +1728,217 @@
       return raw;
     }
 
-    // Render crisp 1400x800 (1.75:1) executive dark-slate landscape business card onto #card-canvas
+    // 6 curated high-contrast digital business card themes
+    const CARD_THEMES = {
+      midnight: {
+        label: 'Midnight',
+        swatch: '#2563eb',
+        bgStops: ['#0b0d11', '#13171e', '#0d1015'],
+        sheenColor: 'rgba(148, 163, 184, 0.055)',
+        outerBorder: 'rgba(148, 163, 184, 0.2)',
+        innerBorder: 'rgba(255, 255, 255, 0.05)',
+        edgeStops: ['#475569', '#2563eb', '#334155'],
+        pillBg: 'rgba(30, 41, 59, 0.72)',
+        pillBorder: 'rgba(148, 163, 184, 0.28)',
+        pillText: '#e2e8f0',
+        pillDot: '#60a5fa',
+        badgeBg: 'rgba(37, 99, 235, 0.16)',
+        badgeBorder: 'rgba(96, 165, 250, 0.42)',
+        badgeText: '#93c5fd',
+        dividerLine: 'rgba(148, 163, 184, 0.14)',
+        nameColor: '#f8fafc',
+        subtitleColor: '#7da2cc',
+        ruleColor: '#3b82f6',
+        labelColor: '#64748b',
+        phoneColor: '#ffffff',
+        valueColor: '#cbd5e1',
+        qrHousingBg: '#0f1318',
+        qrHousingBorder: 'rgba(148, 163, 184, 0.28)',
+        captionColor: '#f1f5f9',
+        wrapBg: '#0b0d11',
+        wrapBorder: 'rgba(148, 163, 184, 0.28)'
+      },
+      gold: {
+        label: 'Gold',
+        swatch: '#d4af37',
+        bgStops: ['#0e0d0a', '#1b1811', '#100f0b'],
+        sheenColor: 'rgba(212, 175, 55, 0.07)',
+        outerBorder: 'rgba(212, 175, 55, 0.28)',
+        innerBorder: 'rgba(253, 224, 71, 0.07)',
+        edgeStops: ['#856b1c', '#d4af37', '#6b5514'],
+        pillBg: 'rgba(42, 36, 20, 0.78)',
+        pillBorder: 'rgba(212, 175, 55, 0.34)',
+        pillText: '#fef3c7',
+        pillDot: '#fbbf24',
+        badgeBg: 'rgba(212, 175, 55, 0.16)',
+        badgeBorder: 'rgba(251, 191, 36, 0.48)',
+        badgeText: '#fcd34d',
+        dividerLine: 'rgba(212, 175, 55, 0.18)',
+        nameColor: '#fafaf9',
+        subtitleColor: '#e5c158',
+        ruleColor: '#d4af37',
+        labelColor: '#a89a78',
+        phoneColor: '#ffffff',
+        valueColor: '#e7e5e4',
+        qrHousingBg: '#14120c',
+        qrHousingBorder: 'rgba(212, 175, 55, 0.36)',
+        captionColor: '#fef3c7',
+        wrapBg: '#0e0d0a',
+        wrapBorder: 'rgba(212, 175, 55, 0.35)'
+      },
+      forest: {
+        label: 'Forest',
+        swatch: '#10b981',
+        bgStops: ['#07130f', '#0f241c', '#081611'],
+        sheenColor: 'rgba(16, 185, 129, 0.07)',
+        outerBorder: 'rgba(52, 211, 153, 0.24)',
+        innerBorder: 'rgba(16, 185, 129, 0.07)',
+        edgeStops: ['#065f46', '#10b981', '#064e3b'],
+        pillBg: 'rgba(12, 38, 29, 0.8)',
+        pillBorder: 'rgba(52, 211, 153, 0.32)',
+        pillText: '#d1fae5',
+        pillDot: '#34d399',
+        badgeBg: 'rgba(16, 185, 129, 0.16)',
+        badgeBorder: 'rgba(52, 211, 153, 0.45)',
+        badgeText: '#6ee7b7',
+        dividerLine: 'rgba(52, 211, 153, 0.18)',
+        nameColor: '#f0fdf4',
+        subtitleColor: '#6ee7b7',
+        ruleColor: '#10b981',
+        labelColor: '#6b9a87',
+        phoneColor: '#ffffff',
+        valueColor: '#d1fae5',
+        qrHousingBg: '#091813',
+        qrHousingBorder: 'rgba(52, 211, 153, 0.34)',
+        captionColor: '#ecfdf5',
+        wrapBg: '#07130f',
+        wrapBorder: 'rgba(52, 211, 153, 0.3)'
+      },
+      crimson: {
+        label: 'Crimson',
+        swatch: '#dc2626',
+        bgStops: ['#120a0d', '#1f1216', '#130b0e'],
+        sheenColor: 'rgba(239, 68, 68, 0.065)',
+        outerBorder: 'rgba(248, 113, 113, 0.22)',
+        innerBorder: 'rgba(255, 255, 255, 0.05)',
+        edgeStops: ['#7f1d1d', '#dc2626', '#691818'],
+        pillBg: 'rgba(42, 20, 26, 0.78)',
+        pillBorder: 'rgba(248, 113, 113, 0.3)',
+        pillText: '#fee2e2',
+        pillDot: '#f87171',
+        badgeBg: 'rgba(220, 38, 38, 0.18)',
+        badgeBorder: 'rgba(248, 113, 113, 0.45)',
+        badgeText: '#fca5a5',
+        dividerLine: 'rgba(248, 113, 113, 0.16)',
+        nameColor: '#fef2f2',
+        subtitleColor: '#fca5a5',
+        ruleColor: '#dc2626',
+        labelColor: '#a67f86',
+        phoneColor: '#ffffff',
+        valueColor: '#f3d4d8',
+        qrHousingBg: '#160c0f',
+        qrHousingBorder: 'rgba(248, 113, 113, 0.32)',
+        captionColor: '#fee2e2',
+        wrapBg: '#120a0d',
+        wrapBorder: 'rgba(248, 113, 113, 0.3)'
+      },
+      copper: {
+        label: 'Copper',
+        swatch: '#ea580c',
+        bgStops: ['#120e0b', '#201711', '#140f0b'],
+        sheenColor: 'rgba(234, 88, 12, 0.07)',
+        outerBorder: 'rgba(251, 146, 60, 0.24)',
+        innerBorder: 'rgba(255, 255, 255, 0.05)',
+        edgeStops: ['#9a3412', '#ea580c', '#7c2d12'],
+        pillBg: 'rgba(46, 30, 19, 0.78)',
+        pillBorder: 'rgba(251, 146, 60, 0.32)',
+        pillText: '#ffedd5',
+        pillDot: '#fb923c',
+        badgeBg: 'rgba(234, 88, 12, 0.18)',
+        badgeBorder: 'rgba(251, 146, 60, 0.45)',
+        badgeText: '#fdba74',
+        dividerLine: 'rgba(251, 146, 60, 0.16)',
+        nameColor: '#fff7ed',
+        subtitleColor: '#fdba74',
+        ruleColor: '#ea580c',
+        labelColor: '#ab8e78',
+        phoneColor: '#ffffff',
+        valueColor: '#fed7aa',
+        qrHousingBg: '#17110d',
+        qrHousingBorder: 'rgba(251, 146, 60, 0.34)',
+        captionColor: '#ffedd5',
+        wrapBg: '#120e0b',
+        wrapBorder: 'rgba(251, 146, 60, 0.3)'
+      },
+      light: {
+        label: 'Light',
+        swatch: '#f8fafc',
+        bgStops: ['#ffffff', '#f8fafc', '#f1f5f9'],
+        sheenColor: 'rgba(15, 23, 42, 0.025)',
+        outerBorder: 'rgba(15, 23, 42, 0.14)',
+        innerBorder: 'rgba(15, 23, 42, 0.05)',
+        edgeStops: ['#1e293b', '#2563eb', '#334155'],
+        pillBg: 'rgba(241, 245, 249, 0.95)',
+        pillBorder: 'rgba(15, 23, 42, 0.16)',
+        pillText: '#1e293b',
+        pillDot: '#2563eb',
+        badgeBg: 'rgba(37, 99, 235, 0.1)',
+        badgeBorder: 'rgba(37, 99, 235, 0.32)',
+        badgeText: '#1d4ed8',
+        dividerLine: 'rgba(15, 23, 42, 0.1)',
+        nameColor: '#0f172a',
+        subtitleColor: '#2563eb',
+        ruleColor: '#2563eb',
+        labelColor: '#64748b',
+        phoneColor: '#0f172a',
+        valueColor: '#334155',
+        qrHousingBg: '#ffffff',
+        qrHousingBorder: 'rgba(15, 23, 42, 0.14)',
+        captionColor: '#0f172a',
+        wrapBg: '#f8fafc',
+        wrapBorder: 'rgba(15, 23, 42, 0.2)'
+      }
+    };
+
+    const CARD_THEME_KEYS = ['midnight', 'gold', 'forest', 'crimson', 'copper', 'light'];
+
+    function resolveCardThemeKey(themeKey) {
+      const normalized = String(themeKey || '').toLowerCase().trim();
+      return CARD_THEMES[normalized] ? normalized : 'midnight';
+    }
+
+    function renderCardThemeSwatches() {
+      const pickerEl = document.getElementById('card-theme-picker');
+      if (!pickerEl) return;
+      pickerEl.innerHTML = '';
+
+      CARD_THEME_KEYS.forEach((key) => {
+        const theme = CARD_THEMES[key];
+        const isActive = key === activeCardTheme;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', String(isActive));
+        btn.setAttribute('aria-label', `${theme.label} card theme`);
+        btn.title = theme.label;
+        btn.style.backgroundColor = theme.swatch;
+        btn.className = isActive
+          ? 'w-7 h-7 rounded-full border-2 border-white ring-2 ring-brand-sky ring-offset-2 ring-offset-[#15181d] scale-110 transition-all shadow-md'
+          : 'w-6 h-6 rounded-full border border-white/30 hover:border-white hover:scale-105 transition-all opacity-85 hover:opacity-100';
+        btn.addEventListener('click', () => {
+          activeCardTheme = key;
+          renderCardThemeSwatches();
+          if (activeCardPro) {
+            renderBusinessCardCanvas(activeCardPro, activeCardTheme);
+          }
+        });
+        pickerEl.appendChild(btn);
+      });
+    }
+
+    // Render crisp 1400x800 (1.75:1) executive landscape business card onto #card-canvas
     // Used identically by both the on-screen card modal preview and PNG export (Save / Share)
-    function renderBusinessCardCanvas(pro) {
+    function renderBusinessCardCanvas(pro, themeKey = activeCardTheme) {
       const canvas = document.getElementById('card-canvas');
       if (!canvas) return null;
       const ctx = canvas.getContext('2d');
@@ -1731,42 +1947,52 @@
       if (canvas.width !== W) canvas.width = W;
       if (canvas.height !== H) canvas.height = H;
 
+      const resolvedKey = resolveCardThemeKey(themeKey);
+      const t = CARD_THEMES[resolvedKey];
+
+      // Sync modal preview frame with selected theme
+      const canvasWrap = document.getElementById('card-canvas-wrap');
+      if (canvasWrap) {
+        canvasWrap.style.backgroundColor = t.wrapBg;
+        canvasWrap.style.borderColor = t.wrapBorder;
+      }
+
       ctx.clearRect(0, 0, W, H);
 
-      // Refined dark-slate brushed metal background gradient
+      // Theme brushed background gradient
       const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-      bgGrad.addColorStop(0, '#0b0d11');
-      bgGrad.addColorStop(0.5, '#13171e');
-      bgGrad.addColorStop(1, '#0d1015');
+      bgGrad.addColorStop(0, t.bgStops[0]);
+      bgGrad.addColorStop(0.5, t.bgStops[1]);
+      bgGrad.addColorStop(1, t.bgStops[2]);
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle diagonal metallic sheen
+      // Subtle diagonal sheen
       const sheen = ctx.createLinearGradient(W * 0.2, 0, W, H * 0.9);
       sheen.addColorStop(0, 'rgba(255, 255, 255, 0)');
-      sheen.addColorStop(0.48, 'rgba(148, 163, 184, 0.05)');
-      sheen.addColorStop(0.54, 'rgba(255, 255, 255, 0.025)');
+      sheen.addColorStop(0.48, t.sheenColor);
+      sheen.addColorStop(0.54, t.sheenColor);
       sheen.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = sheen;
       ctx.fillRect(0, 0, W, H);
 
       // Outer subtle border frame
       drawRoundedRect(ctx, 24, 24, W - 48, H - 48, 28);
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+      ctx.strokeStyle = t.outerBorder;
       ctx.lineWidth = 2;
       ctx.stroke();
 
       // Subtle inner hairline frame
       drawRoundedRect(ctx, 34, 34, W - 68, H - 68, 22);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.strokeStyle = t.innerBorder;
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Refined muted steel-blue / slate left edge accent
+      // Refined left edge accent
       const edgeGrad = ctx.createLinearGradient(0, 24, 0, H - 24);
-      edgeGrad.addColorStop(0, '#475569');
-      edgeGrad.addColorStop(0.5, '#3b5b82');
-      edgeGrad.addColorStop(1, '#334155');
+      edgeGrad.addColorStop(0, t.edgeStops[0]);
+      edgeGrad.addColorStop(0.5, t.edgeStops[1]);
+      edgeGrad.addColorStop(1, t.edgeStops[2]);
       drawRoundedRect(ctx, 24, 24, 14, H - 48, 7);
       ctx.fillStyle = edgeGrad;
       ctx.fill();
@@ -1781,22 +2007,22 @@
       ctx.font = '800 20px Inter, system-ui, sans-serif';
       const leftPillW = Math.ceil(ctx.measureText(verifiedText).width) + 64;
       drawRoundedRect(ctx, padX, topBarY, leftPillW, topBarH, 27);
-      ctx.fillStyle = 'rgba(30, 41, 59, 0.72)';
+      ctx.fillStyle = t.pillBg;
       ctx.fill();
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+      ctx.strokeStyle = t.pillBorder;
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(padX + 26, topBarY + topBarH / 2, 6, 0, Math.PI * 2);
-      ctx.fillStyle = pro.status === 'spotlight' ? '#f59e0b' : pro.status === 'featured' ? '#10b981' : '#60a5fa';
+      ctx.fillStyle = pro.status === 'spotlight' ? '#f59e0b' : pro.status === 'featured' ? '#10b981' : t.pillDot;
       ctx.fill();
 
-      ctx.fillStyle = '#e2e8f0';
+      ctx.fillStyle = t.pillText;
       ctx.textBaseline = 'middle';
       ctx.fillText(verifiedText, padX + 42, topBarY + topBarH / 2 + 1);
 
-      // Right pill: ★ SPOTLIGHT / ★ FEATURED / LOCAL
+      // Right pill: ★ SPOTLIGHT / ★ FEATURED / LOCAL PRO
       const isSpotlight = pro.status === 'spotlight';
       const isFeatured = pro.status === 'featured';
       const rightBadgeText = isSpotlight ? '★ SPOTLIGHT' : isFeatured ? '★ FEATURED' : 'LOCAL PRO';
@@ -1804,27 +2030,33 @@
       const rightBadgeW = Math.ceil(ctx.measureText(rightBadgeText).width) + 46;
       const rightBadgeX = W - padX - rightBadgeW;
       drawRoundedRect(ctx, rightBadgeX, topBarY, rightBadgeW, topBarH, 27);
+
+      const useLightBadge = resolvedKey === 'light';
       ctx.fillStyle = isSpotlight
-        ? 'rgba(245, 158, 11, 0.16)'
+        ? (useLightBadge ? 'rgba(217, 119, 6, 0.14)' : 'rgba(245, 158, 11, 0.16)')
         : isFeatured
-          ? 'rgba(16, 185, 129, 0.14)'
-          : 'rgba(51, 65, 85, 0.6)';
+          ? (useLightBadge ? 'rgba(5, 150, 105, 0.12)' : 'rgba(16, 185, 129, 0.14)')
+          : t.badgeBg;
       ctx.fill();
       ctx.strokeStyle = isSpotlight
-        ? 'rgba(245, 158, 11, 0.48)'
+        ? (useLightBadge ? 'rgba(217, 119, 6, 0.45)' : 'rgba(245, 158, 11, 0.48)')
         : isFeatured
-          ? 'rgba(16, 185, 129, 0.4)'
-          : 'rgba(148, 163, 184, 0.28)';
+          ? (useLightBadge ? 'rgba(5, 150, 105, 0.4)' : 'rgba(16, 185, 129, 0.4)')
+          : t.badgeBorder;
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.fillStyle = isSpotlight ? '#fcd34d' : isFeatured ? '#6ee7b7' : '#cbd5e1';
+      ctx.fillStyle = isSpotlight
+        ? (useLightBadge ? '#b45309' : '#fcd34d')
+        : isFeatured
+          ? (useLightBadge ? '#047857' : '#6ee7b7')
+          : t.badgeText;
       ctx.fillText(rightBadgeText, rightBadgeX + 23, topBarY + topBarH / 2 + 1);
       ctx.textBaseline = 'alphabetic';
 
       // Subtle hairline rule beneath top bar
       const topRuleY = topBarY + topBarH + 26;
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.strokeStyle = t.dividerLine;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(padX, topRuleY);
@@ -1865,9 +2097,9 @@
 
       // Contact rows: large, crisp, balanced (no bio paragraph on the card face!)
       const contactRows = [
-        { label: 'PHONE', value: formatPhoneNumber(pro.phone), font: '800 40px Inter, system-ui, sans-serif', color: '#ffffff', rowH: 68 },
-        { label: 'WEB', value: formatWebsiteLabel(pro.website), font: '600 30px Inter, system-ui, sans-serif', color: '#cbd5e1', rowH: 56 },
-        { label: 'AREA', value: (pro.address || pro.city || '').trim(), font: '500 28px Inter, system-ui, sans-serif', color: '#cbd5e1', rowH: 52 }
+        { label: 'PHONE', value: formatPhoneNumber(pro.phone), font: '800 40px Inter, system-ui, sans-serif', color: t.phoneColor, rowH: 68 },
+        { label: 'WEB', value: formatWebsiteLabel(pro.website), font: '600 30px Inter, system-ui, sans-serif', color: t.valueColor, rowH: 56 },
+        { label: 'AREA', value: (pro.address || pro.city || '').trim(), font: '500 28px Inter, system-ui, sans-serif', color: t.valueColor, rowH: 52 }
       ].filter(r => r.value);
 
       const contactGap = contactRows.length > 0 ? 46 : 0;
@@ -1877,7 +2109,7 @@
       let cursorY = Math.round(bodyCenterY - totalLeftH / 2) + Math.round(nameFontSize * 0.85);
 
       // Business Name headline
-      ctx.fillStyle = '#f8fafc';
+      ctx.fillStyle = t.nameColor;
       ctx.font = `900 ${nameFontSize}px Inter, system-ui, sans-serif`;
       nameLines.forEach((line, idx) => {
         ctx.fillText(line, leftX, cursorY);
@@ -1886,7 +2118,7 @@
 
       // Clear medium-weight Trade subtitle directly beneath name
       cursorY += Math.round(nameFontSize * 0.15) + subtitleGap + 28;
-      ctx.fillStyle = '#7da2cc';
+      ctx.fillStyle = t.subtitleColor;
       ctx.font = '600 32px Inter, system-ui, sans-serif';
       const fittedTrade = wrapCanvasText(ctx, tradeSubtitle, leftMaxW, 1)[0] || tradeSubtitle;
       ctx.fillText(fittedTrade, leftX, cursorY);
@@ -1894,7 +2126,7 @@
       // Refined divider rule
       cursorY += ruleGap;
       drawRoundedRect(ctx, leftX, cursorY, 96, ruleH, 3);
-      ctx.fillStyle = isSpotlight ? '#d97706' : '#4f739e';
+      ctx.fillStyle = t.ruleColor;
       ctx.fill();
 
       // Contact Block (PHONE, WEB, AREA — large, crisp, aligned)
@@ -1904,7 +2136,7 @@
         const valueMaxWidth = leftMaxW - labelColWidth;
 
         contactRows.forEach((row) => {
-          ctx.fillStyle = '#64748b';
+          ctx.fillStyle = t.labelColor;
           ctx.font = '800 18px Inter, system-ui, sans-serif';
           ctx.fillText(row.label, leftX, cursorY - 2);
 
@@ -1917,15 +2149,15 @@
       }
 
       // ---------- RIGHT COLUMN (~35% WIDTH): LARGE FRAMED QR CODE ----------
+      // QR code background stays pure white with crisp dark contrast on every theme
       const captionBlockH = 54;
       const qrOuterY = Math.round(bodyCenterY - (qrOuterSize + captionBlockH) / 2);
 
-      // Subtle framed dark housing around white QR code square
       ctx.save();
       drawRoundedRect(ctx, qrOuterX, qrOuterY, qrOuterSize, qrOuterSize, 28);
-      ctx.fillStyle = '#0f1318';
+      ctx.fillStyle = t.qrHousingBg;
       ctx.fill();
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+      ctx.strokeStyle = t.qrHousingBorder;
       ctx.lineWidth = 2;
       ctx.stroke();
       ctx.restore();
@@ -1936,7 +2168,7 @@
       // Crisp centered caption underneath QR code
       const captionCenterX = qrOuterX + qrOuterSize / 2;
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#f1f5f9';
+      ctx.fillStyle = t.captionColor;
       ctx.font = '800 22px Inter, system-ui, sans-serif';
       ctx.fillText('SCAN TO VISIT', captionCenterX, qrOuterY + qrOuterSize + 40);
       ctx.textAlign = 'left';
@@ -1945,7 +2177,7 @@
     }
 
     function getCanvasPngBlob(pro) {
-      const canvas = renderBusinessCardCanvas(pro);
+      const canvas = renderBusinessCardCanvas(pro, activeCardTheme);
       if (!canvas) return Promise.resolve(null);
       return new Promise((resolve) => {
         canvas.toBlob((blob) => resolve(blob), 'image/png', 1.0);
@@ -2009,6 +2241,9 @@
     // Open Digital Business Card Modal
     function openCardModal(pro) {
       activeCardPro = pro;
+      activeCardTheme = resolveCardThemeKey(pro.cardTheme);
+      renderCardThemeSwatches();
+
       document.getElementById('card-url-pill').textContent = `washcopros.com/${pro.slug}`;
       const featuredBadge = document.getElementById('card-featured-badge');
       const isSpotlightPro = pro.status === 'spotlight';
