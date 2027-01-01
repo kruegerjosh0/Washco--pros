@@ -630,8 +630,7 @@
       });
     }
 
-    // Paste your real Formspree endpoint below (replace YOUR_FORM_ID)
-    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xvzyorqq';
 
     const SIGNUP_CARD_THEMES = [
       { key: 'midnight', label: 'Midnight', swatch: '#2563eb' },
@@ -699,6 +698,30 @@
       const cardThemeMeta = SIGNUP_CARD_THEMES.find(t => t.key === cardThemeKey);
       const cardThemeLabel = cardThemeMeta ? cardThemeMeta.label : cardThemeKey;
 
+      const slug = String(businessName || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 60) || `listing-${Date.now()}`;
+
+      const adminImportObject = {
+        slug,
+        businessName,
+        name: businessName,
+        ownerName,
+        trade,
+        city,
+        phone,
+        email,
+        website,
+        bio,
+        referredBy,
+        cardTheme: cardThemeKey,
+        status: 'pending',
+        reportedHidden: false,
+        tags: []
+      };
+
       const emailPayload = {
         _subject: 'New WashCo Pros Listing Submission',
         'Owner / Contact Name': ownerName,
@@ -707,10 +730,11 @@
         'Phone': phone,
         'City': city,
         'Email': email || '(not provided)',
-        'Website/Facebook': website || '(not provided)',
-        'Short Bio': bio || '(not provided)',
+        'Website': website || '(not provided)',
+        'Bio': bio || '(not provided)',
         'Who Referred You': referredBy || '(none)',
-        'Selected Card Color Theme': cardThemeLabel
+        'Card Color Theme': cardThemeLabel,
+        admin_import_json: JSON.stringify(adminImportObject, null, 2)
       };
 
       if (submitBtn) {
