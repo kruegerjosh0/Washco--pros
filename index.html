@@ -376,34 +376,28 @@
         <!-- Populated dynamically via JS -->
       </div>
 
-      <!-- Compact Category Highlight Strips (shown when viewing "All") -->
-      <div id="highlighted-strips" class="hidden space-y-8 mb-10">
-        <!-- Populated dynamically via JS -->
-      </div>
-
-      <!-- Results Count -->
+      <!-- Level 2: Paid Showcase (Spotlight + Featured + Active Trial — 2-color custom cards ONLY) -->
       <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#4b524e] mb-4">
         <span id="results-label">Showing all listings</span>
         <span id="results-count" class="text-[#141715] font-bold">0 Listings</span>
       </div>
 
-      <!-- Featured Pros Container (large prominent cards) -->
-      <div id="featured-section" class="mb-10">
+      <div id="featured-section">
         <div class="flex items-center gap-2 mb-4">
-          <span class="px-2.5 py-0.5 rounded-md bg-white border border-[#d6dad8] text-[#141715] text-[11px] font-extrabold uppercase tracking-wider">
-            ★ Featured Local Pros
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#181a19] border border-brand-brass/60 text-[#facc15] text-[11px] font-extrabold uppercase tracking-wider">
+            ★ Spotlight &amp; Featured Showcase
           </span>
           <div class="h-px flex-1 bg-[#d6dad8]"></div>
         </div>
-        <div id="featured-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+        <div id="featured-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
 
-        <!-- Safe fallback when zero featured pros match or Firestore returns empty/error -->
+        <!-- Safe fallback when zero paid showcase listings match or Firestore returns empty/error -->
         <div id="featured-open-fallback" class="hidden rounded-2xl bg-white border border-dashed border-[#c2c8c4] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p class="text-xs font-extrabold uppercase tracking-wider text-brand-blue mb-1">★ Featured Spots Open</p>
-            <h3 class="text-lg sm:text-xl font-black text-[#141715] leading-snug">Want your business pinned right here?</h3>
+            <h3 class="text-lg sm:text-xl font-black text-[#141715] leading-snug">Want your business featured right here?</h3>
             <p class="text-sm text-[#4b524e] mt-1 max-w-xl">
-              Featured spots have limited availability per trade. Claim a top spot or enter to win a Free 3-Month Featured Spot.
+              Featured and Spotlight placements include a custom dark/light 2-color card and top visibility in your category.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -417,16 +411,38 @@
         </div>
       </div>
 
-      <!-- Standard Pros Container (small compact cards for active/free listings) -->
+      <!-- Empty State (shown when zero listings match across both Paid Showcase and Full Directory) -->
+      <div id="empty-state" class="hidden mt-8 text-center py-16 px-4 rounded-2xl bg-white border border-dashed border-[#d6dad8]">
+        <p class="text-lg font-bold text-[#141715] mb-1">No local pros found for that filter.</p>
+        <p class="text-sm text-[#4b524e] mb-4">Try clearing your search or switching back to All trades.</p>
+        <button id="btn-reset-filters" type="button" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-sm transition-colors">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== LEVEL 3: FULL DIRECTORY (FREE BASIC LISTINGS ONLY) ===================== -->
+    <section id="full-directory" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 sm:pt-12 sm:pb-16 border-t border-[#d6dad8]">
       <div id="standard-section">
-        <div id="standard-header" class="flex items-center gap-2 mb-4 hidden">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#4b524e]">More Local Pros</span>
-          <div class="h-px flex-1 bg-[#d6dad8]"></div>
+        <div id="standard-header" class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5 hidden">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-black text-[#141715] tracking-tight">Full Directory</h2>
+              <span class="px-2 py-0.5 rounded-full bg-white border border-[#d6dad8] text-[10px] font-bold uppercase tracking-wider text-[#4b524e]">Free Basic Listings</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#4b524e] mt-1">
+              Every approved local business in Washington County and surrounding areas &mdash; direct contact, zero lead selling.
+            </p>
+          </div>
+          <a href="directory.html" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-[#f9faf9] border border-[#d6dad8] text-[#141715] font-bold text-xs sm:text-sm transition-colors shrink-0">
+            View Full Local Directory
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </a>
         </div>
         <div id="standard-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
-      <!-- View Full Local Directory Link -->
+      <!-- Compact directory link when standard section header is hidden -->
       <div class="mt-8 pt-6 border-t border-[#d6dad8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p class="text-xs sm:text-sm text-[#4b524e]">
           Looking for a quick compact list of every local business name and phone number?
@@ -435,15 +451,6 @@
           View Full Local Directory
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
         </a>
-      </div>
-
-      <!-- Empty State -->
-      <div id="empty-state" class="hidden text-center py-16 px-4 rounded-2xl bg-white border border-dashed border-[#d6dad8]">
-        <p class="text-lg font-bold text-[#141715] mb-1">No local pros found for that filter.</p>
-        <p class="text-sm text-[#4b524e] mb-4">Try clearing your search or switching back to All trades.</p>
-        <button id="btn-reset-filters" type="button" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-sm transition-colors">
-          Reset Filters
-        </button>
       </div>
     </section>
 
@@ -661,11 +668,9 @@
 
     // Public directory strictly shows ONLY manually approved statuses: spotlight, featured, active
     // pending, removed, hidden, and reportedHidden === true are strictly excluded
-    const VISIBLE_STATUSES = new Set(['spotlight', 'featured', 'active']);
+    const VISIBLE_STATUSES = new Set(['spotlight', 'featured', 'trial', 'active']);
     const EXCLUDED_STATUSES = new Set(['pending', 'removed', 'hidden']);
     const SPOTLIGHT_BANNER_CAP = 8;
-    const FEATURED_SLOT_CAP = 4;
-    const HIGHLIGHT_STRIP_CAP = 4;
 
     // Unified directory types & sub-categories (same Firestore collection: directories/washco-pros/listings)
     const DIRECTORY_TYPES = [
@@ -770,7 +775,7 @@
     }
 
     function isHighlightedListing(pro) {
-      return isPubliclyVisible(pro) && (pro.isHighlighted === true || pro.isSpotlight === true || pro.status === 'spotlight' || pro.status === 'featured');
+      return isPubliclyVisible(pro) && (pro.isHighlighted === true || pro.isSpotlight === true || pro.status === 'spotlight' || pro.status === 'featured' || pro.status === 'trial');
     }
 
     // Legacy TRADES array kept for fallback compatibility
@@ -1082,7 +1087,6 @@
 
     // DOM References
     const directoryTypePillsEl = document.getElementById('directory-type-pills');
-    const highlightedStripsEl = document.getElementById('highlighted-strips');
     const filterPillsEl = document.getElementById('filter-pills');
     const searchInputEl = document.getElementById('search-input');
     const featuredSectionEl = document.getElementById('featured-section');
@@ -1364,93 +1368,147 @@
 
       if (isFeatured) {
         const card = document.createElement('article');
-        const bannerImgUrl = getTradeHeroUrl(pro.trade, pro.heroImageUrl);
         const safeLogoUrl = safeHttpUrl(pro.logoUrl);
         const safeCardImgUrl = safeHttpUrl(pro.businessCardImageUrl);
 
-        card.className = isSpotlight
-          ? 'featured-glow relative overflow-hidden rounded-3xl bg-white border border-brand-brass/70 hover:border-brand-brass p-4 sm:p-5 flex flex-col justify-between transition-all'
-          : 'featured-glow relative overflow-hidden rounded-3xl bg-white border border-[#d6dad8] hover:border-[#b8bfbb] p-4 sm:p-5 flex flex-col justify-between transition-all';
+        // Resolve Krueger OS 2-color dark/light theme from saved listing colors
+        const resolvedBaseKey = resolveCardBaseKey(pro.cardBase || 'dark');
+        const isWhite = resolvedBaseKey === 'white';
+        const primaryInput = pro.primaryColor || pro.accentColor || pro.cardTheme || '#3f6e4f';
+        const accentSpec = resolveCardAccentSpec(primaryInput);
+        const primaryHex = parseSafeHex(accentSpec.color) || '#3f6e4f';
+        const secondaryHex = parseSafeHex(pro.secondaryColor) || primaryHex;
 
-        const tagsHtml = (Array.isArray(pro.tags) && pro.tags.length > 0)
-          ? `<div class="flex flex-wrap items-center gap-1.5 mt-4">${pro.tags.map(tag =>
-              `<span class="px-2.5 py-1 rounded-full bg-[#f3f4f3] border border-[#d6dad8] text-[11px] font-semibold text-[#141715]">${escapeHtml(tag)}</span>`
-            ).join('')}</div>`
-          : '';
+        const accentText = isWhite
+          ? accentSpec.textOnWhite
+          : (getContrastTextColor(primaryHex) === '#111827' ? primaryHex : (lightenHex(primaryHex, 0.25) || accentSpec.textOnBlack));
+        const secondaryText = isWhite
+          ? (darkenHex(secondaryHex, 0.78) || secondaryHex)
+          : (getContrastTextColor(secondaryHex) === '#111827' ? secondaryHex : (lightenHex(secondaryHex, 0.26) || secondaryHex));
+        const titleColor = isWhite
+          ? (parseSafeHex(pro.primaryColor) ? (darkenHex(primaryHex, 0.72) || '#111827') : '#111827')
+          : accentText;
+        const primaryBtnText = getContrastTextColor(primaryHex);
+
+        card.className = 'relative overflow-hidden rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-lg shadow-black/15 transition-transform duration-200 hover:-translate-y-0.5';
+        card.style.background = isWhite
+          ? '#ffffff'
+          : 'linear-gradient(135deg, #1a1f24 0%, #13171b 55%, #0e1114 100%)';
+        card.style.border = isSpotlight
+          ? '1px solid rgba(250,204,21,0.65)'
+          : (isWhite ? '1px solid rgba(15,23,42,0.14)' : '1px solid rgba(255,255,255,0.12)');
+
+        const innerBorderClass = isWhite
+          ? 'pointer-events-none absolute inset-2.5 rounded-xl border border-black/[0.08]'
+          : 'pointer-events-none absolute inset-2.5 rounded-xl border border-white/10';
+        const primaryTextClass = isWhite ? 'text-[#141715]' : 'text-white';
+        const mutedTextClass = isWhite ? 'text-[#4b524e]' : 'text-[#cbd5e1]';
+        const subtlePillClass = isWhite
+          ? 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/[0.04] border border-black/[0.1] text-[10px] font-extrabold uppercase tracking-wider text-[#334155]'
+          : 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-extrabold uppercase tracking-wider text-[#e5e7eb]';
+        const ghostBtnClass = isWhite
+          ? 'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#f3f4f3] hover:bg-[#e7e9e8] border border-[#d6dad8] text-[#141715] font-bold text-xs transition-colors'
+          : 'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-bold text-xs transition-colors';
+        const tagClass = isWhite
+          ? 'px-2.5 py-0.5 rounded-full bg-black/[0.04] border border-black/[0.1] text-[11px] font-semibold text-[#1e293b]'
+          : 'px-2.5 py-0.5 rounded-full bg-white/[0.08] border border-white/15 text-[11px] font-semibold text-[#e2e8f0]';
+
+        // Right badge: Gold ★ SPOTLIGHT strictly for spotlight ($12.99/mo), subtle FEATURED pill otherwise
+        const rightBadgeHtml = isSpotlight
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#facc15]/15 border border-[#facc15]/75 text-[10px] font-black uppercase tracking-wider ${isWhite ? 'text-[#92400e] bg-[#fef3c7]' : 'text-[#facc15]'}">★ Spotlight</span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider" style="background-color: ${primaryHex}1f; border: 1px solid ${primaryHex}66; color: ${accentText};">★ Featured</span>`;
 
         const logoOverlayHtml = safeLogoUrl
-          ? `<img src="${escapeHtml(safeLogoUrl)}" alt="${escapeHtml(pro.businessName)} logo" loading="lazy" class="absolute bottom-2.5 right-2.5 w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover bg-white shadow-md ring-2 ring-white border border-[#d6dad8]" onerror="this.remove()" />`
+          ? `<img src="${escapeHtml(safeLogoUrl)}" alt="${escapeHtml(pro.businessName)} logo" loading="lazy" class="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover bg-white shadow-md ${isWhite ? 'border border-[#d6dad8]' : 'border border-white/20'}" onerror="this.remove()" />`
           : '';
 
         const cardThumbHtml = safeCardImgUrl
-          ? `<button type="button" data-open-card="true" title="View physical &amp; digital business card" class="shrink-0 block rounded-lg overflow-hidden border border-[#d6dad8] hover:border-brand-blue bg-[#f3f4f3] transition-colors">
-               <img src="${escapeHtml(safeCardImgUrl)}" alt="${escapeHtml(pro.businessName)} business card" loading="lazy" class="w-12 h-8 object-cover block" onerror="this.parentElement.remove()" />
+          ? `<button type="button" data-open-card="true" title="View physical &amp; digital business card" class="shrink-0 block rounded-lg overflow-hidden border ${isWhite ? 'border-[#d6dad8]' : 'border-white/20'} hover:opacity-90 transition-opacity">
+               <img src="${escapeHtml(safeCardImgUrl)}" alt="${escapeHtml(pro.businessName)} business card" loading="lazy" class="w-11 h-7 object-cover block" onerror="this.parentElement.remove()" />
              </button>`
           : '';
 
-        // Rich golden yellow badge reserved strictly for spotlight listings
-        const bannerBadgeHtml = isSpotlight
-          ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#181a19]/92 backdrop-blur-sm border border-brand-brass/80 text-[#facc15] text-[10px] font-black uppercase tracking-wider">★ Spotlight</span>`
-          : '';
-
-        // Optional "Now Booking / Promo Line" highlight strip strictly for spotlight listings
+        // Optional "Now Booking / Promo Line" strictly for spotlight listings
         const promoStripHtml = (isSpotlight && pro.promoLine)
-          ? `<div class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef3c7] border border-brand-brass/65 text-[#92400e] text-xs font-bold">
-               <span class="w-1.5 h-1.5 rounded-full bg-brand-brass shrink-0" aria-hidden="true"></span>
+          ? `<div class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${isWhite ? 'bg-[#fef3c7] border border-brand-brass/65 text-[#92400e]' : 'bg-[#facc15]/15 border border-[#facc15]/50 text-[#fde047]'} text-xs font-bold">
+               <span class="w-1.5 h-1.5 rounded-full bg-[#facc15] shrink-0" aria-hidden="true"></span>
                <span>${escapeHtml(pro.promoLine)}</span>
              </div>`
           : '';
 
-        // Optional specialOffer pill shown on featured/spotlight cards when present (avoid duplicating promoLine)
+        // Optional specialOffer pill shown when present (avoid duplicating promoLine)
         const offerStripHtml = (pro.specialOffer && pro.specialOffer !== (isSpotlight ? pro.promoLine : ''))
-          ? `<div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eef5f0] border border-brand-emerald/35 text-[#2d543a] text-xs font-bold">
-               <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald shrink-0" aria-hidden="true"></span>
+          ? `<div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${isWhite ? 'bg-[#eef5f0] border border-brand-emerald/35 text-[#2d543a]' : 'bg-white/10 border border-white/20 text-[#e2e8f0]'} text-xs font-bold">
+               <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${primaryHex};" aria-hidden="true"></span>
                <span>${escapeHtml(pro.specialOffer)}</span>
              </div>`
           : '';
 
+        const tagsHtml = (Array.isArray(pro.tags) && pro.tags.length > 0)
+          ? `<div class="flex flex-wrap items-center gap-1.5 mt-3">${pro.tags.map(tag =>
+              `<span class="${tagClass}">${escapeHtml(tag)}</span>`
+            ).join('')}</div>`
+          : '';
+
         const optionalMetaHtml = buildOptionalMetaHtml(pro, false);
+        const styledMetaHtml = optionalMetaHtml
+          ? optionalMetaHtml.replace(/text-\[#4b524e\]/g, mutedTextClass)
+          : '';
+
+        const displayPhone = formatPhoneNumber(pro.phone);
 
         card.innerHTML = `
-          <div>
-            <!-- Top Banner Image (custom heroImageUrl or curated category fallback) -->
-            <div class="relative h-40 sm:h-44 rounded-2xl overflow-hidden bg-[#e7e9e8] mb-4 border border-[#d6dad8]">
-              <img src="${escapeHtml(bannerImgUrl)}" alt="${escapeHtml(pro.trade)} by ${escapeHtml(pro.businessName)}" loading="lazy" class="w-full h-full object-cover" onerror="this.src='${TRADE_HERO_IMAGES.Default}'" />
-              <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: linear-gradient(180deg, rgba(24,26,25,0.16) 0%, rgba(24,26,25,0.08) 48%, rgba(24,26,25,0.62) 100%);"></div>
-              ${bannerBadgeHtml}
+          <!-- Subtle inner hairline border -->
+          <div aria-hidden="true" class="${innerBorderClass}"></div>
+          <!-- Bold left vertical 2-color accent bar -->
+          <div aria-hidden="true" class="pointer-events-none absolute left-2.5 top-2.5 bottom-2.5 w-2 rounded-full" style="background: linear-gradient(180deg, ${primaryHex} 0%, ${secondaryHex} 100%);"></div>
+
+          <div class="relative z-10 pl-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="${subtlePillClass}">
+                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${primaryHex};"></span>
+                WashCo Pros &bull; Verified Local
+              </span>
+              ${rightBadgeHtml}
+            </div>
+
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tight leading-tight break-words" style="color: ${titleColor};">${escapeHtml(pro.businessName)}</h3>
+                <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wide mt-0.5" style="color: ${secondaryText};">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
+                ${buildRatingLineHtml(pro, 'mt-1.5', isWhite)}
+              </div>
               ${logoOverlayHtml}
             </div>
 
-            <div class="px-1">
-              <h3 class="font-black text-[#141715] text-xl sm:text-2xl tracking-tight leading-snug">${escapeHtml(pro.businessName)}</h3>
-              ${buildRatingLineHtml(pro, 'mt-1', true)}
-              <p class="text-xs sm:text-sm font-bold text-brand-blue mt-0.5">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
-              ${optionalMetaHtml}
-              ${promoStripHtml}
-              ${offerStripHtml}
-              ${pro.bio ? `<p class="text-sm text-[#4b524e] leading-relaxed mt-3">${escapeHtml(pro.bio)}</p>` : ''}
-              ${tagsHtml}
-            </div>
+            <div class="w-12 h-1 rounded-full my-3" style="background: linear-gradient(90deg, ${primaryHex} 0%, ${secondaryHex} 100%);"></div>
+
+            ${tel ? `<p class="text-lg sm:text-xl font-black tracking-tight ${primaryTextClass}">${escapeHtml(displayPhone)}</p>` : ''}
+            ${styledMetaHtml}
+            ${promoStripHtml}
+            ${offerStripHtml}
+            ${pro.bio ? `<p class="text-sm leading-relaxed mt-2.5 ${mutedTextClass}">${escapeHtml(pro.bio)}</p>` : ''}
+            ${tagsHtml}
           </div>
 
-          <div class="mt-5 pt-4 border-t border-[#e3e6e4] px-1 flex flex-wrap items-center gap-2">
+          <div class="relative z-10 pl-4 mt-5 pt-4 border-t ${isWhite ? 'border-black/[0.08]' : 'border-white/10'} flex flex-wrap items-center gap-2">
             ${tel ? `
-              <a href="tel:${tel}" data-track-call="true" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white font-extrabold text-xs transition-colors">
+              <a href="tel:${tel}" data-track-call="true" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl font-extrabold text-xs shadow-sm transition-opacity hover:opacity-90" style="background-color: ${primaryHex}; color: ${primaryBtnText};">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
                 Call
               </a>
-              <a href="sms:${tel}" data-track-text="true" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#f3f4f3] hover:bg-[#e7e9e8] border border-[#d6dad8] text-[#141715] font-bold text-xs transition-colors">
+              <a href="sms:${tel}" data-track-text="true" class="${ghostBtnClass}">
                 Text
               </a>
             ` : ''}
             ${webUrl ? `
-              <a href="${webUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#f3f4f3] hover:bg-[#e7e9e8] border border-[#d6dad8] text-[#141715] font-bold text-xs transition-colors">
+              <a href="${webUrl}" target="_blank" rel="noopener noreferrer" class="${ghostBtnClass}">
                 Website
               </a>
             ` : ''}
             <div class="ml-auto flex items-center gap-2">
               ${cardThumbHtml}
-              <button type="button" data-open-card="true" class="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl bg-white hover:bg-[#f3f4f3] border border-[#d6dad8] text-[#141715] font-bold text-xs transition-colors">
+              <button type="button" data-open-card="true" class="${ghostBtnClass}">
                 Open Digital Card
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
               </button>
@@ -1858,107 +1916,13 @@
       if (restartTimer) startSpotlightRotation();
     }
 
-    // Compact category Highlighted strip shown when viewing "All" (up to 4 isHighlighted per directoryType)
-    function renderHighlightedStrips(eligible) {
-      if (!highlightedStripsEl) return;
-      if (activeDirectoryType !== 'all' || activeTrade !== 'All' || searchQuery.trim()) {
-        highlightedStripsEl.classList.add('hidden');
-        highlightedStripsEl.innerHTML = '';
-        return;
-      }
-
-      const groupsWithHighlights = DIRECTORY_TYPES
-        .filter(dt => dt.key !== 'all')
-        .map(dt => {
-          const items = eligible
-            .filter(p => p.directoryType === dt.key && isHighlightedListing(p))
-            .sort((a, b) => ((a.isSpotlight || a.status === 'spotlight') ? 0 : 1) - ((b.isSpotlight || b.status === 'spotlight') ? 0 : 1))
-            .slice(0, HIGHLIGHT_STRIP_CAP);
-          return { ...dt, items };
-        })
-        .filter(g => g.items.length > 0);
-
-      if (groupsWithHighlights.length === 0) {
-        highlightedStripsEl.classList.add('hidden');
-        highlightedStripsEl.innerHTML = '';
-        return;
-      }
-
-      highlightedStripsEl.innerHTML = '';
-      groupsWithHighlights.forEach(group => {
-        const block = document.createElement('div');
-        block.className = 'space-y-3';
-
-        const header = document.createElement('div');
-        header.className = 'flex items-center justify-between gap-3';
-        header.innerHTML = `
-          <div class="flex items-center gap-2 min-w-0">
-            <h2 class="text-sm sm:text-base font-black text-[#141715] tracking-tight">${escapeHtml(group.label)}</h2>
-            <span class="px-2 py-0.5 rounded-full bg-white border border-[#d6dad8] text-[10px] font-bold uppercase tracking-wider text-[#4b524e]">Highlighted</span>
-          </div>
-          <button type="button" data-view-all-type="${escapeHtml(group.key)}" class="shrink-0 text-xs sm:text-sm font-bold text-brand-blue hover:text-brand-blueHover transition-colors whitespace-nowrap">
-            View all &rarr;
-          </button>
-        `;
-        header.querySelector('[data-view-all-type]').addEventListener('click', () => {
-          jumpToDirectoryType(group.key);
-        });
-        block.appendChild(header);
-
-        const row = document.createElement('div');
-        row.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3';
-        group.items.forEach(pro => {
-          const tel = cleanPhone(pro.phone);
-          const isSpot = pro.isSpotlight === true || pro.status === 'spotlight';
-          const chip = document.createElement('article');
-          chip.className = isSpot
-            ? 'rounded-2xl bg-white border border-brand-brass/70 hover:border-brand-brass p-3.5 flex flex-col justify-between gap-2.5 shadow-sm shadow-black/[0.03] transition-colors'
-            : 'rounded-2xl bg-white border border-[#d6dad8] hover:border-[#b8bfbb] p-3.5 flex flex-col justify-between gap-2.5 shadow-sm shadow-black/[0.03] transition-colors';
-
-          const badge = isSpot
-            ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#fef3c7] border border-brand-brass/70 text-[#92400e] text-[10px] font-black uppercase tracking-wider shrink-0">★ Spotlight</span>`
-            : '';
-
-          chip.innerHTML = `
-            <div class="min-w-0">
-              <div class="flex items-start justify-between gap-2">
-                <h3 class="font-bold text-[#141715] text-sm leading-snug line-clamp-1">${escapeHtml(pro.businessName)}</h3>
-                ${badge}
-              </div>
-              <p class="text-[11px] font-semibold text-brand-blue mt-0.5 truncate">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
-              ${pro.hours ? `<p class="text-[11px] text-[#4b524e] mt-1 truncate">${escapeHtml(pro.hours)}</p>` : ''}
-            </div>
-            <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#e6e9e7]">
-              ${tel
-                ? `<a href="tel:${tel}" data-strip-call="true" class="text-[11px] font-mono font-bold text-[#141715] hover:text-brand-blue whitespace-nowrap">${escapeHtml(formatPhoneNumber(pro.phone))}</a>`
-                : `<span class="text-[11px] text-[#737b76]">Local Listing</span>`}
-              <button type="button" data-strip-card="true" class="text-[11px] font-bold text-brand-blue hover:text-brand-blueHover whitespace-nowrap">
-                Card &rarr;
-              </button>
-            </div>
-          `;
-          const callEl = chip.querySelector('[data-strip-call]');
-          if (callEl) callEl.addEventListener('click', () => trackListingMetric(pro.slug, 'callClicks'));
-          chip.querySelector('[data-strip-card]').addEventListener('click', () => openCardModal(pro));
-          row.appendChild(chip);
-        });
-
-        block.appendChild(row);
-        highlightedStripsEl.appendChild(block);
-      });
-
-      highlightedStripsEl.classList.remove('hidden');
-    }
-
-    // Render filtered directory grids
+    // Render Level 2 Paid Showcase (spotlight/featured/trial ONLY) and Level 3 Full Directory (free basic listings ONLY)
     function renderDirectory() {
       const q = searchQuery.trim().toLowerCase();
 
-      // Strictly show ONLY manually approved listings (spotlight, featured, active) with reportedHidden !== true
+      // Strictly show ONLY approved listings (spotlight, featured, trial, active) with reportedHidden !== true
       // Explicitly exclude pending, removed, and hidden listings
       const eligible = directoryPros.filter(pro => isPubliclyVisible(pro));
-
-      renderHighlightedStrips(eligible);
 
       const filtered = eligible.filter(pro => {
         const matchesType = activeDirectoryType === 'all' || pro.directoryType === activeDirectoryType;
@@ -1974,22 +1938,19 @@
 
       const isSpecificType = activeDirectoryType !== 'all';
 
-      // Spotlight / isHighlighted listings shown first
-      const allFeatured = filtered
+      // Level 2: ONLY paid showcase listings (spotlight, featured, active trial) — never mixed with free listings
+      const featured = filtered
         .filter(p => isHighlightedListing(p))
         .sort((a, b) => ((a.isSpotlight || a.status === 'spotlight') ? 0 : 1) - ((b.isSpotlight || b.status === 'spotlight') ? 0 : 1));
-      const featured = isSpecificType ? allFeatured : allFeatured.slice(0, FEATURED_SLOT_CAP);
-      const featuredOverflow = isSpecificType ? [] : allFeatured.slice(FEATURED_SLOT_CAP);
-      const standard = [
-        ...featuredOverflow,
-        ...filtered.filter(p => !isHighlightedListing(p))
-      ];
 
-      const typeLabel = isSpecificType ? getDirectoryTypeLabel(activeDirectoryType) : 'All Listings';
+      // Level 3: ONLY plain white Free Basic Listings ($0)
+      const standard = filtered.filter(p => !isHighlightedListing(p));
+
+      const typeLabel = isSpecificType ? getDirectoryTypeLabel(activeDirectoryType) : 'All Categories';
       resultsLabelEl.textContent = activeTrade === 'All'
-        ? `Showing ${typeLabel}`
-        : `Showing ${typeLabel} • ${activeTrade}`;
-      resultsCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'Listing' : 'Listings'}`;
+        ? `Paid Showcase • ${typeLabel}`
+        : `Paid Showcase • ${typeLabel} • ${activeTrade}`;
+      resultsCountEl.textContent = `${featured.length} Featured${standard.length > 0 ? ` • ${standard.length} Free` : ''}`;
 
       featuredGridEl.innerHTML = '';
       standardGridEl.innerHTML = '';
