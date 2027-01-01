@@ -313,20 +313,20 @@
         ></div>
 
         <!-- Top Header Ribbon -->
-        <div id="carousel-ribbon" class="relative z-10 px-6 sm:px-8 lg:px-9 py-3 bg-white/[0.03] border-b border-brand-brass/30 flex items-center justify-between gap-3">
+        <div id="carousel-ribbon" class="relative z-10 px-6 sm:px-10 lg:px-12 py-3.5 bg-white/[0.03] border-b border-brand-brass/30 flex items-center justify-between gap-3">
           <span id="carousel-ribbon-label" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-widest text-[#e2bd70]">
             ★ Spotlight Local Pro
           </span>
         </div>
 
         <!-- Dynamic Slide Content -->
-        <div class="relative z-10 p-6 sm:p-8 lg:p-9">
-          <div id="carousel-slide-content" class="spotlight-text-shadow min-h-[190px] sm:min-h-[175px] flex flex-col justify-center">
+        <div class="relative z-10 p-7 sm:p-10 lg:p-12">
+          <div id="carousel-slide-content" class="spotlight-text-shadow min-h-[240px] sm:min-h-[225px] flex flex-col justify-center">
             <!-- Populated dynamically via JS -->
           </div>
 
           <!-- Bottom Carousel Controls -->
-          <div id="spotlight-controls" class="mt-6 pt-4 border-t border-brand-border flex items-center justify-between gap-3">
+          <div id="spotlight-controls" class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
             <div class="flex items-center gap-2" id="spotlight-dots" aria-label="Carousel pagination"></div>
             <div class="flex items-center gap-2">
               <span class="hidden sm:inline text-[11px] font-medium text-[#d4d8d6] mr-1">Auto-rotates &bull; Swipe or tap arrows</span>
@@ -372,24 +372,13 @@
       </div>
 
       <!-- Dynamic Sub-Category Filter Pills -->
-      <div id="filter-pills" class="flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth overscroll-x-contain pb-2 mb-7">
+      <div id="filter-pills" class="flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth overscroll-x-contain pb-2 mb-6">
         <!-- Populated dynamically via JS -->
       </div>
 
-      <!-- Level 2: Paid Showcase (Spotlight + Featured + Active Trial — 2-color custom cards ONLY) -->
-      <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#4b524e] mb-4">
-        <span id="results-label">Showing all listings</span>
-        <span id="results-count" class="text-[#141715] font-bold">0 Listings</span>
-      </div>
-
+      <!-- Level 2: Paid Showcase (Spotlight + Featured + Active Trial) -->
       <div id="featured-section">
-        <div class="flex items-center gap-2 mb-4">
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#181a19] border border-brand-brass/60 text-[#facc15] text-[11px] font-extrabold uppercase tracking-wider">
-            ★ Spotlight &amp; Featured Showcase
-          </span>
-          <div class="h-px flex-1 bg-[#d6dad8]"></div>
-        </div>
-        <div id="featured-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        <div id="featured-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
 
         <!-- Safe fallback when zero paid showcase listings match or Firestore returns empty/error -->
         <div id="featured-open-fallback" class="hidden rounded-2xl bg-white border border-dashed border-[#c2c8c4] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1095,8 +1084,6 @@
     const standardHeaderEl = document.getElementById('standard-header');
     const standardGridEl = document.getElementById('standard-grid');
     const emptyStateEl = document.getElementById('empty-state');
-    const resultsLabelEl = document.getElementById('results-label');
-    const resultsCountEl = document.getElementById('results-count');
 
     const spotlightBannerEl = document.getElementById('spotlight-banner');
     const carouselRibbonLabelEl = document.getElementById('carousel-ribbon-label');
@@ -1381,7 +1368,7 @@
         card.style.setProperty('--card-primary', primaryHex);
         card.style.setProperty('--card-secondary', cardColors.secondary);
 
-        card.className = 'relative overflow-hidden rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-sm transition-transform duration-200 hover:-translate-y-0.5';
+        card.className = 'relative overflow-hidden rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-sm transition-transform duration-200 hover:-translate-y-0.5';
         card.style.backgroundColor = isWhite ? '#ffffff' : '#111827';
         card.style.border = isWhite ? '1px solid #d6dad8' : '1px solid rgba(255,255,255,0.12)';
         card.style.borderLeft = `4px solid var(--card-primary)`;
@@ -1389,37 +1376,34 @@
         const headingColorClass = isWhite ? 'text-[#111827]' : 'text-white';
         const subtextColorClass = isWhite ? 'text-[#4b524e]' : 'text-[#cbd5e1]';
         const phoneColorClass = isWhite ? 'text-[#111827]' : 'text-white';
-        const subtlePillClass = isWhite
-          ? 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#f3f4f3] border border-[#d6dad8] text-[10px] font-extrabold uppercase tracking-wider text-[#334155]'
-          : 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.08] border border-white/15 text-[10px] font-extrabold uppercase tracking-wider text-[#e5e7eb]';
         const ghostBtnClass = isWhite
-          ? 'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#f3f4f3] hover:bg-[#e7e9e8] border border-[#d6dad8] text-[#111827] font-bold text-xs transition-colors'
-          : 'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-bold text-xs transition-colors';
+          ? 'inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#f3f4f3] hover:bg-[#e7e9e8] border border-[#d6dad8] text-[#111827] font-bold text-[11px] transition-colors'
+          : 'inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-bold text-[11px] transition-colors';
         const tagClass = isWhite
-          ? 'px-2.5 py-0.5 rounded-full bg-[#f3f4f3] border border-[#d6dad8] text-[11px] font-semibold text-[#334155]'
-          : 'px-2.5 py-0.5 rounded-full bg-white/[0.08] border border-white/15 text-[11px] font-semibold text-[#e2e8f0]';
+          ? 'px-2 py-0.5 rounded-full bg-[#f3f4f3] border border-[#d6dad8] text-[10px] font-semibold text-[#334155]'
+          : 'px-2 py-0.5 rounded-full bg-white/[0.08] border border-white/15 text-[10px] font-semibold text-[#e2e8f0]';
 
         // Right badge: Gold ★ SPOTLIGHT strictly for spotlight ($12.99/mo), clean neutral Featured pill otherwise
         const rightBadgeHtml = isSpotlight
-          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${isWhite ? 'bg-[#fef3c7] border border-brand-brass/70 text-[#92400e]' : 'bg-[#facc15]/15 border border-[#facc15]/70 text-[#facc15]'}">★ Spotlight</span>`
-          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${isWhite ? 'bg-[#f3f4f3] border border-[#d6dad8] text-[#334155]' : 'bg-white/[0.08] border border-white/15 text-[#e5e7eb]'}">★ Featured</span>`;
+          ? `<span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${isWhite ? 'bg-[#fef3c7] border border-brand-brass/70 text-[#92400e]' : 'bg-[#facc15]/15 border border-[#facc15]/70 text-[#facc15]'}">★ Spotlight</span>`
+          : `<span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${isWhite ? 'bg-[#f3f4f3] border border-[#d6dad8] text-[#334155]' : 'bg-white/[0.08] border border-white/15 text-[#e5e7eb]'}">★ Featured</span>`;
 
         const initials = getInitials(pro.businessName);
         const badgeHtml = safeLogoUrl
-          ? `<div class="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-white shadow-sm ${isWhite ? 'border border-[#d6dad8]' : 'border border-white/20'} flex items-center justify-center p-1">
-               <img src="${escapeHtml(safeLogoUrl)}" alt="${escapeHtml(pro.businessName)} logo" loading="lazy" class="w-full h-full object-contain rounded-lg" onerror="this.parentElement.innerHTML='<div class=&quot;w-full h-full rounded-lg font-black text-base flex items-center justify-center&quot; style=&quot;background-color: var(--card-primary); color: ${primaryBtnText};&quot;>${escapeHtml(initials)}</div>'" />
+          ? `<div class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-white shadow-sm ${isWhite ? 'border border-[#d6dad8]' : 'border border-white/20'} flex items-center justify-center p-0.5">
+               <img src="${escapeHtml(safeLogoUrl)}" alt="${escapeHtml(pro.businessName)} logo" loading="lazy" class="w-full h-full object-contain rounded-lg" onerror="this.parentElement.innerHTML='<div class=&quot;w-full h-full rounded-lg font-black text-sm flex items-center justify-center&quot; style=&quot;background-color: var(--card-primary); color: ${primaryBtnText};&quot;>${escapeHtml(initials)}</div>'" />
              </div>`
-          : `<div class="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-xl font-black text-base sm:text-lg flex items-center justify-center shadow-sm" style="background-color: var(--card-primary); color: ${primaryBtnText};">${escapeHtml(initials)}</div>`;
+          : `<div class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl font-black text-sm sm:text-base flex items-center justify-center shadow-sm" style="background-color: var(--card-primary); color: ${primaryBtnText};">${escapeHtml(initials)}</div>`;
 
         const cardThumbHtml = safeCardImgUrl
-          ? `<button type="button" data-open-card="true" title="View physical &amp; digital business card" class="shrink-0 block rounded-lg overflow-hidden border ${isWhite ? 'border-[#d6dad8]' : 'border-white/20'} hover:opacity-90 transition-opacity">
-               <img src="${escapeHtml(safeCardImgUrl)}" alt="${escapeHtml(pro.businessName)} business card" loading="lazy" class="w-11 h-7 object-cover block" onerror="this.parentElement.remove()" />
+          ? `<button type="button" data-open-card="true" title="View physical &amp; digital business card" class="shrink-0 block rounded-md overflow-hidden border ${isWhite ? 'border-[#d6dad8]' : 'border-white/20'} hover:opacity-90 transition-opacity">
+               <img src="${escapeHtml(safeCardImgUrl)}" alt="${escapeHtml(pro.businessName)} business card" loading="lazy" class="w-10 h-6 object-cover block" onerror="this.parentElement.remove()" />
              </button>`
           : '';
 
         // Optional "Now Booking / Promo Line" strictly for spotlight listings (neutral pill + primary dot)
         const promoStripHtml = (isSpotlight && pro.promoLine)
-          ? `<div class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${isWhite ? 'bg-[#f3f4f3] border border-[#d6dad8] text-[#111827]' : 'bg-white/[0.08] border border-white/15 text-[#f1f5f9]'}">
+          ? `<div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isWhite ? 'bg-[#f3f4f3] border border-[#d6dad8] text-[#111827]' : 'bg-white/[0.08] border border-white/15 text-[#f1f5f9]'}">
                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--card-primary);" aria-hidden="true"></span>
                <span>${escapeHtml(pro.promoLine)}</span>
              </div>`
@@ -1427,19 +1411,19 @@
 
         // Optional specialOffer pill (neutral pill + primary dot)
         const offerStripHtml = (pro.specialOffer && pro.specialOffer !== (isSpotlight ? pro.promoLine : ''))
-          ? `<div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${isWhite ? 'bg-[#f3f4f3] border border-[#d6dad8] text-[#111827]' : 'bg-white/[0.08] border border-white/15 text-[#f1f5f9]'}">
+          ? `<div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isWhite ? 'bg-[#f3f4f3] border border-[#d6dad8] text-[#111827]' : 'bg-white/[0.08] border border-white/15 text-[#f1f5f9]'}">
                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--card-primary);" aria-hidden="true"></span>
                <span>${escapeHtml(pro.specialOffer)}</span>
              </div>`
           : '';
 
         const tagsHtml = (Array.isArray(pro.tags) && pro.tags.length > 0)
-          ? `<div class="flex flex-wrap items-center gap-1.5 mt-3">${pro.tags.map(tag =>
+          ? `<div class="flex flex-wrap items-center gap-1 mt-2">${pro.tags.map(tag =>
               `<span class="${tagClass}">${escapeHtml(tag)}</span>`
             ).join('')}</div>`
           : '';
 
-        const optionalMetaHtml = buildOptionalMetaHtml(pro, false);
+        const optionalMetaHtml = buildOptionalMetaHtml(pro, true);
         const styledMetaHtml = optionalMetaHtml
           ? optionalMetaHtml.replace(/text-\[#4b524e\]/g, subtextColorClass)
           : '';
@@ -1448,35 +1432,30 @@
 
         card.innerHTML = `
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-              <span class="${subtlePillClass}">
-                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: var(--card-primary);"></span>
-                WashCo Pros &bull; Verified Local
-              </span>
-              ${rightBadgeHtml}
-            </div>
-
-            <div class="flex items-start gap-3.5">
+            <div class="flex items-start gap-3">
               ${badgeHtml}
               <div class="min-w-0 flex-1">
-                <h3 class="text-xl sm:text-2xl font-black tracking-tight leading-tight break-words ${headingColorClass}">${escapeHtml(pro.businessName)}</h3>
-                <p class="text-xs sm:text-sm font-bold mt-0.5 ${subtextColorClass}">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
-                ${buildRatingLineHtml(pro, 'mt-1.5', isWhite)}
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-base sm:text-lg font-extrabold tracking-tight leading-snug break-words ${headingColorClass}">${escapeHtml(pro.businessName)}</h3>
+                  ${rightBadgeHtml}
+                </div>
+                <p class="text-xs font-semibold mt-0.5 ${subtextColorClass}">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
+                ${buildRatingLineHtml(pro, 'mt-1', isWhite)}
               </div>
             </div>
 
-            ${tel ? `<p class="text-lg sm:text-xl font-black tracking-tight mt-4 ${phoneColorClass}">${escapeHtml(displayPhone)}</p>` : ''}
+            ${tel ? `<p class="text-sm sm:text-base font-extrabold tracking-tight mt-2.5 ${phoneColorClass}">${escapeHtml(displayPhone)}</p>` : ''}
             ${styledMetaHtml}
             ${promoStripHtml}
             ${offerStripHtml}
-            ${pro.bio ? `<p class="text-sm leading-relaxed mt-2.5 ${subtextColorClass}">${escapeHtml(pro.bio)}</p>` : ''}
+            ${pro.bio ? `<p class="text-xs sm:text-[13px] leading-relaxed mt-1.5 line-clamp-2 ${subtextColorClass}">${escapeHtml(pro.bio)}</p>` : ''}
             ${tagsHtml}
           </div>
 
-          <div class="mt-5 pt-4 border-t ${isWhite ? 'border-[#e5e7eb]' : 'border-white/10'} flex flex-wrap items-center gap-2">
+          <div class="mt-3.5 pt-3 border-t ${isWhite ? 'border-[#e5e7eb]' : 'border-white/10'} flex flex-wrap items-center gap-1.5">
             ${tel ? `
-              <a href="tel:${tel}" data-track-call="true" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl font-extrabold text-xs shadow-sm transition-opacity hover:opacity-90" style="background-color: var(--card-primary); color: ${primaryBtnText};">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+              <a href="tel:${tel}" data-track-call="true" class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg font-extrabold text-[11px] shadow-sm transition-opacity hover:opacity-90" style="background-color: var(--card-primary); color: ${primaryBtnText};">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
                 Call Now
               </a>
               <a href="sms:${tel}" data-track-text="true" class="${ghostBtnClass}">
@@ -1488,11 +1467,11 @@
                 Website
               </a>
             ` : ''}
-            <div class="ml-auto flex items-center gap-2">
+            <div class="ml-auto flex items-center gap-1.5">
               ${cardThumbHtml}
               <button type="button" data-open-card="true" class="${ghostBtnClass}">
                 Open Digital Card
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
               </button>
             </div>
           </div>
@@ -1718,10 +1697,10 @@
         const safeSpotlightLogo = safeHttpUrl(pro.logoUrl);
         const initials = getInitials(pro.businessName);
         const logoHtml = safeSpotlightLogo
-          ? `<div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-white shadow-lg ring-1 ring-white/20 flex items-center justify-center p-1">
-               <img src="${escapeHtml(safeSpotlightLogo)}" alt="${escapeHtml(pro.businessName)} logo" class="w-full h-full object-contain rounded-xl" onerror="this.parentElement.innerHTML='<div class=&quot;w-full h-full rounded-xl font-black text-2xl sm:text-3xl flex items-center justify-center&quot; style=&quot;background-color: var(--card-primary); color: ${cardColors.primaryText};&quot;>${escapeHtml(initials)}</div>'" />
+          ? `<div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white shadow-lg ring-1 ring-white/20 flex items-center justify-center p-1.5">
+               <img src="${escapeHtml(safeSpotlightLogo)}" alt="${escapeHtml(pro.businessName)} logo" class="w-full h-full object-contain rounded-xl" onerror="this.parentElement.innerHTML='<div class=&quot;w-full h-full rounded-xl font-black text-3xl sm:text-4xl flex items-center justify-center&quot; style=&quot;background-color: var(--card-primary); color: ${cardColors.primaryText};&quot;>${escapeHtml(initials)}</div>'" />
              </div>`
-          : `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl font-black text-2xl sm:text-3xl flex items-center justify-center shadow-lg shadow-black/40 ring-1 ring-white/15" style="background-color: var(--card-primary); color: ${cardColors.primaryText};">${initials}</div>`;
+          : `<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl font-black text-3xl sm:text-4xl flex items-center justify-center shadow-lg shadow-black/40 ring-1 ring-white/15" style="background-color: var(--card-primary); color: ${cardColors.primaryText};">${initials}</div>`;
 
         const tagsHtml = (Array.isArray(pro.tags) && pro.tags.length > 0)
           ? `<div class="flex flex-wrap items-center gap-2 mt-4">${pro.tags.map(tag =>
@@ -1747,40 +1726,40 @@
         if (pro.address) spotMetaParts.push(`<span>${escapeHtml(pro.address)}</span>`);
         if (pro.hours) spotMetaParts.push(`<span>${escapeHtml(pro.hours)}</span>`);
         const spotMetaHtml = spotMetaParts.length > 0
-          ? `<p class="text-xs sm:text-sm text-[#d4d8d6] mb-2">${spotMetaParts.join(' &bull; ')}</p>`
+          ? `<p class="text-xs sm:text-sm text-[#d4d8d6] mb-2.5">${spotMetaParts.join(' &bull; ')}</p>`
           : '';
 
         carouselSlideContentEl.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-6 sm:gap-7">
             <div class="shrink-0">${logoHtml}</div>
             <div class="flex-1 min-w-0">
-              <p class="text-xs sm:text-sm font-bold text-[#cbd5e1] tracking-wide mb-1">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
-              <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight mb-1.5">${escapeHtml(pro.businessName)}</h3>
-              ${buildRatingLineHtml(pro, 'mb-2')}
+              <p class="text-xs sm:text-sm font-bold text-[#cbd5e1] tracking-wide mb-1.5">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
+              <h3 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.08] mb-2">${escapeHtml(pro.businessName)}</h3>
+              ${buildRatingLineHtml(pro, 'mb-2.5')}
               ${spotMetaHtml}
               ${(promoStripHtml || spotOfferStripHtml) ? `<div class="flex flex-wrap items-center gap-2">${promoStripHtml}${spotOfferStripHtml}</div>` : ''}
-              <p class="text-sm sm:text-base text-[#e5e7eb] leading-relaxed max-w-3xl">${escapeHtml(pro.bio || '')}</p>
+              <p class="text-sm sm:text-base lg:text-[17px] text-[#e5e7eb] leading-relaxed max-w-3xl">${escapeHtml(pro.bio || '')}</p>
               ${tagsHtml}
-              <div class="flex flex-wrap items-center gap-2.5 mt-6">
+              <div class="flex flex-wrap items-center gap-3 mt-7">
                 ${tel ? `
-                  <a href="tel:${tel}" data-slide-track-call="true" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm shadow-lg shadow-black/35 transition-opacity hover:opacity-90" style="background-color: var(--card-primary); color: ${cardColors.primaryText};">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                  <a href="tel:${tel}" data-slide-track-call="true" class="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl font-extrabold text-sm sm:text-[15px] shadow-lg shadow-black/35 transition-opacity hover:opacity-90" style="background-color: var(--card-primary); color: ${cardColors.primaryText};">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
                     Call Now
                   </a>
-                  <a href="sms:${tel}" data-slide-track-text="true" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-bold text-xs sm:text-sm transition-colors">
+                  <a href="sms:${tel}" data-slide-track-text="true" class="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-bold text-sm transition-colors">
                     Text
                   </a>
                 ` : ''}
                 ${webUrl ? `
-                  <a href="${webUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-bold text-xs sm:text-sm transition-colors">
+                  <a href="${webUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-bold text-sm transition-colors">
                     Website
                   </a>
                 ` : ''}
-                <button type="button" data-slide-open-card class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-bold text-xs sm:text-sm transition-colors">
+                <button type="button" data-slide-open-card class="inline-flex items-center justify-center gap-1.5 px-5 py-3 sm:py-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-bold text-sm transition-colors">
                   Open Digital Card
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                 </button>
-                <button type="button" data-slide-share-card class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-[#e5e7eb] font-bold text-xs sm:text-sm transition-colors">
+                <button type="button" data-slide-share-card class="inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-[#e5e7eb] font-bold text-sm transition-colors">
                   Share Card
                 </button>
               </div>
@@ -1941,12 +1920,6 @@
 
       // Level 3: ONLY plain white Free Basic Listings ($0)
       const standard = filtered.filter(p => !isHighlightedListing(p));
-
-      const typeLabel = isSpecificType ? getDirectoryTypeLabel(activeDirectoryType) : 'All Categories';
-      resultsLabelEl.textContent = activeTrade === 'All'
-        ? `Paid Showcase • ${typeLabel}`
-        : `Paid Showcase • ${typeLabel} • ${activeTrade}`;
-      resultsCountEl.textContent = `${featured.length} Featured${standard.length > 0 ? ` • ${standard.length} Free` : ''}`;
 
       featuredGridEl.innerHTML = '';
       standardGridEl.innerHTML = '';
