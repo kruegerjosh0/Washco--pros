@@ -247,7 +247,7 @@
         </h1>
 
         <p class="text-base sm:text-lg text-[#d1d5db] max-w-2xl mx-auto leading-relaxed mb-8">
-          No call centers. No fake listings. No selling your phone number to five competing contractors. Direct calls and texts only.
+          No call centers. No fake listings. No lead selling. Direct calls and texts with local pros serving Washington County and surrounding communities — West Bend, Hartford, Germantown, Kewaskum, Menomonee Falls, Brookfield &amp; Elm Grove.
         </p>
 
         <!-- Primary CTA -->
@@ -357,7 +357,7 @@
       </div>
 
       <!-- Trade Filter Pills -->
-      <div id="filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-7">
+      <div id="filter-pills" class="flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth overscroll-x-contain pb-2 mb-7">
         <!-- Populated dynamically via JS -->
       </div>
 
@@ -578,27 +578,48 @@
     const SPOTLIGHT_BANNER_CAP = 5;
     const FEATURED_SLOT_CAP = 3;
 
-    // Trade categories matching the web-services template lineup
+    // Expanded trade & service categories for Washington County & surrounding communities
     const TRADES = [
       'All',
       'Painting',
       'Plumbing',
       'Roofing',
+      'HVAC',
+      'Electrical',
       'Handyman',
+      'Concrete & Masonry',
       'Landscaping',
+      'Tree Service',
+      'Gutters & Siding',
+      'Garage Doors',
+      'Junk Removal',
+      'Cleaning',
+      'Salon & Beauty',
+      'Pet Grooming',
       'Auto Detailing',
-      'Salon'
+      'Auto Repair'
     ];
 
-    // Curated, verified high-resolution trade hero photography (Unsplash)
+    // Curated, verified high-resolution trade hero photography (Unsplash HTTP 200)
     const TRADE_HERO_IMAGES = {
       Painting: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1400&q=80',
-      Plumbing: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1400&q=80',
+      Plumbing: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1400&q=80',
       Roofing: 'https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=1400&q=80',
+      HVAC: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1400&q=80',
+      Electrical: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1400&q=80',
       Handyman: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1400&q=80',
+      'Concrete & Masonry': 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80',
       Landscaping: 'https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1400&q=80',
-      'Auto Detailing': 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1400&q=80',
+      'Tree Service': 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1400&q=80',
+      'Gutters & Siding': 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1400&q=80',
+      'Garage Doors': 'https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=1400&q=80',
+      'Junk Removal': 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1400&q=80',
+      Cleaning: 'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1400&q=80',
+      'Salon & Beauty': 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=80',
       Salon: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=80',
+      'Pet Grooming': 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1400&q=80',
+      'Auto Detailing': 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1400&q=80',
+      'Auto Repair': 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1400&q=80',
       Winter: 'https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?auto=format&fit=crop&w=1400&q=80',
       Default: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1400&q=80'
     };
@@ -746,7 +767,7 @@
       {
         slug: 'main-street-studio-salon',
         businessName: 'Main Street Studio Salon',
-        trade: 'Salon',
+        trade: 'Salon & Beauty',
         city: 'West Bend, WI',
         phone: '262-555-0129',
         email: 'appointments@mainststudio.com',
@@ -1042,8 +1063,8 @@
         btn.type = 'button';
         btn.textContent = trade;
         btn.className = isActive
-          ? 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-brand-blue text-white transition-all shadow-sm shadow-black/30'
-          : 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-brand-surface text-[#d1d5db] border border-brand-border hover:border-neutral-600 hover:text-white transition-all';
+          ? 'shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-brand-blue text-white transition-all shadow-sm shadow-black/30'
+          : 'shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-brand-surface text-[#d1d5db] border border-brand-border hover:border-neutral-600 hover:text-white transition-all';
         btn.addEventListener('click', () => {
           activeTrade = trade;
           renderFilterPills();

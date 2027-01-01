@@ -193,7 +193,7 @@
           Full Local <span class="text-brand-sky">Directory.</span>
         </h1>
         <p class="text-sm sm:text-base text-[#d1d5db] max-w-2xl mx-auto leading-relaxed">
-          A quick, compact list of local businesses in good standing across Washington County — just name, trade, city, and direct phone number.
+          A quick, compact list of local businesses in good standing across Washington County and surrounding communities — just name, trade, city, and direct phone number.
         </p>
       </div>
     </section>
@@ -220,7 +220,7 @@
       </div>
 
       <!-- Trade Filter Pills -->
-      <div id="filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6"></div>
+      <div id="filter-pills" class="flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth overscroll-x-contain pb-2 mb-6"></div>
 
       <!-- Results Count -->
       <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#9ca3af] mb-3">
@@ -282,17 +282,27 @@
 
     // Good-standing statuses shown on the Full Local Directory page
     // ("removed" and reportedHidden === true are strictly excluded)
-    const GOOD_STANDING_STATUSES = new Set(['legacy', 'active', 'free', 'featured']);
+    const GOOD_STANDING_STATUSES = new Set(['legacy', 'active', 'free', 'featured', 'spotlight']);
 
     const TRADES = [
       'All',
       'Painting',
       'Plumbing',
       'Roofing',
+      'HVAC',
+      'Electrical',
       'Handyman',
+      'Concrete & Masonry',
       'Landscaping',
+      'Tree Service',
+      'Gutters & Siding',
+      'Garage Doors',
+      'Junk Removal',
+      'Cleaning',
+      'Salon & Beauty',
+      'Pet Grooming',
       'Auto Detailing',
-      'Salon'
+      'Auto Repair'
     ];
 
     let allListings = [];
@@ -372,8 +382,8 @@
         btn.type = 'button';
         btn.textContent = trade;
         btn.className = isActive
-          ? 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-brand-blue text-white transition-all shadow-sm shadow-black/30'
-          : 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-brand-surface text-[#d1d5db] border border-brand-border hover:border-neutral-500 hover:text-white transition-all';
+          ? 'shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-brand-blue text-white transition-all shadow-sm shadow-black/30'
+          : 'shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-brand-surface text-[#d1d5db] border border-brand-border hover:border-neutral-500 hover:text-white transition-all';
         btn.addEventListener('click', () => {
           activeTrade = trade;
           renderFilterPills();
