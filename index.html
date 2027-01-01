@@ -247,7 +247,7 @@
         </h1>
 
         <p class="text-base sm:text-lg text-[#d1d5db] max-w-2xl mx-auto leading-relaxed mb-8">
-          No call centers. No fake listings. No lead selling. Direct calls and texts with local pros serving Washington County and surrounding communities — West Bend, Hartford, Germantown, Kewaskum, Menomonee Falls, Brookfield &amp; Elm Grove.
+          No call centers. No fake listings. No lead selling. Direct calls and texts with local pros serving Washington County and neighboring Wisconsin counties.
         </p>
 
         <!-- Primary CTA -->
@@ -292,7 +292,7 @@
             <input
               id="search-input"
               type="text"
-              placeholder="Search business or city (e.g. West Bend)..."
+              placeholder="Search business, trade, or area..."
               class="w-full bg-brand-surface border border-brand-border focus:border-brand-sky rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors"
             />
           </div>
@@ -1553,12 +1553,18 @@
 
     function normalizeWebsiteUrl(url) {
       if (!url || !url.trim()) return '';
-      const trimmed = url.trim();
-      return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+      const trimmed = url.trim().replace(/^https?:\/\//i, '');
+      return `https://${trimmed}`;
     }
 
     function formatWebsiteLabel(url) {
-      return (url || '').trim().replace(/^https?:\/\//i, '').replace(/\/$/, '');
+      if (!url || !String(url).trim()) return '';
+      return String(url)
+        .trim()
+        .replace(/^https?:\/\//i, '')
+        .replace(/^www\./i, '')
+        .replace(/\/+$/, '')
+        .toLowerCase();
     }
 
     function getQrTargetUrl(pro) {
@@ -1576,33 +1582,35 @@
       ctx.closePath();
     }
 
+    // Wrap text cleanly on word boundaries (no mid-word ellipsis)
     function wrapCanvasText(ctx, text, maxWidth, maxLines = 2) {
       const words = String(text || '').trim().split(/\s+/).filter(Boolean);
       if (words.length === 0) return [];
       const lines = [];
-      let current = words[0];
-      for (let i = 1; i < words.length; i += 1) {
-        const candidate = `${current} ${words[i]}`;
+      let current = '';
+
+      for (let i = 0; i < words.length; i += 1) {
+        const word = words[i];
+        const candidate = current ? `${current} ${word}` : word;
         if (ctx.measureText(candidate).width <= maxWidth) {
           current = candidate;
         } else {
-          lines.push(current);
           if (lines.length === maxLines - 1) {
-            const remainder = words.slice(i).join(' ');
-            let truncated = remainder;
-            while (truncated.length > 0 && ctx.measureText(truncated).width > maxWidth) {
-              truncated = truncated.slice(0, -1).trim();
+            // Clamp cleanly on whole words before appending ellipsis
+            let clamped = current;
+            while (clamped.includes(' ') && ctx.measureText(`${clamped}…`).width > maxWidth) {
+              clamped = clamped.slice(0, clamped.lastIndexOf(' ')).trim();
             }
-            if (truncated.length < remainder.length && truncated.length > 1) {
-              truncated = truncated.slice(0, -1).trim() + '…';
-            }
-            lines.push(truncated);
+            clamped = clamped.replace(/[.,;:\-–—]+$/, '').trim();
+            lines.push(clamped ? `${clamped}…` : `${word.slice(0, 12)}…`);
             return lines;
           }
-          current = words[i];
+          if (current) lines.push(current);
+          current = word;
         }
       }
-      lines.push(current);
+
+      if (current) lines.push(current);
       return lines;
     }
 
@@ -1675,7 +1683,7 @@
       return raw;
     }
 
-    // Render crisp 1400x800 (1.75:1) landscape business card onto #card-canvas
+    // Render crisp 1400x800 (1.75:1) executive dark-slate landscape business card onto #card-canvas
     function renderBusinessCardCanvas(pro) {
       const canvas = document.getElementById('card-canvas');
       if (!canvas) return null;
@@ -1687,148 +1695,232 @@
 
       ctx.clearRect(0, 0, W, H);
 
-      // Background dark charcoal/navy gradient
+      // Refined dark-slate brushed metal background gradient
       const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-      bgGrad.addColorStop(0, '#0c0e11');
-      bgGrad.addColorStop(0.55, '#15181d');
-      bgGrad.addColorStop(1, '#15181d');
+      bgGrad.addColorStop(0, '#0b0d11');
+      bgGrad.addColorStop(0.48, '#13171e');
+      bgGrad.addColorStop(1, '#0e1116');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle ambient radial glow in top-right corner
-      const glow = ctx.createRadialGradient(W * 0.85, H * 0.2, 20, W * 0.85, H * 0.2, 480);
-      glow.addColorStop(0, 'rgba(255, 255, 255, 0.05)');
-      glow.addColorStop(0.6, 'rgba(16, 185, 129, 0.04)');
-      glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = glow;
+      // Subtle diagonal metallic sheen across top-right
+      const sheen = ctx.createLinearGradient(W * 0.25, 0, W, H * 0.85);
+      sheen.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      sheen.addColorStop(0.48, 'rgba(148, 163, 184, 0.045)');
+      sheen.addColorStop(0.54, 'rgba(255, 255, 255, 0.025)');
+      sheen.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = sheen;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle inner border frame
-      drawRoundedRect(ctx, 28, 28, W - 56, H - 56, 24);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      // Outer subtle border frame
+      drawRoundedRect(ctx, 26, 26, W - 52, H - 52, 26);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Bold left vertical accent stripe (trust blue -> emerald green)
-      const stripeGrad = ctx.createLinearGradient(0, 0, 0, H);
-      stripeGrad.addColorStop(0, '#2563eb');
-      stripeGrad.addColorStop(0.55, '#38bdf8');
-      stripeGrad.addColorStop(1, '#10b981');
-      ctx.fillStyle = stripeGrad;
-      ctx.fillRect(0, 0, 24, H);
+      // Subtle inner hairline frame
+      drawRoundedRect(ctx, 36, 36, W - 72, H - 72, 20);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
 
-      // Left content column geometry (generous breathing room from border & QR box)
-      const leftX = 92;
-      const leftMaxW = 752;
-      let cursorY = 120;
+      // Refined muted steel-blue / slate left edge accent (no harsh neon gradient)
+      const edgeGrad = ctx.createLinearGradient(0, 26, 0, H - 26);
+      edgeGrad.addColorStop(0, '#475569');
+      edgeGrad.addColorStop(0.5, '#3b5b82');
+      edgeGrad.addColorStop(1, '#334155');
+      drawRoundedRect(ctx, 26, 26, 12, H - 52, 6);
+      ctx.fillStyle = edgeGrad;
+      ctx.fill();
 
-      // Eyebrow label
-      ctx.fillStyle = pro.status === 'featured' ? '#34d399' : '#38bdf8';
-      ctx.font = '800 20px Inter, system-ui, sans-serif';
-      const eyebrow = pro.status === 'featured'
-        ? '★  WASHCO PROS  •  FEATURED LOCAL PRO'
-        : 'WASHCO PROS  •  VERIFIED LOCAL';
-      ctx.fillText(eyebrow, leftX, cursorY);
-      cursorY += 72;
+      // Layout constants
+      const padX = 88;
+      const topBarY = 74;
+      const topBarH = 44;
 
-      // Bold uppercase Business Name (auto-scales to fit cleanly without clipping)
+      // ---------- TOP BAR ----------
+      // Left pill: WASHCO PROS • VERIFIED LOCAL
+      const verifiedText = 'WASHCO PROS  •  VERIFIED LOCAL';
+      ctx.font = '800 17px Inter, system-ui, sans-serif';
+      const leftPillW = Math.ceil(ctx.measureText(verifiedText).width) + 56;
+      drawRoundedRect(ctx, padX, topBarY, leftPillW, topBarH, 22);
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.65)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Small muted steel-blue indicator dot inside left pill
+      ctx.beginPath();
+      ctx.arc(padX + 22, topBarY + topBarH / 2, 5, 0, Math.PI * 2);
+      ctx.fillStyle = pro.status === 'spotlight' ? '#f59e0b' : pro.status === 'featured' ? '#10b981' : '#60a5fa';
+      ctx.fill();
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(verifiedText, padX + 36, topBarY + topBarH / 2 + 1);
+
+      // Right badge: compact trade / status badge
+      const isSpotlight = pro.status === 'spotlight';
+      const isFeatured = pro.status === 'featured';
+      const statusPrefix = isSpotlight ? '★ SPOTLIGHT' : isFeatured ? '★ FEATURED' : 'LOCAL';
+      const tradeLabel = String(pro.trade || 'LOCAL PRO').toUpperCase();
+      const rightBadgeText = `${statusPrefix}  •  ${tradeLabel}`;
+      ctx.font = '800 16px Inter, system-ui, sans-serif';
+      const rightBadgeW = Math.ceil(ctx.measureText(rightBadgeText).width) + 38;
+      const rightBadgeX = W - padX - rightBadgeW;
+      drawRoundedRect(ctx, rightBadgeX, topBarY, rightBadgeW, topBarH, 22);
+      ctx.fillStyle = isSpotlight
+        ? 'rgba(245, 158, 11, 0.14)'
+        : isFeatured
+          ? 'rgba(16, 185, 129, 0.12)'
+          : 'rgba(51, 65, 85, 0.55)';
+      ctx.fill();
+      ctx.strokeStyle = isSpotlight
+        ? 'rgba(245, 158, 11, 0.42)'
+        : isFeatured
+          ? 'rgba(16, 185, 129, 0.35)'
+          : 'rgba(148, 163, 184, 0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = isSpotlight ? '#fcd34d' : isFeatured ? '#6ee7b7' : '#cbd5e1';
+      ctx.fillText(rightBadgeText, rightBadgeX + 19, topBarY + topBarH / 2 + 1);
+      ctx.textBaseline = 'alphabetic';
+
+      // Subtle full-width rule below top bar
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padX, topBarY + topBarH + 26);
+      ctx.lineTo(W - padX, topBarY + topBarH + 26);
+      ctx.stroke();
+
+      // ---------- MAIN BODY (2-Column Balance) ----------
+      const qrCardSize = 312;
+      const qrFramePad = 18;
+      const qrOuterSize = qrCardSize + qrFramePad * 2;
+      const qrOuterX = W - padX - qrOuterSize;
+      const bodyTopY = topBarY + topBarH + 64;
+      const bodyBottomY = H - 72;
+      const bodyCenterY = (bodyTopY + bodyBottomY) / 2;
+
+      const leftX = padX;
+      const leftMaxW = qrOuterX - leftX - 64;
+      let cursorY = bodyTopY + 52;
+
+      // Bold uppercase Business Name (clean hierarchy, auto-scales to avoid clipping)
       const upperName = String(pro.businessName || 'LOCAL BUSINESS').toUpperCase();
-      let nameFontSize = upperName.length > 26 ? 48 : upperName.length > 20 ? 54 : 60;
+      let nameFontSize = upperName.length > 26 ? 46 : upperName.length > 20 ? 52 : 58;
       ctx.font = `900 ${nameFontSize}px Inter, system-ui, sans-serif`;
       let nameLines = wrapCanvasText(ctx, upperName, leftMaxW, 2);
       if (nameLines.length > 1 && nameFontSize > 48) {
-        nameFontSize = 50;
+        nameFontSize = 48;
         ctx.font = `900 ${nameFontSize}px Inter, system-ui, sans-serif`;
         nameLines = wrapCanvasText(ctx, upperName, leftMaxW, 2);
       }
 
-      const nameLineHeight = Math.round(nameFontSize * 1.18);
-      ctx.fillStyle = '#ffffff';
+      const nameLineHeight = Math.round(nameFontSize * 1.15);
+      ctx.fillStyle = '#f8fafc';
       nameLines.forEach((line, idx) => {
         ctx.fillText(line, leftX, cursorY);
-        if (idx < nameLines.length - 1) {
-          cursorY += nameLineHeight;
-        }
+        if (idx < nameLines.length - 1) cursorY += nameLineHeight;
       });
 
-      // Short accent divider line cleanly spaced underneath the last name baseline
-      const dividerY = cursorY + 28;
-      const dividerGrad = ctx.createLinearGradient(leftX, 0, leftX + 112, 0);
-      dividerGrad.addColorStop(0, '#2563eb');
-      dividerGrad.addColorStop(1, '#10b981');
-      drawRoundedRect(ctx, leftX, dividerY, 112, 6, 3);
-      ctx.fillStyle = dividerGrad;
+      // Subtle muted steel-blue accent rule under name
+      const ruleY = cursorY + 24;
+      drawRoundedRect(ctx, leftX, ruleY, 72, 4, 2);
+      ctx.fillStyle = '#4f739e';
       ctx.fill();
-      cursorY = dividerY + 46;
+      cursorY = ruleY + 42;
 
-      // Owner / Contact Name (omitted if empty)
+      // Optional Owner / Contact Name
       if (pro.ownerName && pro.ownerName.trim()) {
-        ctx.fillStyle = '#e5e7eb';
-        ctx.font = '700 27px Inter, system-ui, sans-serif';
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '700 26px Inter, system-ui, sans-serif';
         ctx.fillText(pro.ownerName.trim(), leftX, cursorY);
-        cursorY += 38;
+        cursorY += 36;
       }
 
-      // Trade • Tagline
-      const subtitleText = pro.bio && pro.bio.trim()
-        ? `${pro.trade}  •  ${pro.bio.trim()}`
-        : pro.trade;
-      ctx.fillStyle = '#d1d5db';
-      ctx.font = '500 23px Inter, system-ui, sans-serif';
-      const subtitleLines = wrapCanvasText(ctx, subtitleText, leftMaxW, 2);
-      subtitleLines.forEach((line) => {
-        ctx.fillText(line, leftX, cursorY);
-        cursorY += 34;
-      });
+      // Clean 2-line word-clamped bio (never mid-word ellipsis)
+      const bioText = pro.bio && pro.bio.trim() ? pro.bio.trim() : '';
+      if (bioText) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 23px Inter, system-ui, sans-serif';
+        const bioLines = wrapCanvasText(ctx, bioText, leftMaxW, 2);
+        bioLines.forEach((line) => {
+          ctx.fillText(line, leftX, cursorY);
+          cursorY += 34;
+        });
+      }
 
-      // Aligned label/value contact rows (omitting any empty fields automatically)
+      // Aligned contact rows (PHONE, EMAIL, WEB, CITY/ADDRESS)
       const rows = [
         { label: 'PHONE', value: formatPhoneNumber(pro.phone) },
-        { label: 'EMAIL', value: (pro.email || '').trim() },
+        { label: 'EMAIL', value: (pro.email || '').trim().toLowerCase() },
         { label: 'WEB', value: formatWebsiteLabel(pro.website) },
         { label: pro.address && pro.address.trim() ? 'ADDRESS' : 'CITY', value: (pro.address || pro.city || '').trim() }
       ].filter(r => r.value);
 
-      const rowHeight = 52;
-      const bottomPadding = 86;
+      const rowHeight = 48;
       const rowsBlockHeight = rows.length > 0 ? (rows.length - 1) * rowHeight : 0;
-      const idealFirstRowY = H - bottomPadding - rowsBlockHeight;
-      let rowY = Math.max(cursorY + 42, idealFirstRowY);
-      const labelColWidth = 136;
+      const idealFirstRowY = bodyBottomY - rowsBlockHeight - 8;
+      const firstRowY = Math.max(cursorY + 52, idealFirstRowY);
+
+      // Subtle divider before contact rows
+      if (rows.length > 0) {
+        const contactDividerY = firstRowY - 38;
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(leftX, contactDividerY);
+        ctx.lineTo(leftX + leftMaxW, contactDividerY);
+        ctx.stroke();
+      }
+
+      const labelColWidth = 128;
       const valueMaxWidth = leftMaxW - labelColWidth;
+      let rowY = firstRowY;
 
       rows.forEach((row) => {
-        ctx.fillStyle = '#38bdf8';
-        ctx.font = '800 19px Inter, system-ui, sans-serif';
+        ctx.fillStyle = '#7da2cc';
+        ctx.font = '800 17px Inter, system-ui, sans-serif';
         ctx.fillText(row.label, leftX, rowY);
 
-        ctx.fillStyle = '#f3f4f6';
-        ctx.font = '600 26px Inter, system-ui, sans-serif';
+        ctx.fillStyle = '#f1f5f9';
+        ctx.font = '600 25px Inter, system-ui, sans-serif';
         const fitted = wrapCanvasText(ctx, row.value, valueMaxWidth, 1)[0] || row.value;
         ctx.fillText(fitted, leftX + labelColWidth, rowY);
         rowY += rowHeight;
       });
 
-      // Right side: QR code white rounded square, balanced with caption vertically
-      const qrBoxSize = 336;
-      const captionBlockH = 88;
-      const totalRightH = qrBoxSize + captionBlockH;
-      const qrBoxX = W - 92 - qrBoxSize;
-      const qrBoxY = Math.round((H - totalRightH) / 2);
+      // ---------- RIGHT COLUMN: FRAMED QR CARD ----------
+      const captionBlockH = 74;
+      const qrOuterY = Math.round(bodyCenterY - (qrOuterSize + captionBlockH) / 2);
+
+      // Framed subtle dark card housing behind white QR square
+      ctx.save();
+      drawRoundedRect(ctx, qrOuterX, qrOuterY, qrOuterSize, qrOuterSize, 26);
+      ctx.fillStyle = '#0f1318';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
       const qrUrl = getQrTargetUrl(pro);
+      drawQrCodeOnCanvas(ctx, qrUrl, qrOuterX + qrFramePad, qrOuterY + qrFramePad, qrCardSize);
 
-      drawQrCodeOnCanvas(ctx, qrUrl, qrBoxX, qrBoxY, qrBoxSize);
-
-      // Larger, easier-to-read caption underneath QR code
-      const captionCenterX = qrBoxX + qrBoxSize / 2;
+      // Balanced caption beneath QR frame
+      const captionCenterX = qrOuterX + qrOuterSize / 2;
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#f3f4f6';
-      ctx.font = '800 22px Inter, system-ui, sans-serif';
-      ctx.fillText('SCAN TO VISIT', captionCenterX, qrBoxY + qrBoxSize + 44);
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = '800 20px Inter, system-ui, sans-serif';
+      ctx.fillText('SCAN TO VISIT', captionCenterX, qrOuterY + qrOuterSize + 38);
 
-      ctx.fillStyle = '#9ca3af';
-      ctx.font = '500 20px Inter, system-ui, sans-serif';
-      ctx.fillText('or save contact', captionCenterX, qrBoxY + qrBoxSize + 76);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 18px Inter, system-ui, sans-serif';
+      ctx.fillText('or save contact', captionCenterX, qrOuterY + qrOuterSize + 66);
       ctx.textAlign = 'left';
 
       return canvas;
