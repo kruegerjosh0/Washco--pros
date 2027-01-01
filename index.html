@@ -827,26 +827,33 @@
       return safeHttpUrl(customUrl) || TRADE_HERO_IMAGES[trade] || TRADE_HERO_IMAGES.Default;
     }
 
-    // Format optional manual review rating (e.g., "5.0 (48 Reviews)")
+    // Format optional manual review rating (e.g., "5.0 (48 Reviews)" or "5.0" if reviewCount is omitted)
     function formatReviewMeta(pro) {
       if (!pro) return null;
       const rawRating = pro.rating;
       const rawCount = pro.reviewCount;
       const hasRating = rawRating !== null && rawRating !== undefined && String(rawRating).trim() !== '';
-      const hasCount = rawCount !== null && rawCount !== undefined && String(rawCount).trim() !== '';
-      if (!hasRating || !hasCount) return null;
+      if (!hasRating) return null;
 
       const ratingNum = Number(rawRating);
-      const countNum = Number(rawCount);
-      if (!Number.isFinite(ratingNum) || ratingNum <= 0 || !Number.isFinite(countNum) || countNum < 0) return null;
+      if (!Number.isFinite(ratingNum) || ratingNum <= 0) return null;
 
       const ratingStr = ratingNum.toFixed(1);
-      const countInt = Math.round(countNum);
-      const reviewWord = countInt === 1 ? 'Review' : 'Reviews';
+      const hasCount = rawCount !== null && rawCount !== undefined && String(rawCount).trim() !== '';
+      let countInt = null;
+      let text = ratingStr;
+      if (hasCount) {
+        const countNum = Number(rawCount);
+        if (Number.isFinite(countNum) && countNum >= 0) {
+          countInt = Math.round(countNum);
+          const reviewWord = countInt === 1 ? 'Review' : 'Reviews';
+          text = `${ratingStr} (${countInt} ${reviewWord})`;
+        }
+      }
       return {
         ratingStr,
         countInt,
-        text: `${ratingStr} (${countInt} ${reviewWord})`,
+        text,
         reviewsUrl: safeHttpUrl(pro.reviewsUrl)
       };
     }
@@ -856,7 +863,10 @@
       if (!meta) return '';
       const scoreColor = onLight ? 'text-[#141715]' : 'text-[#f0f2ef]';
       const countColor = onLight ? 'text-[#4b524e]' : 'text-[#d4d8d6]';
-      const inner = `<span class="text-brand-brass" aria-hidden="true">★</span> <span class="font-bold ${scoreColor}">${escapeHtml(meta.ratingStr)}</span> <span class="${countColor}">(${escapeHtml(meta.countInt)} ${meta.countInt === 1 ? 'Review' : 'Reviews'})</span>`;
+      const countPart = meta.countInt !== null
+        ? ` <span class="${countColor}">(${escapeHtml(meta.countInt)} ${meta.countInt === 1 ? 'Review' : 'Reviews'})</span>`
+        : '';
+      const inner = `<span class="text-brand-brass" aria-hidden="true">★</span> <span class="font-bold ${scoreColor}">${escapeHtml(meta.ratingStr)}</span>${countPart}`;
       if (meta.reviewsUrl) {
         return `<a href="${escapeHtml(meta.reviewsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium hover:underline decoration-brand-brass/70 underline-offset-2 transition-colors ${extraClass}">${inner}</a>`;
       }
@@ -1391,6 +1401,14 @@
              </div>`
           : '';
 
+        // Optional specialOffer pill shown on featured/spotlight cards when present (avoid duplicating promoLine)
+        const offerStripHtml = (pro.specialOffer && pro.specialOffer !== (isSpotlight ? pro.promoLine : ''))
+          ? `<div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eef5f0] border border-brand-emerald/35 text-[#2d543a] text-xs font-bold">
+               <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald shrink-0" aria-hidden="true"></span>
+               <span>${escapeHtml(pro.specialOffer)}</span>
+             </div>`
+          : '';
+
         const optionalMetaHtml = buildOptionalMetaHtml(pro, false);
 
         card.innerHTML = `
@@ -1409,6 +1427,7 @@
               <p class="text-xs sm:text-sm font-bold text-brand-blue mt-0.5">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
               ${optionalMetaHtml}
               ${promoStripHtml}
+              ${offerStripHtml}
               ${pro.bio ? `<p class="text-sm text-[#4b524e] leading-relaxed mt-3">${escapeHtml(pro.bio)}</p>` : ''}
               ${tagsHtml}
             </div>
@@ -1452,18 +1471,27 @@
       }
 
       // Basic directory entry for active (Free) listings:
-      // Business name, category, city, optional address/hours, and direct phone number ONLY.
+      // Business name, category, city, optional rating/address/hours/specialOffer, and direct phone number.
       const compact = document.createElement('article');
       compact.className = 'rounded-2xl bg-white border border-[#d6dad8] hover:border-[#b8bfbb] p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-colors';
 
       const displayPhone = formatPhoneNumber(pro.phone);
       const compactMetaHtml = buildOptionalMetaHtml(pro, true);
+      const compactRatingHtml = buildRatingLineHtml(pro, 'mt-1', true);
+      const compactOfferHtml = pro.specialOffer
+        ? `<div class="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#eef5f0] border border-brand-emerald/35 text-[#2d543a] text-[11px] font-bold max-w-full">
+             <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald shrink-0" aria-hidden="true"></span>
+             <span class="truncate">${escapeHtml(pro.specialOffer)}</span>
+           </div>`
+        : '';
 
       compact.innerHTML = `
         <div class="min-w-0">
           <h3 class="font-bold text-[#141715] text-sm sm:text-[15px] leading-snug">${escapeHtml(pro.businessName)}</h3>
+          ${compactRatingHtml}
           <p class="text-xs font-medium text-[#4b524e] mt-0.5">${escapeHtml(pro.trade)} &bull; ${escapeHtml(pro.city)}</p>
           ${compactMetaHtml}
+          ${compactOfferHtml}
         </div>
         <div class="shrink-0">
           ${tel ? `
@@ -1666,6 +1694,13 @@
              </div>`
           : '';
 
+        const spotOfferStripHtml = (pro.specialOffer && pro.specialOffer !== pro.promoLine)
+          ? `<div class="mb-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-emerald/20 border border-brand-emerald/45 text-[#b5dec2] text-xs sm:text-sm font-bold">
+               <span class="w-2 h-2 rounded-full bg-brand-sky shrink-0" aria-hidden="true"></span>
+               <span>${escapeHtml(pro.specialOffer)}</span>
+             </div>`
+          : '';
+
         const spotMetaParts = [];
         if (pro.address) spotMetaParts.push(`<span>${escapeHtml(pro.address)}</span>`);
         if (pro.hours) spotMetaParts.push(`<span>${escapeHtml(pro.hours)}</span>`);
@@ -1681,7 +1716,7 @@
               <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight mb-1.5">${escapeHtml(pro.businessName)}</h3>
               ${buildRatingLineHtml(pro, 'mb-2')}
               ${spotMetaHtml}
-              ${promoStripHtml}
+              ${(promoStripHtml || spotOfferStripHtml) ? `<div class="flex flex-wrap items-center gap-2">${promoStripHtml}${spotOfferStripHtml}</div>` : ''}
               <p class="text-sm sm:text-base text-[#e5e7eb] leading-relaxed max-w-3xl">${escapeHtml(pro.bio || '')}</p>
               ${tagsHtml}
               <div class="flex flex-wrap items-center gap-2.5 mt-6">
