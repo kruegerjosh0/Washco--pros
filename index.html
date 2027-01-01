@@ -198,7 +198,7 @@
           <svg class="w-4 h-4 text-[#6b7280]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
         </a>
         <a href="directory.html" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-[#e5e7eb] hover:bg-white/[0.06] hover:text-brand-sky transition-colors">
-          <span>Full Local Directory</span>
+          <span>Browse / Search Directory</span>
           <svg class="w-4 h-4 text-[#6b7280]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
         </a>
         <a href="for-pros.html" class="mobile-menu-link flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-[#e5e7eb] hover:bg-white/[0.06] hover:text-white transition-colors">
@@ -276,34 +276,7 @@
     </section>
 
     <!-- ===================== INTERACTIVE DIRECTORY SECTION ===================== -->
-    <section id="directory" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Local Pro Directory</h2>
-          <p class="text-sm text-[#9ca3af] mt-1">Tap any business to open their shareable digital business card.</p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
-          <!-- Search Input -->
-          <div class="relative flex-1 sm:w-72 lg:w-80">
-            <svg class="w-4 h-4 text-[#9ca3af] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
-            </svg>
-            <input
-              id="search-input"
-              type="text"
-              placeholder="Search business, trade, or area..."
-              class="w-full bg-brand-surface border border-brand-border focus:border-brand-sky rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-[#6b7280] outline-none transition-colors"
-            />
-          </div>
-
-          <a href="directory.html" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-white/[0.07] border border-brand-border hover:border-brand-sky/45 text-brand-sky font-bold text-sm transition-colors shrink-0">
-            Browse Full Directory
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-          </a>
-        </div>
-      </div>
-
+    <section id="directory" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-12 sm:pb-16">
       <!-- Homeowner & Spotlight Rotating Carousel -->
       <div id="spotlight-banner" class="hidden mb-10 rounded-3xl bg-gradient-to-br from-brand-card via-brand-card to-[#131b18] border border-brand-emerald/45 spotlight-glow overflow-hidden relative select-none">
         <!-- Dynamic background photography with strong dark gradient overlay -->
@@ -328,9 +301,6 @@
         <div id="carousel-ribbon" class="relative z-10 px-6 sm:px-8 lg:px-9 py-3 bg-gradient-to-r from-brand-emerald/12 via-white/[0.02] to-transparent border-b border-brand-emerald/25 flex items-center justify-between gap-3">
           <span id="carousel-ribbon-label" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-widest text-emerald-300">
             ★ Featured Local Pro
-          </span>
-          <span id="spotlight-counter" class="text-[11px] font-bold text-[#d1d5db] bg-brand-dark/60 border border-brand-border/80 px-2.5 py-0.5 rounded-full">
-            Slide 1 of 1
           </span>
         </div>
 
@@ -367,7 +337,7 @@
         <span id="results-count" class="text-brand-sky">0 Listings</span>
       </div>
 
-      <!-- Featured Pros Container (large prominent cards, capped at 4) -->
+      <!-- Featured Pros Container (large prominent cards) -->
       <div id="featured-section" class="mb-10">
         <div class="flex items-center gap-2 mb-4">
           <span class="px-2.5 py-0.5 rounded-md bg-brand-emerald/15 border border-brand-emerald/35 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">
@@ -383,7 +353,7 @@
             <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-1">★ Featured Spots Open</p>
             <h3 class="text-lg sm:text-xl font-black text-white leading-snug">Want your business pinned right here?</h3>
             <p class="text-sm text-[#d1d5db] mt-1 max-w-xl">
-              Featured spots are capped at 2–3 local pros per trade. Claim a top spot or enter to win a Free 3-Month Featured Spot.
+              Featured spots have limited availability per trade. Claim a top spot or enter to win a Free 3-Month Featured Spot.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -1292,7 +1262,7 @@
     function jumpToTradeFilter(trade) {
       activeTrade = trade;
       searchQuery = '';
-      searchInputEl.value = '';
+      if (searchInputEl) searchInputEl.value = '';
       renderFilterPills();
       renderDirectory();
       document.getElementById('filter-pills').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1310,7 +1280,9 @@
       const slide = slides[spotlightIndex];
 
       spotlightBannerEl.classList.remove('hidden');
-      spotlightCounterEl.textContent = `Slide ${spotlightIndex + 1} of ${slides.length}`;
+      if (spotlightCounterEl) {
+        spotlightCounterEl.textContent = `Slide ${spotlightIndex + 1} of ${slides.length}`;
+      }
 
       const carouselBgImgEl = document.getElementById('carousel-bg-img');
       if (carouselBgImgEl) {
@@ -2210,15 +2182,17 @@
     }
 
     // Event Listeners
-    searchInputEl.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderDirectory();
-    });
+    if (searchInputEl) {
+      searchInputEl.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderDirectory();
+      });
+    }
 
     document.getElementById('btn-reset-filters').addEventListener('click', () => {
       activeTrade = 'All';
       searchQuery = '';
-      searchInputEl.value = '';
+      if (searchInputEl) searchInputEl.value = '';
       renderFilterPills();
       renderDirectory();
     });
