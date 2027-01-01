@@ -145,7 +145,7 @@
   <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand Logo (Left) -->
-      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+      <a href="/" class="flex items-center gap-2.5 group shrink-0">
         <span class="w-9 h-9 rounded-xl bg-brand-blue text-white font-black text-lg flex items-center justify-center shadow-sm shadow-black/30 group-hover:scale-105 transition-transform">
           W
         </span>
@@ -163,7 +163,7 @@
             Top Pros
           </a>
           <a href="directory.html" class="text-sm font-semibold text-[#d1d5db] hover:text-brand-sky px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
-            Full Local Directory
+            Browse / Search Directory
           </a>
           <a href="for-pros.html" class="text-sm font-semibold text-[#d1d5db] hover:text-white px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors">
             Advertise / Get Featured
@@ -1667,6 +1667,7 @@
     }
 
     // Render crisp 1400x800 (1.75:1) executive dark-slate landscape business card onto #card-canvas
+    // Used identically by both the on-screen card modal preview and PNG export (Save / Share)
     function renderBusinessCardCanvas(pro) {
       const canvas = document.getElementById('card-canvas');
       if (!canvas) return null;
@@ -1681,212 +1682,196 @@
       // Refined dark-slate brushed metal background gradient
       const bgGrad = ctx.createLinearGradient(0, 0, W, H);
       bgGrad.addColorStop(0, '#0b0d11');
-      bgGrad.addColorStop(0.48, '#13171e');
-      bgGrad.addColorStop(1, '#0e1116');
+      bgGrad.addColorStop(0.5, '#13171e');
+      bgGrad.addColorStop(1, '#0d1015');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle diagonal metallic sheen across top-right
-      const sheen = ctx.createLinearGradient(W * 0.25, 0, W, H * 0.85);
+      // Subtle diagonal metallic sheen
+      const sheen = ctx.createLinearGradient(W * 0.2, 0, W, H * 0.9);
       sheen.addColorStop(0, 'rgba(255, 255, 255, 0)');
-      sheen.addColorStop(0.48, 'rgba(148, 163, 184, 0.045)');
+      sheen.addColorStop(0.48, 'rgba(148, 163, 184, 0.05)');
       sheen.addColorStop(0.54, 'rgba(255, 255, 255, 0.025)');
       sheen.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = sheen;
       ctx.fillRect(0, 0, W, H);
 
       // Outer subtle border frame
-      drawRoundedRect(ctx, 26, 26, W - 52, H - 52, 26);
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+      drawRoundedRect(ctx, 24, 24, W - 48, H - 48, 28);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
       ctx.lineWidth = 2;
       ctx.stroke();
 
       // Subtle inner hairline frame
-      drawRoundedRect(ctx, 36, 36, W - 72, H - 72, 20);
+      drawRoundedRect(ctx, 34, 34, W - 68, H - 68, 22);
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Refined muted steel-blue / slate left edge accent (no harsh neon gradient)
-      const edgeGrad = ctx.createLinearGradient(0, 26, 0, H - 26);
+      // Refined muted steel-blue / slate left edge accent
+      const edgeGrad = ctx.createLinearGradient(0, 24, 0, H - 24);
       edgeGrad.addColorStop(0, '#475569');
       edgeGrad.addColorStop(0.5, '#3b5b82');
       edgeGrad.addColorStop(1, '#334155');
-      drawRoundedRect(ctx, 26, 26, 12, H - 52, 6);
+      drawRoundedRect(ctx, 24, 24, 14, H - 48, 7);
       ctx.fillStyle = edgeGrad;
       ctx.fill();
 
       // Layout constants
-      const padX = 88;
-      const topBarY = 74;
-      const topBarH = 44;
+      const padX = 84;
+      const topBarY = 66;
+      const topBarH = 54;
 
-      // ---------- TOP BAR ----------
-      // Left pill: WASHCO PROS • VERIFIED LOCAL
+      // ---------- TOP BAR (Clean, slightly larger pills) ----------
       const verifiedText = 'WASHCO PROS  •  VERIFIED LOCAL';
-      ctx.font = '800 17px Inter, system-ui, sans-serif';
-      const leftPillW = Math.ceil(ctx.measureText(verifiedText).width) + 56;
-      drawRoundedRect(ctx, padX, topBarY, leftPillW, topBarH, 22);
-      ctx.fillStyle = 'rgba(30, 41, 59, 0.65)';
+      ctx.font = '800 20px Inter, system-ui, sans-serif';
+      const leftPillW = Math.ceil(ctx.measureText(verifiedText).width) + 64;
+      drawRoundedRect(ctx, padX, topBarY, leftPillW, topBarH, 27);
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.72)';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // Small muted steel-blue indicator dot inside left pill
       ctx.beginPath();
-      ctx.arc(padX + 22, topBarY + topBarH / 2, 5, 0, Math.PI * 2);
+      ctx.arc(padX + 26, topBarY + topBarH / 2, 6, 0, Math.PI * 2);
       ctx.fillStyle = pro.status === 'spotlight' ? '#f59e0b' : pro.status === 'featured' ? '#10b981' : '#60a5fa';
       ctx.fill();
 
       ctx.fillStyle = '#e2e8f0';
       ctx.textBaseline = 'middle';
-      ctx.fillText(verifiedText, padX + 36, topBarY + topBarH / 2 + 1);
+      ctx.fillText(verifiedText, padX + 42, topBarY + topBarH / 2 + 1);
 
-      // Right badge: compact trade / status badge
+      // Right pill: ★ SPOTLIGHT / ★ FEATURED / LOCAL
       const isSpotlight = pro.status === 'spotlight';
       const isFeatured = pro.status === 'featured';
-      const statusPrefix = isSpotlight ? '★ SPOTLIGHT' : isFeatured ? '★ FEATURED' : 'LOCAL';
-      const tradeLabel = String(pro.trade || 'LOCAL PRO').toUpperCase();
-      const rightBadgeText = `${statusPrefix}  •  ${tradeLabel}`;
-      ctx.font = '800 16px Inter, system-ui, sans-serif';
-      const rightBadgeW = Math.ceil(ctx.measureText(rightBadgeText).width) + 38;
+      const rightBadgeText = isSpotlight ? '★ SPOTLIGHT' : isFeatured ? '★ FEATURED' : 'LOCAL PRO';
+      ctx.font = '800 19px Inter, system-ui, sans-serif';
+      const rightBadgeW = Math.ceil(ctx.measureText(rightBadgeText).width) + 46;
       const rightBadgeX = W - padX - rightBadgeW;
-      drawRoundedRect(ctx, rightBadgeX, topBarY, rightBadgeW, topBarH, 22);
+      drawRoundedRect(ctx, rightBadgeX, topBarY, rightBadgeW, topBarH, 27);
       ctx.fillStyle = isSpotlight
-        ? 'rgba(245, 158, 11, 0.14)'
+        ? 'rgba(245, 158, 11, 0.16)'
         : isFeatured
-          ? 'rgba(16, 185, 129, 0.12)'
-          : 'rgba(51, 65, 85, 0.55)';
+          ? 'rgba(16, 185, 129, 0.14)'
+          : 'rgba(51, 65, 85, 0.6)';
       ctx.fill();
       ctx.strokeStyle = isSpotlight
-        ? 'rgba(245, 158, 11, 0.42)'
+        ? 'rgba(245, 158, 11, 0.48)'
         : isFeatured
-          ? 'rgba(16, 185, 129, 0.35)'
-          : 'rgba(148, 163, 184, 0.25)';
+          ? 'rgba(16, 185, 129, 0.4)'
+          : 'rgba(148, 163, 184, 0.28)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
       ctx.fillStyle = isSpotlight ? '#fcd34d' : isFeatured ? '#6ee7b7' : '#cbd5e1';
-      ctx.fillText(rightBadgeText, rightBadgeX + 19, topBarY + topBarH / 2 + 1);
+      ctx.fillText(rightBadgeText, rightBadgeX + 23, topBarY + topBarH / 2 + 1);
       ctx.textBaseline = 'alphabetic';
 
-      // Subtle full-width rule below top bar
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      // Subtle hairline rule beneath top bar
+      const topRuleY = topBarY + topBarH + 26;
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(padX, topBarY + topBarH + 26);
-      ctx.lineTo(W - padX, topBarY + topBarH + 26);
+      ctx.moveTo(padX, topRuleY);
+      ctx.lineTo(W - padX, topRuleY);
       ctx.stroke();
 
-      // ---------- MAIN BODY (2-Column Balance) ----------
-      const qrCardSize = 312;
+      // ---------- MAIN BODY (~65% LEFT / ~35% RIGHT, VERTICALLY CENTERED) ----------
+      const bodyTopY = topRuleY + 24;
+      const bodyBottomY = H - 56;
+      const bodyCenterY = (bodyTopY + bodyBottomY) / 2;
+
+      const qrCardSize = 336;
       const qrFramePad = 18;
       const qrOuterSize = qrCardSize + qrFramePad * 2;
       const qrOuterX = W - padX - qrOuterSize;
-      const bodyTopY = topBarY + topBarH + 64;
-      const bodyBottomY = H - 72;
-      const bodyCenterY = (bodyTopY + bodyBottomY) / 2;
 
       const leftX = padX;
-      const leftMaxW = qrOuterX - leftX - 64;
-      let cursorY = bodyTopY + 52;
+      const leftMaxW = qrOuterX - leftX - 60;
 
-      // Bold uppercase Business Name (clean hierarchy, auto-scales to avoid clipping)
+      // Measure left column stack height so we vertically center with zero dead middle gap
       const upperName = String(pro.businessName || 'LOCAL BUSINESS').toUpperCase();
-      let nameFontSize = upperName.length > 26 ? 46 : upperName.length > 20 ? 52 : 58;
+      let nameFontSize = upperName.length > 26 ? 54 : upperName.length > 18 ? 64 : 74;
       ctx.font = `900 ${nameFontSize}px Inter, system-ui, sans-serif`;
       let nameLines = wrapCanvasText(ctx, upperName, leftMaxW, 2);
-      if (nameLines.length > 1 && nameFontSize > 48) {
-        nameFontSize = 48;
+      if (nameLines.length > 1 && nameFontSize > 56) {
+        nameFontSize = 58;
         ctx.font = `900 ${nameFontSize}px Inter, system-ui, sans-serif`;
         nameLines = wrapCanvasText(ctx, upperName, leftMaxW, 2);
       }
+      const nameLineHeight = Math.round(nameFontSize * 1.12);
+      const nameBlockH = nameLines.length * nameLineHeight;
 
-      const nameLineHeight = Math.round(nameFontSize * 1.15);
+      const tradeSubtitle = String(pro.trade || 'Local Contractor').trim();
+      const subtitleGap = 16;
+      const subtitleH = 38;
+      const ruleGap = 30;
+      const ruleH = 5;
+
+      // Contact rows: large, crisp, balanced (no bio paragraph on the card face!)
+      const contactRows = [
+        { label: 'PHONE', value: formatPhoneNumber(pro.phone), font: '800 40px Inter, system-ui, sans-serif', color: '#ffffff', rowH: 68 },
+        { label: 'WEB', value: formatWebsiteLabel(pro.website), font: '600 30px Inter, system-ui, sans-serif', color: '#cbd5e1', rowH: 56 },
+        { label: 'AREA', value: (pro.address || pro.city || '').trim(), font: '500 28px Inter, system-ui, sans-serif', color: '#cbd5e1', rowH: 52 }
+      ].filter(r => r.value);
+
+      const contactGap = contactRows.length > 0 ? 46 : 0;
+      const contactBlockH = contactRows.reduce((sum, r) => sum + r.rowH, 0);
+
+      const totalLeftH = nameBlockH + subtitleGap + subtitleH + ruleGap + ruleH + contactGap + contactBlockH;
+      let cursorY = Math.round(bodyCenterY - totalLeftH / 2) + Math.round(nameFontSize * 0.85);
+
+      // Business Name headline
       ctx.fillStyle = '#f8fafc';
+      ctx.font = `900 ${nameFontSize}px Inter, system-ui, sans-serif`;
       nameLines.forEach((line, idx) => {
         ctx.fillText(line, leftX, cursorY);
         if (idx < nameLines.length - 1) cursorY += nameLineHeight;
       });
 
-      // Subtle muted steel-blue accent rule under name
-      const ruleY = cursorY + 24;
-      drawRoundedRect(ctx, leftX, ruleY, 72, 4, 2);
-      ctx.fillStyle = '#4f739e';
+      // Clear medium-weight Trade subtitle directly beneath name
+      cursorY += Math.round(nameFontSize * 0.15) + subtitleGap + 28;
+      ctx.fillStyle = '#7da2cc';
+      ctx.font = '600 32px Inter, system-ui, sans-serif';
+      const fittedTrade = wrapCanvasText(ctx, tradeSubtitle, leftMaxW, 1)[0] || tradeSubtitle;
+      ctx.fillText(fittedTrade, leftX, cursorY);
+
+      // Refined divider rule
+      cursorY += ruleGap;
+      drawRoundedRect(ctx, leftX, cursorY, 96, ruleH, 3);
+      ctx.fillStyle = isSpotlight ? '#d97706' : '#4f739e';
       ctx.fill();
-      cursorY = ruleY + 42;
 
-      // Optional Owner / Contact Name
-      if (pro.ownerName && pro.ownerName.trim()) {
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = '700 26px Inter, system-ui, sans-serif';
-        ctx.fillText(pro.ownerName.trim(), leftX, cursorY);
-        cursorY += 36;
-      }
+      // Contact Block (PHONE, WEB, AREA — large, crisp, aligned)
+      if (contactRows.length > 0) {
+        cursorY += ruleH + contactGap + 26;
+        const labelColWidth = 112;
+        const valueMaxWidth = leftMaxW - labelColWidth;
 
-      // Clean 2-line word-clamped bio (never mid-word ellipsis)
-      const bioText = pro.bio && pro.bio.trim() ? pro.bio.trim() : '';
-      if (bioText) {
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '500 23px Inter, system-ui, sans-serif';
-        const bioLines = wrapCanvasText(ctx, bioText, leftMaxW, 2);
-        bioLines.forEach((line) => {
-          ctx.fillText(line, leftX, cursorY);
-          cursorY += 34;
+        contactRows.forEach((row) => {
+          ctx.fillStyle = '#64748b';
+          ctx.font = '800 18px Inter, system-ui, sans-serif';
+          ctx.fillText(row.label, leftX, cursorY - 2);
+
+          ctx.fillStyle = row.color;
+          ctx.font = row.font;
+          const fitted = wrapCanvasText(ctx, row.value, valueMaxWidth, 1)[0] || row.value;
+          ctx.fillText(fitted, leftX + labelColWidth, cursorY);
+          cursorY += row.rowH;
         });
       }
 
-      // Aligned contact rows (PHONE, EMAIL, WEB, CITY/ADDRESS)
-      const rows = [
-        { label: 'PHONE', value: formatPhoneNumber(pro.phone) },
-        { label: 'EMAIL', value: (pro.email || '').trim().toLowerCase() },
-        { label: 'WEB', value: formatWebsiteLabel(pro.website) },
-        { label: pro.address && pro.address.trim() ? 'ADDRESS' : 'CITY', value: (pro.address || pro.city || '').trim() }
-      ].filter(r => r.value);
-
-      const rowHeight = 48;
-      const rowsBlockHeight = rows.length > 0 ? (rows.length - 1) * rowHeight : 0;
-      const idealFirstRowY = bodyBottomY - rowsBlockHeight - 8;
-      const firstRowY = Math.max(cursorY + 52, idealFirstRowY);
-
-      // Subtle divider before contact rows
-      if (rows.length > 0) {
-        const contactDividerY = firstRowY - 38;
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(leftX, contactDividerY);
-        ctx.lineTo(leftX + leftMaxW, contactDividerY);
-        ctx.stroke();
-      }
-
-      const labelColWidth = 128;
-      const valueMaxWidth = leftMaxW - labelColWidth;
-      let rowY = firstRowY;
-
-      rows.forEach((row) => {
-        ctx.fillStyle = '#7da2cc';
-        ctx.font = '800 17px Inter, system-ui, sans-serif';
-        ctx.fillText(row.label, leftX, rowY);
-
-        ctx.fillStyle = '#f1f5f9';
-        ctx.font = '600 25px Inter, system-ui, sans-serif';
-        const fitted = wrapCanvasText(ctx, row.value, valueMaxWidth, 1)[0] || row.value;
-        ctx.fillText(fitted, leftX + labelColWidth, rowY);
-        rowY += rowHeight;
-      });
-
-      // ---------- RIGHT COLUMN: FRAMED QR CARD ----------
-      const captionBlockH = 74;
+      // ---------- RIGHT COLUMN (~35% WIDTH): LARGE FRAMED QR CODE ----------
+      const captionBlockH = 54;
       const qrOuterY = Math.round(bodyCenterY - (qrOuterSize + captionBlockH) / 2);
 
-      // Framed subtle dark card housing behind white QR square
+      // Subtle framed dark housing around white QR code square
       ctx.save();
-      drawRoundedRect(ctx, qrOuterX, qrOuterY, qrOuterSize, qrOuterSize, 26);
+      drawRoundedRect(ctx, qrOuterX, qrOuterY, qrOuterSize, qrOuterSize, 28);
       ctx.fillStyle = '#0f1318';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
       ctx.lineWidth = 2;
       ctx.stroke();
       ctx.restore();
@@ -1894,16 +1879,12 @@
       const qrUrl = getQrTargetUrl(pro);
       drawQrCodeOnCanvas(ctx, qrUrl, qrOuterX + qrFramePad, qrOuterY + qrFramePad, qrCardSize);
 
-      // Balanced caption beneath QR frame
+      // Crisp centered caption underneath QR code
       const captionCenterX = qrOuterX + qrOuterSize / 2;
       ctx.textAlign = 'center';
       ctx.fillStyle = '#f1f5f9';
-      ctx.font = '800 20px Inter, system-ui, sans-serif';
-      ctx.fillText('SCAN TO VISIT', captionCenterX, qrOuterY + qrOuterSize + 38);
-
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '500 18px Inter, system-ui, sans-serif';
-      ctx.fillText('or save contact', captionCenterX, qrOuterY + qrOuterSize + 66);
+      ctx.font = '800 22px Inter, system-ui, sans-serif';
+      ctx.fillText('SCAN TO VISIT', captionCenterX, qrOuterY + qrOuterSize + 40);
       ctx.textAlign = 'left';
 
       return canvas;
